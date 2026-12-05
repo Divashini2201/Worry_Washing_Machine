@@ -373,225 +373,10 @@
 
   <!-- MAIN INTERACTIVE WORKSPACE -->
   <main class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 pb-12 flex-1">
-    <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+    <div class="flex flex-col gap-6">
 
-      <!-- LEFT COLUMN (7 cols on XL): THE INTERACTIVE WASHING MACHINE & DRYING RACK -->
-      <section class="xl:col-span-7 flex flex-col gap-6">
-
-        <!-- WASHING MACHINE CHASSIS -->
-        <div class="bg-gradient-to-b from-sky-100 via-indigo-50 to-pink-50 rounded-[2.25rem] border-4 border-blue-900/15 shadow-xl p-4 sm:p-6 relative">
-
-          <!-- Top Control Panel: 4 Clickable Knobs + Detergent Bottle -->
-          <div class="bg-white/95 rounded-3xl border-2 border-sky-200 p-3.5 sm:p-4 mb-5 shadow-sm">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
-                <i class="fa-solid fa-sliders text-sky-500 mr-1"></i> Machine Control Knobs (Click unlocked steps anytime)
-              </span>
-              <span id="knob-helper-hint" class="text-[11px] font-bold text-sky-700">Active: Stage 1</span>
-            </div>
-
-            <div class="flex flex-col sm:flex-row items-center justify-between gap-3.5">
-              <!-- 4 Stage Control Knobs -->
-              <div class="grid grid-cols-4 gap-2 sm:gap-2.5 w-full sm:w-auto flex-1">
-                <!-- Knob 1 -->
-                <button type="button" data-stage="1" class="stage-knob group relative flex flex-col items-center p-2 rounded-2xl border-2 transition cursor-pointer bg-sky-500 text-white border-sky-700 shadow-md">
-                  <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/25 border-2 border-white flex items-center justify-center font-display font-bold text-lg mb-1 group-hover:rotate-12 transition-transform">
-                    1
-                  </div>
-                  <span class="font-display font-bold text-xs sm:text-sm leading-none">SPIN</span>
-                  <span class="text-[11px] opacity-90 mt-0.5">(Load)</span>
-                </button>
-
-                <!-- Knob 2 -->
-                <button type="button" data-stage="2" class="stage-knob group relative flex flex-col items-center p-2 rounded-2xl border-2 transition cursor-pointer bg-amber-100 text-amber-950 border-amber-300 hover:bg-amber-200">
-                  <span class="knob-lock-icon hidden absolute top-1.5 right-1.5 text-[10px] text-slate-500"><i class="fa-solid fa-lock"></i></span>
-                  <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-amber-300/60 border-2 border-amber-500 flex items-center justify-center font-display font-bold text-lg mb-1 group-hover:rotate-12 transition-transform">
-                    2
-                  </div>
-                  <span class="font-display font-bold text-xs sm:text-sm leading-none">SORT</span>
-                  <span class="text-[11px] opacity-80 mt-0.5">(Separate)</span>
-                </button>
-
-                <!-- Knob 3 -->
-                <button type="button" data-stage="3" class="stage-knob group relative flex flex-col items-center p-2 rounded-2xl border-2 transition cursor-pointer bg-purple-100 text-purple-950 border-purple-300 hover:bg-purple-200">
-                  <span class="knob-lock-icon hidden absolute top-1.5 right-1.5 text-[10px] text-slate-500"><i class="fa-solid fa-lock"></i></span>
-                  <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-purple-300/60 border-2 border-purple-500 flex items-center justify-center font-display font-bold text-lg mb-1 group-hover:rotate-12 transition-transform">
-                    3
-                  </div>
-                  <span class="font-display font-bold text-xs sm:text-sm leading-none">SPIN</span>
-                  <span class="text-[11px] opacity-80 mt-0.5">(Reframe)</span>
-                </button>
-
-                <!-- Knob 4 -->
-                <button type="button" data-stage="4" class="stage-knob group relative flex flex-col items-center p-2 rounded-2xl border-2 transition cursor-pointer bg-emerald-100 text-emerald-950 border-emerald-300 hover:bg-emerald-200">
-                  <span class="knob-lock-icon hidden absolute top-1.5 right-1.5 text-[10px] text-slate-500"><i class="fa-solid fa-lock"></i></span>
-                  <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-emerald-300/60 border-2 border-emerald-500 flex items-center justify-center font-display font-bold text-lg mb-1 group-hover:rotate-12 transition-transform">
-                    4
-                  </div>
-                  <span class="font-display font-bold text-xs sm:text-sm leading-none">DRY</span>
-                  <span class="text-[11px] opacity-80 mt-0.5">(Act)</span>
-                </button>
-              </div>
-
-              <!-- Detergent Bottle (Helpful Coping Strategies) -->
-              <button id="btn-detergent" type="button"
-                class="w-full sm:w-auto shrink-0 flex sm:flex-col items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-gradient-to-b from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white border-2 border-blue-800 shadow-md transition active:scale-95 cursor-pointer"
-                title="Click to choose a calming coping strategy!">
-                <div class="relative flex items-center justify-center">
-                  <i class="fa-solid fa-bottle-droplet text-2xl sm:text-3xl text-sky-100"></i>
-                  <span class="absolute -top-1 -right-2 w-4 h-4 rounded-full bg-pink-400 text-[10px] font-bold flex items-center justify-center border border-white">♥</span>
-                </div>
-                <div class="text-left sm:text-center">
-                  <div class="font-display font-bold text-xs sm:text-sm leading-tight">Coping Detergent</div>
-                  <div class="text-[11px] text-sky-100">Pick Strategy</div>
-                </div>
-              </button>
-            </div>
-          </div>
-
-          <!-- Middle Machine Body: Washing Drum + Sorting Baskets -->
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
-
-            <!-- WASHING DRUM & RECEIPT PRINTER SLOT (7 cols) -->
-            <div class="md:col-span-7 flex flex-col items-center">
-              <!-- Circular Washing Drum -->
-              <div id="washing-drum-wrapper" class="relative w-60 h-60 sm:w-68 sm:h-68 rounded-full bg-gradient-to-br from-sky-300 via-blue-400 to-indigo-400 p-4 shadow-xl border-4 border-white flex items-center justify-center">
-                <!-- Drum Door Handle Accent -->
-                <div class="absolute -right-2 top-1/2 -translate-y-1/2 w-4 h-16 rounded-full bg-blue-900/80 border-2 border-sky-200 shadow"></div>
-
-                <!-- Inner Glass Window -->
-                <div class="relative w-full h-full rounded-full bg-gradient-to-b from-sky-900 via-blue-900 to-indigo-950 border-8 border-slate-100 shadow-inner overflow-hidden flex items-center justify-center">
-                  <!-- Swirling Water Overlay -->
-                  <div class="water-wave absolute inset-0 opacity-45 pointer-events-none"
-                    style="background: radial-gradient(circle at 30% 30%, rgba(56, 189, 248, 0.8), transparent 60%), radial-gradient(circle at 70% 70%, rgba(167, 139, 250, 0.7), transparent 60%);">
-                  </div>
-
-                  <!-- Rotor & Tumbling Worry Cards Inside Drum -->
-                  <div id="drum-cards-container" class="drum-rotor relative w-44 h-44 flex flex-wrap items-center justify-center gap-1.5 p-2 z-10">
-                    <!-- Dynamic worry cards inside drum rendered here -->
-                  </div>
-
-                  <!-- Center Glass Label -->
-                  <div id="drum-overlay-label" class="absolute inset-0 flex flex-col items-center justify-center text-center p-4 pointer-events-none z-20">
-                    <span class="px-3 py-1 rounded-full bg-blue-950/80 backdrop-blur-xs text-white font-display font-bold text-sm sm:text-base border border-sky-300/40 shadow">
-                      Spin Your Worries Away!
-                    </span>
-                    <span id="drum-status-sub" class="text-xs text-sky-200 font-semibold mt-1 drop-shadow">
-                      0 worry cards loaded
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Drum Spin Action Button -->
-              <div class="w-full mt-4 flex flex-wrap items-center justify-center gap-2.5">
-                <button id="btn-spin-drum" type="button"
-                  class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-500 hover:from-sky-600 hover:to-indigo-600 text-white font-display font-bold text-sm sm:text-base shadow-md border-2 border-white transition active:scale-95 flex items-center gap-2 cursor-pointer">
-                  <i class="fa-solid fa-arrows-spin"></i>
-                  <span id="spin-btn-text">Test Spin Drum</span>
-                </button>
-              </div>
-
-              <!-- Built-in Receipt Printer Slot & Motto Plaque -->
-              <div class="w-full mt-4 grid grid-cols-12 gap-2.5 items-center bg-white/80 p-3 rounded-2xl border-2 border-blue-200/80 shadow-xs">
-                <div class="col-span-7">
-                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-1 flex items-center gap-1">
-                    <i class="fa-solid fa-print text-pink-500"></i> Receipt Printer Slot
-                  </div>
-                  <div class="h-2.5 w-full rounded-full bg-slate-800 border border-slate-600 mb-1.5"></div>
-                  <button id="btn-open-receipt" type="button"
-                    class="w-full py-1.5 px-3 rounded-xl bg-pink-50 hover:bg-pink-100 text-pink-950 font-display font-bold text-xs border border-pink-300 transition flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs">
-                    <span>🧾 View Worry Receipt</span>
-                  </button>
-                </div>
-                <div class="col-span-5 h-full flex items-center justify-center p-2 rounded-xl bg-pink-100/90 border border-pink-300 text-pink-950 text-[11px] font-bold text-center leading-tight">
-                  A Calmer Mind...<br>A Brighter Future 💙
-                </div>
-              </div>
-            </div>
-
-            <!-- SORTING BASKETS COLUMN (5 cols) -->
-            <div id="sorting-baskets-column" class="md:col-span-5 flex flex-col gap-3 rounded-3xl p-1 transition-all">
-              <div class="text-center md:text-left">
-                <h3 class="font-display font-bold text-blue-950 text-base sm:text-lg flex items-center justify-center md:justify-start gap-2">
-                  <i class="fa-solid fa-basket-shopping text-sky-600"></i>
-                  <span>Sorting Baskets</span>
-                </h3>
-                <p class="text-xs text-slate-600">Sorted worries stay saved here across reloads:</p>
-              </div>
-
-              <!-- RED BASKET: Cannot Control -->
-              <div data-basket="cannot" class="sort-basket rounded-2xl bg-rose-500 text-white p-3 border-4 border-rose-300 shadow-md transition-all">
-                <div class="flex items-center justify-between">
-                  <div>
-                    <div class="font-display font-bold text-sm sm:text-base flex items-center gap-1.5">
-                      <span>🔴 Cannot Control</span>
-                    </div>
-                    <p class="text-[11px] text-rose-100">Economy, others' choices, luck</p>
-                  </div>
-                  <span id="count-cannot" class="w-8 h-8 rounded-xl bg-white text-rose-600 font-display font-bold flex items-center justify-center text-sm shadow-inner">0</span>
-                </div>
-                <div id="basket-list-cannot" class="mt-2 flex flex-wrap gap-1.5"></div>
-              </div>
-
-              <!-- YELLOW BASKET: Partly Control -->
-              <div data-basket="partly" class="sort-basket rounded-2xl bg-amber-400 text-amber-950 p-3 border-4 border-amber-200 shadow-md transition-all">
-                <div class="flex items-center justify-between">
-                  <div>
-                    <div class="font-display font-bold text-sm sm:text-base flex items-center gap-1.5">
-                      <span>🟡 Partly Control</span>
-                    </div>
-                    <p class="text-[11px] text-amber-900">Interviews, grades, group work</p>
-                  </div>
-                  <span id="count-partly" class="w-8 h-8 rounded-xl bg-white text-amber-700 font-display font-bold flex items-center justify-center text-sm shadow-inner">0</span>
-                </div>
-                <div id="basket-list-partly" class="mt-2 flex flex-wrap gap-1.5"></div>
-              </div>
-
-              <!-- GREEN BASKET: Can Control -->
-              <div data-basket="can" class="sort-basket rounded-2xl bg-emerald-500 text-white p-3 border-4 border-emerald-300 shadow-md transition-all">
-                <div class="flex items-center justify-between">
-                  <div>
-                    <div class="font-display font-bold text-sm sm:text-base flex items-center gap-1.5">
-                      <span>🟢 Can Control</span>
-                    </div>
-                    <p class="text-[11px] text-emerald-100">My study effort, skills, daily habits</p>
-                  </div>
-                  <span id="count-can" class="w-8 h-8 rounded-xl bg-white text-emerald-700 font-display font-bold flex items-center justify-center text-sm shadow-inner">0</span>
-                </div>
-                <div id="basket-list-can" class="mt-2 flex flex-wrap gap-1.5"></div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-        <!-- DRYING RACK ("MY NEW THOUGHTS") -->
-        <div id="drying-rack-section" class="bg-amber-50/95 rounded-3xl border-3 border-amber-300/80 shadow-lg p-5 relative overflow-hidden transition-all">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <div>
-              <h3 class="font-display font-bold text-lg sm:text-xl text-amber-950 flex items-center gap-2">
-                <i class="fa-solid fa-shirt text-amber-600"></i>
-                <span>Drying Rack — “My New Thoughts”</span>
-              </h3>
-              <p class="text-xs sm:text-sm text-amber-900/80">Your washed, positive thoughts &amp; action steps stay pinned here even when you wash a new worry!</p>
-            </div>
-            <span id="drying-rack-count" class="px-3 py-1 rounded-full bg-amber-200 text-amber-950 font-bold text-xs">
-              0 Dried &amp; Ready
-            </span>
-          </div>
-
-          <!-- Wooden Clothesline Bar -->
-          <div class="h-2.5 w-full rounded-full bg-gradient-to-r from-amber-700 via-amber-600 to-amber-700 shadow-inner mb-4"></div>
-
-          <!-- Hanging Cards Grid -->
-          <div id="drying-rack-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 min-h-[115px]"></div>
-        </div>
-
-      </section>
-
-      <!-- RIGHT COLUMN (5 cols on XL): SINGLE-FOCUS GUIDED STAGE WORKBENCH -->
-      <section class="xl:col-span-5 flex flex-col gap-5">
+      <!-- TOP GUIDED STAGE WORKBENCH (Appears immediately after the header/banner) -->
+      <section class="w-full">
 
         <!-- ACTIVE STAGE WORKBENCH CARD -->
         <div id="stage-workbench" class="bg-white rounded-3xl border-3 border-sky-300 shadow-xl p-5 sm:p-6 relative guide-glow">
@@ -822,6 +607,175 @@
         </div>
       </section>
 
+      <!-- BOTTOM INTERACTIVE WASHING MACHINE & DRYING RACK -->
+      <section class="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- WASHING MACHINE CHASSIS (7 cols on LG) -->
+        <div class="lg:col-span-7 bg-gradient-to-b from-sky-100 via-indigo-50 to-pink-50 rounded-[2.25rem] border-4 border-blue-900/15 shadow-xl p-4 sm:p-6 relative">
+
+          <!-- Top Control Panel: 4 Clickable Knobs + Detergent Bottle -->
+          <div class="bg-white/90 rounded-3xl border-2 border-sky-200 p-3.5 sm:p-4 mb-5 shadow-inner">
+            <div class="flex items-center justify-between mb-2.5 px-1">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-blue-900 flex items-center gap-1.5">
+                <i class="fa-solid fa-sliders text-sky-500"></i> Control Knobs (Click Stage)
+              </span>
+              <span id="knob-helper-hint" class="text-[11px] font-bold text-slate-500">Active: Step 1 of 4</span>
+            </div>
+
+            <div class="grid grid-cols-5 gap-2 items-center">
+              <!-- Knob 1 -->
+              <button type="button" data-stage="1"
+                class="stage-knob relative group flex flex-col items-center justify-center p-2 sm:p-2.5 rounded-2xl bg-sky-100 hover:bg-sky-200 border-2 border-sky-400 text-sky-950 transition cursor-pointer">
+                <span class="knob-lock-icon hidden absolute top-1 right-1 text-[10px] text-slate-500"><i class="fa-solid fa-lock"></i></span>
+                <span class="font-display font-bold text-base sm:text-lg leading-none">1</span>
+                <span class="font-display font-bold text-[10px] sm:text-xs uppercase mt-0.5">SPIN</span>
+                <span class="text-[9px] font-bold opacity-75">(Load)</span>
+              </button>
+
+              <!-- Knob 2 -->
+              <button type="button" data-stage="2"
+                class="stage-knob relative group flex flex-col items-center justify-center p-2 sm:p-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 border-2 border-amber-400 text-amber-950 transition cursor-pointer">
+                <span class="knob-lock-icon hidden absolute top-1 right-1 text-[10px] text-slate-500"><i class="fa-solid fa-lock"></i></span>
+                <span class="font-display font-bold text-base sm:text-lg leading-none">2</span>
+                <span class="font-display font-bold text-[10px] sm:text-xs uppercase mt-0.5">SORT</span>
+                <span class="text-[9px] font-bold opacity-75">(Separate)</span>
+              </button>
+
+              <!-- Knob 3 -->
+              <button type="button" data-stage="3"
+                class="stage-knob relative group flex flex-col items-center justify-center p-2 sm:p-2.5 rounded-2xl bg-purple-100 hover:bg-purple-200 border-2 border-purple-400 text-purple-950 transition cursor-pointer">
+                <span class="knob-lock-icon hidden absolute top-1 right-1 text-[10px] text-slate-500"><i class="fa-solid fa-lock"></i></span>
+                <span class="font-display font-bold text-base sm:text-lg leading-none">3</span>
+                <span class="font-display font-bold text-[10px] sm:text-xs uppercase mt-0.5">SPIN</span>
+                <span class="text-[9px] font-bold opacity-75">(Reframe)</span>
+              </button>
+
+              <!-- Knob 4 -->
+              <button type="button" data-stage="4"
+                class="stage-knob relative group flex flex-col items-center justify-center p-2 sm:p-2.5 rounded-2xl bg-emerald-100 hover:bg-emerald-200 border-2 border-emerald-400 text-emerald-950 transition cursor-pointer">
+                <span class="knob-lock-icon hidden absolute top-1 right-1 text-[10px] text-slate-500"><i class="fa-solid fa-lock"></i></span>
+                <span class="font-display font-bold text-base sm:text-lg leading-none">4</span>
+                <span class="font-display font-bold text-[10px] sm:text-xs uppercase mt-0.5">DRY</span>
+                <span class="text-[9px] font-bold opacity-75">(Act)</span>
+              </button>
+
+              <!-- Coping Detergent Bottle -->
+              <button type="button" id="btn-detergent"
+                class="flex flex-col items-center justify-center p-2 rounded-2xl bg-gradient-to-b from-blue-500 to-blue-700 hover:from-blue-600 hover:to-blue-800 text-white border-2 border-blue-300 shadow-md transition cursor-pointer"
+                title="Choose a Coping Strategy Detergent">
+                <i class="fa-solid fa-bottle-droplet text-lg sm:text-xl mb-0.5"></i>
+                <span class="font-display font-bold text-[10px] leading-tight text-center">Coping<br/>Boost</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Middle Machine Body: Washing Drum + 3 Sorting Baskets -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+
+            <!-- Washing Drum (7 cols) -->
+            <div class="md:col-span-7 flex flex-col items-center">
+              <div id="washing-drum-wrapper"
+                class="relative w-60 h-60 sm:w-68 sm:h-68 rounded-full bg-gradient-to-br from-sky-200 via-blue-100 to-indigo-200 p-4 shadow-xl border-8 border-white ring-4 ring-sky-300/70 flex items-center justify-center overflow-hidden">
+
+                <!-- Swirling Water Layer -->
+                <div class="water-wave absolute inset-3 rounded-full bg-gradient-to-tr from-sky-400/35 via-indigo-400/25 to-pink-300/35 pointer-events-none"></div>
+
+                <!-- Rotating Drum Paddles -->
+                <div class="drum-rotor absolute inset-4 rounded-full border-4 border-dashed border-white/75 pointer-events-none"></div>
+
+                <!-- Center Overlay Text & Tumbling Worry Cards -->
+                <div class="relative z-10 text-center px-4 flex flex-col items-center">
+                  <div id="drum-cards-container" class="flex flex-wrap justify-center gap-1.5 mb-2 max-w-[190px]"></div>
+                  <p class="font-display font-bold text-base sm:text-lg text-blue-950 drop-shadow-xs leading-tight">
+                    Spin Your<br/>Worries Away!
+                  </p>
+                  <span id="drum-status-sub" class="mt-1 px-2.5 py-0.5 rounded-full bg-white/85 text-blue-900 text-[11px] font-extrabold shadow-2xs">
+                    0 worry cards inside
+                  </span>
+                </div>
+              </div>
+
+              <!-- Drum Spin Action & Receipt Slot -->
+              <div class="mt-4 flex flex-wrap items-center justify-center gap-2.5 w-full">
+                <button type="button" id="btn-spin-drum"
+                  class="px-4 py-2 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-display font-bold text-xs sm:text-sm shadow border-2 border-sky-200 transition flex items-center gap-1.5 cursor-pointer">
+                  <i class="fa-solid fa-arrows-spin"></i>
+                  <span id="spin-btn-text">Spin Drum</span>
+                </button>
+
+                <button type="button" id="btn-open-receipt"
+                  class="px-4 py-2 rounded-2xl bg-white hover:bg-pink-50 text-blue-950 font-display font-bold text-xs sm:text-sm shadow border-2 border-slate-300 transition flex items-center gap-1.5 cursor-pointer">
+                  <i class="fa-solid fa-receipt text-pink-500"></i>
+                  <span>Print Worry Receipt</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Color-Coded Sorting Baskets (5 cols) -->
+            <div id="sorting-baskets-column" class="md:col-span-5 space-y-2.5 p-2.5 rounded-3xl transition-all">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-slate-600 px-1 flex items-center justify-between">
+                <span>🧺 Sorting Baskets</span>
+                <span class="text-[10px] font-bold text-slate-400">Drag or Click</span>
+              </div>
+
+              <!-- Red Basket: Cannot Control -->
+              <div data-basket="cannot"
+                class="sort-basket rounded-2xl bg-gradient-to-r from-rose-500 to-red-600 text-white p-3 border-2 border-rose-300 shadow-md transition-all">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-display font-bold text-sm">🔴 Cannot Control</span>
+                  <span id="count-cannot" class="px-2 py-0.5 rounded-full bg-white/25 text-xs font-extrabold">0</span>
+                </div>
+                <div id="basket-list-cannot" class="flex flex-wrap gap-1 min-h-[22px]"></div>
+              </div>
+
+              <!-- Yellow Basket: Partly Control -->
+              <div data-basket="partly"
+                class="sort-basket rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-500 text-amber-950 p-3 border-2 border-amber-200 shadow-md transition-all">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-display font-bold text-sm">🟡 Partly Control</span>
+                  <span id="count-partly" class="px-2 py-0.5 rounded-full bg-white/50 text-xs font-extrabold">0</span>
+                </div>
+                <div id="basket-list-partly" class="flex flex-wrap gap-1 min-h-[22px]"></div>
+              </div>
+
+              <!-- Green Basket: Can Control -->
+              <div data-basket="can"
+                class="sort-basket rounded-2xl bg-gradient-to-r from-emerald-500 to-green-600 text-white p-3 border-2 border-emerald-300 shadow-md transition-all">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-display font-bold text-sm">🟢 Can Control</span>
+                  <span id="count-can" class="px-2 py-0.5 rounded-full bg-white/25 text-xs font-extrabold">0</span>
+                </div>
+                <div id="basket-list-can" class="flex flex-wrap gap-1 min-h-[22px]"></div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- DRYING RACK ("MY NEW THOUGHTS") (5 cols on LG) -->
+        <div id="drying-rack-section" class="lg:col-span-5 bg-amber-50/95 rounded-3xl border-3 border-amber-300/80 shadow-lg p-5 relative overflow-hidden transition-all">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="font-display font-bold text-lg sm:text-xl text-amber-950 flex items-center gap-2">
+                <i class="fa-solid fa-shirt text-amber-600"></i>
+                <span>Drying Rack — “My New Thoughts”</span>
+              </h3>
+              <p class="text-xs sm:text-sm text-amber-900/80">Your washed, positive thoughts &amp; action steps stay pinned here even when you wash a new worry!</p>
+            </div>
+            <span id="drying-rack-count" class="px-3 py-1 rounded-full bg-amber-200 text-amber-950 font-bold text-xs">
+              0 Dried &amp; Ready
+            </span>
+          </div>
+
+          <!-- Wooden Clothesline Bar -->
+          <div class="h-2.5 w-full rounded-full bg-gradient-to-r from-amber-700 via-amber-600 to-amber-700 shadow-inner mb-4"></div>
+
+          <!-- Hanging Cards Grid -->
+          <div id="drying-rack-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4 min-h-[115px]"></div>
+        </div>
+
+      </section>
+
     </div>
   </main>
 
@@ -928,18 +882,14 @@
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2">
+        <div class="flex items-center gap-2">
           <button type="button" id="btn-export-txt"
-            class="px-3 py-2 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 border border-sky-300 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer"
-            title="Download all saved receipts and drying rack thoughts as a readable TXT file">
-            <i class="fa-solid fa-file-lines"></i>
-            <span>Export TXT</span>
+            class="px-3 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 border border-sky-300 text-xs font-bold transition cursor-pointer">
+            <i class="fa-solid fa-file-lines mr-1"></i>Export .TXT
           </button>
           <button type="button" id="btn-export-json"
-            class="px-3 py-2 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-900 border border-purple-300 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer"
-            title="Download full data backup as JSON">
-            <i class="fa-solid fa-download"></i>
-            <span>Backup JSON</span>
+            class="px-3 py-1.5 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-900 border border-purple-300 text-xs font-bold transition cursor-pointer">
+            <i class="fa-solid fa-download mr-1"></i>Backup .JSON
           </button>
           <button type="button" id="btn-close-history" aria-label="Close Saved Receipts"
             class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center cursor-pointer">
@@ -949,13 +899,11 @@
       </div>
 
       <!-- Saved Receipts List -->
-      <div id="history-list-container" class="flex-1 overflow-y-auto py-4 space-y-3 pr-1 min-h-[180px]">
-        <!-- Populated dynamically -->
-      </div>
+      <div id="history-list-container" class="flex-1 overflow-y-auto py-4 space-y-3 pr-1"></div>
 
-      <!-- Footer with Safe Clear All Confirmation -->
-      <div class="pt-3 border-t-2 border-slate-100 flex flex-wrap items-center justify-between gap-3">
-        <div id="clear-all-default-bar" class="w-full flex flex-wrap items-center justify-between gap-2">
+      <!-- Footer -->
+      <div class="pt-3 border-t-2 border-slate-100">
+        <div id="clear-all-default-bar" class="flex flex-wrap items-center justify-between gap-2">
           <span class="text-xs text-slate-500">
             <i class="fa-solid fa-shield-halved text-emerald-600 mr-1"></i> Zero server uploads — stays in your browser.
           </span>
