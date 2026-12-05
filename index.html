@@ -139,7 +139,11 @@
         margin: 12mm;
       }
       html, body {
+        display: block !important;
         height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
         overflow: visible !important;
         background: #ffffff !important;
       }
@@ -148,15 +152,24 @@
       }
       #receipt-modal {
         position: static !important;
+        inset: auto !important;
         display: block !important;
-        background: transparent !important;
+        align-items: flex-start !important;
+        justify-content: flex-start !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
         padding: 0 !important;
+        background: transparent !important;
         overflow: visible !important;
       }
       #receipt-modal > div {
+        display: block !important;
         max-width: 100% !important;
         width: 100% !important;
         margin: 0 !important;
+        padding: 0 !important;
         transform: none !important;
         animation: none !important;
       }
