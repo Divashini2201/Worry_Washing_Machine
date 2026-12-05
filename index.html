@@ -13,6 +13,108 @@
   <!-- Font Awesome for crisp icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
+  <!-- Firebase SDKs for Cross-Device Visitor Receipt Cloud Storage -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, addDoc, onSnapshot, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    window.__WWM_CLOUD__ = {
+      ready: false,
+      db: null,
+      auth: null,
+      appId: typeof __app_id !== 'undefined' ? __app_id : 'worry-washing-machine-default',
+      user: null,
+      async init(onReceiptsUpdated, onStatusChange) {
+        try {
+          // Uses Canvas-provided config or a custom GitHub Pages Firebase config if added below
+          const rawConfig = typeof __firebase_config !== 'undefined'
+            ? __firebase_config
+            : (window.__GITHUB_PAGES_FIREBASE_CONFIG__ ? JSON.stringify(window.__GITHUB_PAGES_FIREBASE_CONFIG__) : null);
+
+          if (!rawConfig) {
+            if (onStatusChange) onStatusChange('local-only');
+            return;
+          }
+
+          const firebaseConfig = JSON.parse(rawConfig);
+          const app = initializeApp(firebaseConfig);
+          const auth = getAuth(app);
+          const db = getFirestore(app);
+
+          this.app = app;
+          this.auth = auth;
+          this.db = db;
+
+          // RULE 3: Authenticate BEFORE any Firestore queries
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+
+          this.user = auth.currentUser;
+          if (!this.user) return;
+          this.ready = true;
+          if (onStatusChange) onStatusChange('cloud-connected');
+
+          // RULE 1: Strict public collection path for shared visitor receipts
+          const receiptsRef = collection(db, 'artifacts', this.appId, 'public', 'data', 'visitor_receipts');
+
+          // RULE 2: Simple collection query (sorting handled in JS memory)
+          onSnapshot(
+            receiptsRef,
+            (snapshot) => {
+              const cloudList = [];
+              snapshot.forEach((docSnap) => {
+                cloudList.push({
+                  cloudDocId: docSnap.id,
+                  ...docSnap.data()
+                });
+              });
+              // Sort newest first in JavaScript memory
+              cloudList.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+              if (onReceiptsUpdated) onReceiptsUpdated(cloudList);
+            },
+            (err) => {
+              console.warn('Cloud sync listener notice:', err);
+              if (onStatusChange) onStatusChange('local-fallback');
+            }
+          );
+        } catch (err) {
+          console.warn('Cloud init fallback to local:', err);
+          if (onStatusChange) onStatusChange('local-fallback');
+        }
+      },
+      async saveVisitorReceipt(record) {
+        if (!this.ready || !this.db || !this.user) return null;
+        try {
+          const receiptsRef = collection(this.db, 'artifacts', this.appId, 'public', 'data', 'visitor_receipts');
+          const docRef = await addDoc(receiptsRef, {
+            visitorName: record.visitorName || 'Anonymous Student',
+            createdAt: record.createdAt,
+            items: record.items,
+            userAgentShort: (navigator.platform || 'Web'),
+            uid: this.user.uid
+          });
+          return docRef.id;
+        } catch (err) {
+          console.warn('Failed to save visitor receipt to cloud:', err);
+          return null;
+        }
+      },
+      async deleteVisitorReceipt(cloudDocId) {
+        if (!this.ready || !this.db || !this.user || !cloudDocId) return;
+        try {
+          const docRef = doc(this.db, 'artifacts', this.appId, 'public', 'data', 'visitor_receipts', cloudDocId);
+          await deleteDoc(docRef);
+        } catch (err) {
+          console.warn('Could not delete cloud receipt:', err);
+        }
+      }
+    };
+  </script>
+
   <style>
     :root {
       --sky-light: #e0f2fe;
@@ -289,15 +391,15 @@
 
           <span id="save-status-badge"
             class="px-3 py-1.5 rounded-2xl bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-extrabold flex items-center gap-1.5 shadow-2xs transition-all"
-            title="All your inputs are automatically saved privately in this browser">
-            <i class="fa-solid fa-cloud-check text-emerald-600"></i>
-            <span id="save-status-text">Saved locally ✓</span>
+            title="Receipts are saved to the shared cloud log and this browser">
+            <i id="save-status-icon" class="fa-solid fa-cloud-arrow-up text-emerald-600"></i>
+            <span id="save-status-text">Connecting Cloud...</span>
           </span>
 
           <button id="btn-open-history" type="button"
             class="px-3.5 py-2.5 rounded-2xl bg-pink-100 hover:bg-pink-200 text-pink-950 font-bold text-sm border-2 border-pink-300 transition flex items-center gap-2 shadow-sm cursor-pointer">
             <i class="fa-solid fa-receipt text-pink-600"></i>
-            <span>Saved Receipts</span>
+            <span>All Visitor Receipts</span>
             <span id="history-count-badge" class="px-2 py-0.5 rounded-full bg-pink-600 text-white text-xs font-extrabold">0</span>
           </button>
 
@@ -497,13 +599,23 @@
 
             <!-- Custom Worry Form -->
             <form id="form-add-worry" class="space-y-3 bg-sky-50/90 p-4 rounded-2xl border-2 border-sky-200">
-              <div>
-                <label for="input-worry-text" class="block text-xs font-extrabold text-blue-950 uppercase tracking-wide mb-1">
-                  Or type your own future worry:
-                </label>
-                <input id="input-worry-text" type="text" maxlength="140" required
-                  placeholder="e.g., What if I don't pass my final semester?"
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-sky-200 focus:border-sky-500 focus:outline-none text-sm font-semibold text-slate-800" />
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="sm:col-span-1">
+                  <label for="input-visitor-name" class="block text-xs font-extrabold text-blue-950 uppercase tracking-wide mb-1">
+                    Your Name / Nickname <span class="font-normal text-slate-500">(Optional)</span>
+                  </label>
+                  <input id="input-visitor-name" type="text" maxlength="40"
+                    placeholder="e.g., Aina / Alex"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-sky-200 focus:border-sky-500 focus:outline-none text-sm font-semibold text-slate-800" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="input-worry-text" class="block text-xs font-extrabold text-blue-950 uppercase tracking-wide mb-1">
+                    Or type your own future worry:
+                  </label>
+                  <input id="input-worry-text" type="text" maxlength="140" required
+                    placeholder="e.g., What if I don't pass my final semester?"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-sky-200 focus:border-sky-500 focus:outline-none text-sm font-semibold text-slate-800" />
+                </div>
               </div>
 
               <div>
@@ -1009,7 +1121,8 @@
           <p class="text-xs font-bold text-slate-500 uppercase tracking-widest mt-0.5">
             CBT Therapeutic Wash Cycle Receipt
           </p>
-          <p id="receipt-date" class="text-xs text-slate-400 mt-1"></p>
+          <p id="receipt-visitor-label" class="text-xs font-extrabold text-blue-800 mt-1"></p>
+          <p id="receipt-date" class="text-xs text-slate-400 mt-0.5"></p>
         </div>
 
         <div id="receipt-items-container" class="space-y-4 text-sm"></div>
@@ -1043,18 +1156,18 @@
           <i class="fa-solid fa-receipt"></i>
         </div>
         <div>
-          <h2 class="font-display font-bold text-2xl text-blue-950">Saved Worry Receipts &amp; History</h2>
-          <p class="text-xs sm:text-sm text-slate-600">
-            Stored privately in your browser’s local storage — export backups or revisit past reflections anytime.
+          <h2 class="font-display font-bold text-2xl text-blue-950">All Visitor Worry Receipts</h2>
+          <p id="history-subtitle-text" class="text-xs sm:text-sm text-slate-600">
+            Every visitor’s completed Worry Receipt is collected here so you can review and export all reflections.
           </p>
         </div>
       </div>
 
       <!-- Export & Backup Toolbar -->
       <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-2xl bg-sky-50 border border-sky-200 mb-4">
-        <span class="text-xs font-extrabold text-blue-950 flex items-center gap-1.5">
-          <i class="fa-solid fa-shield-heart text-sky-600"></i>
-          100% Private Local Storage
+        <span id="storage-mode-label" class="text-xs font-extrabold text-blue-950 flex items-center gap-1.5">
+          <i class="fa-solid fa-cloud-check text-sky-600"></i>
+          Shared Visitor Receipt Log
         </span>
         <div class="flex flex-wrap items-center gap-2">
           <button id="btn-export-txt" type="button"
@@ -1261,23 +1374,41 @@
       selectedStrategyIndex: 0,
       activeReframeId: null,
       hasSeenWelcome: false,
+      visitorName: '',
       worries: [],
       dryingRackItems: [],
-      savedReceipts: []
+      savedReceipts: [],
+      cloudReceipts: []
     };
 
     let activeReceiptSnapshot = null;
     let saveIndicatorTimer = null;
+    let isCloudActive = false;
+
+    function getAllCombinedReceipts() {
+      if (isCloudActive && state.cloudReceipts.length > 0) {
+        return state.cloudReceipts;
+      }
+      // Merge cloud + any local receipts without duplicates
+      const map = new Map();
+      state.cloudReceipts.forEach((r) => map.set(r.createdAt + '_' + (r.visitorName || ''), r));
+      state.savedReceipts.forEach((r) => {
+        const key = r.createdAt + '_' + (r.visitorName || '');
+        if (!map.has(key)) map.set(key, r);
+      });
+      return Array.from(map.values()).sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+    }
 
     function saveStateToLocalStorage() {
       try {
         const payload = {
-          version: 1,
+          version: 2,
           updatedAt: new Date().toISOString(),
           currentStage: state.currentStage,
           maxUnlockedStage: state.maxUnlockedStage,
           selectedStrategyIndex: state.selectedStrategyIndex,
           hasSeenWelcome: state.hasSeenWelcome,
+          visitorName: state.visitorName,
           worries: state.worries,
           dryingRackItems: state.dryingRackItems,
           savedReceipts: state.savedReceipts
@@ -1300,6 +1431,7 @@
         if (typeof parsed.maxUnlockedStage === 'number') state.maxUnlockedStage = Math.min(4, Math.max(1, parsed.maxUnlockedStage));
         if (typeof parsed.selectedStrategyIndex === 'number') state.selectedStrategyIndex = parsed.selectedStrategyIndex;
         if (typeof parsed.hasSeenWelcome === 'boolean') state.hasSeenWelcome = parsed.hasSeenWelcome;
+        if (typeof parsed.visitorName === 'string') state.visitorName = parsed.visitorName;
         if (Array.isArray(parsed.worries)) state.worries = parsed.worries;
         if (Array.isArray(parsed.dryingRackItems)) state.dryingRackItems = parsed.dryingRackItems;
         if (Array.isArray(parsed.savedReceipts)) state.savedReceipts = parsed.savedReceipts;
@@ -1319,7 +1451,7 @@
       badge.classList.add('ring-2', 'ring-emerald-300');
       clearTimeout(saveIndicatorTimer);
       saveIndicatorTimer = setTimeout(() => {
-        textEl.textContent = 'Saved locally ✓';
+        textEl.textContent = isCloudActive ? 'Cloud Sync On ✓' : 'Saved locally ✓';
         badge.classList.remove('ring-2', 'ring-emerald-300');
       }, 450);
     }
@@ -1328,14 +1460,14 @@
       const entry = {
         id: worryItem.id,
         text: worryItem.text,
-        reframed: worryItem.reframed || generateSuggestedReframe(worryItem),
-        strategy: worryItem.strategy || `${COPING_STRATEGIES[state.selectedStrategyIndex].icon} ${COPING_STRATEGIES[state.selectedStrategyIndex].name}`,
-        action: worryItem.action || 'Take 3 deep breaths and write down my next small step.',
-        control: worryItem.control || 'partly',
-        savedAt: new Date().toISOString()
+        why: worryItem.why || '',
+        control: worryItem.control,
+        reframed: worryItem.reframed,
+        strategy: worryItem.strategy,
+        action: worryItem.action,
+        driedAt: new Date().toISOString()
       };
-
-      const existingIdx = state.dryingRackItems.findIndex((d) => d.id === entry.id);
+      const existingIdx = state.dryingRackItems.findIndex((d) => d.id === worryItem.id);
       if (existingIdx >= 0) {
         state.dryingRackItems[existingIdx] = entry;
       } else {
@@ -1343,7 +1475,7 @@
       }
     }
 
-    function archiveCurrentReceipt() {
+    async function archiveCurrentReceipt() {
       if (state.worries.length === 0) return null;
       const defaultStrat = `${COPING_STRATEGIES[state.selectedStrategyIndex].icon} ${COPING_STRATEGIES[state.selectedStrategyIndex].name}`;
       const snapshotItems = state.worries.map((w) => ({
@@ -1355,20 +1487,36 @@
         action: w.action || 'Take one calm breath and start with a 5-minute step today.'
       }));
 
+      const nameInput = document.getElementById('input-visitor-name');
+      const visitorName = (nameInput && nameInput.value.trim()) || state.visitorName || 'Anonymous Student';
+      state.visitorName = visitorName;
+
       // Avoid duplicating identical consecutive receipt if clicked twice immediately
-      const latest = state.savedReceipts[0];
-      if (latest && JSON.stringify(latest.items) === JSON.stringify(snapshotItems)) {
+      const allCurrent = getAllCombinedReceipts();
+      const latest = allCurrent[0];
+      if (latest && latest.visitorName === visitorName && JSON.stringify(latest.items) === JSON.stringify(snapshotItems)) {
         return latest;
       }
 
       const record = {
         id: 'rcpt-' + Date.now(),
+        visitorName,
         createdAt: new Date().toISOString(),
         items: snapshotItems
       };
 
       state.savedReceipts.unshift(record);
       saveStateToLocalStorage();
+
+      // Also save to shared cloud database so you can view receipts from ANY visitor
+      if (window.__WWM_CLOUD__ && window.__WWM_CLOUD__.ready) {
+        const cloudId = await window.__WWM_CLOUD__.saveVisitorReceipt(record);
+        if (cloudId) {
+          record.cloudDocId = cloudId;
+          showToast('☁️ Receipt saved to shared visitor log!', 'success');
+        }
+      }
+
       return record;
     }
 
@@ -1451,7 +1599,7 @@
     function renderHistoryBadge() {
       const badge = document.getElementById('history-count-badge');
       if (badge) {
-        badge.textContent = state.savedReceipts.length;
+        badge.textContent = getAllCombinedReceipts().length;
       }
     }
 
@@ -1871,23 +2019,27 @@
     }
 
     // --- 5. RECEIPT GENERATOR & HISTORY ARCHIVE ---
-    function openReceiptModal(savedReceiptRecord = null, shouldArchive = true) {
+    async function openReceiptModal(savedReceiptRecord = null, shouldArchive = true) {
       const container = document.getElementById('receipt-items-container');
       const dateEl = document.getElementById('receipt-date');
+      const visitorEl = document.getElementById('receipt-visitor-label');
       const titleEl = document.getElementById('receipt-modal-title');
 
       let itemsToDisplay = [];
       let receiptTimestamp = new Date();
+      let displayVisitor = state.visitorName || 'Anonymous Student';
 
       if (savedReceiptRecord) {
         activeReceiptSnapshot = savedReceiptRecord;
         itemsToDisplay = savedReceiptRecord.items || [];
         receiptTimestamp = new Date(savedReceiptRecord.createdAt);
-        titleEl.textContent = 'Saved Worry Receipt';
+        displayVisitor = savedReceiptRecord.visitorName || 'Anonymous Student';
+        titleEl.textContent = 'Saved Visitor Worry Receipt';
       } else {
         if (shouldArchive && state.worries.length > 0) {
-          const archived = archiveCurrentReceipt();
+          const archived = await archiveCurrentReceipt();
           activeReceiptSnapshot = archived;
+          if (archived && archived.visitorName) displayVisitor = archived.visitorName;
           renderHistoryBadge();
         } else {
           activeReceiptSnapshot = null;
@@ -1896,6 +2048,7 @@
         titleEl.textContent = 'Your Worry Receipt';
       }
 
+      visitorEl.textContent = `Student / Visitor: ${displayVisitor}`;
       dateEl.textContent = receiptTimestamp.toLocaleDateString(undefined, {
         weekday: 'short', year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
       });
@@ -1929,10 +2082,10 @@
       modal.classList.add('flex');
       sfx.playChime();
     }
-
-    function formatReceiptPlainText(items, dateObj = new Date()) {
+    function formatReceiptPlainText(items, dateObj = new Date(), visitorName = 'Anonymous Student') {
       const lines = [
         '=== THE WORRY WASHING MACHINE: WORRY RECEIPT ===',
+        `Visitor: ${visitorName}`,
         `Date: ${dateObj.toLocaleString()}`,
         ''
       ];
@@ -1966,7 +2119,8 @@
     function copyReceiptToClipboard() {
       const sourceItems = activeReceiptSnapshot ? activeReceiptSnapshot.items : state.worries;
       const sourceDate = activeReceiptSnapshot ? new Date(activeReceiptSnapshot.createdAt) : new Date();
-      copyTextToClipboard(formatReceiptPlainText(sourceItems, sourceDate), '📋 Worry Receipt copied to clipboard!');
+      const sourceVisitor = activeReceiptSnapshot ? (activeReceiptSnapshot.visitorName || 'Anonymous Student') : (state.visitorName || 'Anonymous Student');
+      copyTextToClipboard(formatReceiptPlainText(sourceItems, sourceDate, sourceVisitor), '📋 Worry Receipt copied to clipboard!');
     }
 
     function openHistoryModal() {
@@ -1989,15 +2143,16 @@
 
     function renderHistoryList() {
       const container = document.getElementById('history-list-container');
+      const allReceipts = getAllCombinedReceipts();
       renderHistoryBadge();
 
-      if (state.savedReceipts.length === 0) {
+      if (allReceipts.length === 0) {
         container.innerHTML = `
           <div class="text-center py-10 px-4 rounded-2xl border-2 border-dashed border-pink-200 bg-pink-50/40">
             <div class="text-3xl mb-2">🧾</div>
-            <p class="font-display font-bold text-base text-blue-950">No Saved Worry Receipts Yet</p>
+            <p class="font-display font-bold text-base text-blue-950">No Visitor Worry Receipts Yet</p>
             <p class="text-xs text-slate-600 mt-1 max-w-sm mx-auto">
-              Complete a 4-step wash cycle and click <strong>“Hang All &amp; Print Worry Receipt”</strong> to save your progress here!
+              Whenever a visitor completes a wash cycle and prints their Worry Receipt, it will automatically appear here!
             </p>
           </div>
         `;
@@ -2005,35 +2160,40 @@
       }
 
       container.innerHTML = '';
-      state.savedReceipts.forEach((rcpt, idx) => {
+      allReceipts.forEach((rcpt, idx) => {
         const dt = new Date(rcpt.createdAt);
         const dateStr = dt.toLocaleDateString(undefined, {
           weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit'
         });
         const firstItem = rcpt.items[0] || {};
         const extraCount = rcpt.items.length - 1;
+        const visitorBadge = rcpt.visitorName || 'Anonymous Student';
+        const rcptLookupKey = rcpt.cloudDocId || rcpt.id;
 
         const card = document.createElement('div');
         card.className = 'p-4 rounded-2xl bg-slate-50 border-2 border-slate-200 hover:border-pink-300 transition space-y-2.5';
         card.innerHTML = `
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               <span class="px-2.5 py-0.5 rounded-full bg-pink-100 text-pink-900 font-extrabold text-xs">
-                Receipt #${state.savedReceipts.length - idx}
+                #${allReceipts.length - idx}
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-900 font-extrabold text-xs">
+                👤 ${escapeHTML(visitorBadge)}
               </span>
               <span class="text-xs font-semibold text-slate-500">${escapeHTML(dateStr)}</span>
             </div>
             <div class="flex items-center gap-1.5">
-              <button type="button" data-view-rcpt="${rcpt.id}"
+              <button type="button" data-view-rcpt="${rcptLookupKey}"
                 class="btn-view-saved-rcpt px-2.5 py-1 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-bold transition cursor-pointer">
                 <i class="fa-solid fa-eye mr-1"></i>View / Print
               </button>
-              <button type="button" data-copy-rcpt="${rcpt.id}"
+              <button type="button" data-copy-rcpt="${rcptLookupKey}"
                 class="btn-copy-saved-rcpt px-2.5 py-1 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-bold transition cursor-pointer"
                 title="Copy receipt text">
                 <i class="fa-regular fa-copy"></i>
               </button>
-              <button type="button" data-del-rcpt="${rcpt.id}"
+              <button type="button" data-del-rcpt="${rcptLookupKey}"
                 class="btn-del-saved-rcpt px-2.5 py-1 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-bold transition cursor-pointer"
                 title="Delete this receipt">
                 <i class="fa-solid fa-trash-can"></i>
@@ -2076,38 +2236,29 @@
         exportedAt: new Date().toISOString(),
         activeWorries: state.worries,
         dryingRackThoughts: state.dryingRackItems,
-        savedReceipts: state.savedReceipts
+        allVisitorReceipts: getAllCombinedReceipts()
       };
       const dateSlug = new Date().toISOString().slice(0, 10);
-      triggerDownloadFile(`worry-washing-machine-backup-${dateSlug}.json`, JSON.stringify(exportPayload, null, 2), 'application/json');
-      showToast('📦 Downloaded JSON backup!', 'success');
+      triggerDownloadFile(`worry-washing-machine-visitor-receipts-${dateSlug}.json`, JSON.stringify(exportPayload, null, 2), 'application/json');
+      showToast('📦 Downloaded all visitor receipts (.json)!', 'success');
     }
 
     function exportAllDataAsTXT() {
+      const allReceipts = getAllCombinedReceipts();
       const lines = [
         '====================================================',
-        '   THE WORRY WASHING MACHINE — SAVED PROGRESS & RECEIPTS',
+        '   THE WORRY WASHING MACHINE — ALL VISITOR RECEIPTS',
         `   Exported: ${new Date().toLocaleString()}`,
         '====================================================',
         '',
-        '--- DRYING RACK ("MY NEW THOUGHTS") ---'
+        '--- SAVED VISITOR WORRY RECEIPTS ---'
       ];
 
-      if (state.dryingRackItems.length === 0) {
-        lines.push('(No thoughts pinned on the drying rack yet)');
-      } else {
-        state.dryingRackItems.forEach((d, i) => {
-          lines.push(`${i + 1}. "${d.reframed}"`);
-          lines.push(`   Coping: ${d.strategy} | Action: ${d.action}`);
-        });
-      }
-
-      lines.push('', '--- SAVED WORRY RECEIPTS ---');
-      if (state.savedReceipts.length === 0) {
+      if (allReceipts.length === 0) {
         lines.push('(No saved receipts yet)');
       } else {
-        state.savedReceipts.forEach((rcpt, idx) => {
-          lines.push('', `Receipt #${idx + 1} (${new Date(rcpt.createdAt).toLocaleString()}):`);
+        allReceipts.forEach((rcpt, idx) => {
+          lines.push('', `Receipt #${idx + 1} | Visitor: ${rcpt.visitorName || 'Anonymous Student'} | Date: ${new Date(rcpt.createdAt).toLocaleString()}`);
           rcpt.items.forEach((item, j) => {
             lines.push(`  [${j + 1}] Before: "${item.text}"`);
             lines.push(`      After:  "${item.reframed}"`);
@@ -2117,7 +2268,7 @@
       }
 
       const dateSlug = new Date().toISOString().slice(0, 10);
-      triggerDownloadFile(`worry-washing-machine-summary-${dateSlug}.txt`, lines.join('\n'), 'text/plain');
+      triggerDownloadFile(`worry-washing-machine-visitor-receipts-${dateSlug}.txt`, lines.join('\n'), 'text/plain');
       showToast('📄 Downloaded readable TXT summary!', 'success');
     }
 
@@ -2175,7 +2326,44 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       const hasSavedData = loadStateFromLocalStorage();
+      const visitorInputEl = document.getElementById('input-visitor-name');
+      if (visitorInputEl && state.visitorName) {
+        visitorInputEl.value = state.visitorName;
+      }
+      if (visitorInputEl) {
+        visitorInputEl.addEventListener('input', () => {
+          state.visitorName = visitorInputEl.value.trim();
+          saveStateToLocalStorage();
+        });
+      }
+
       renderAll();
+
+      // Initialize Shared Cloud Visitor Receipt Storage
+      if (window.__WWM_CLOUD__) {
+        window.__WWM_CLOUD__.init(
+          (cloudReceiptsList) => {
+            state.cloudReceipts = cloudReceiptsList;
+            renderHistoryBadge();
+            if (!document.getElementById('history-modal').classList.contains('hidden')) {
+              renderHistoryList();
+            }
+          },
+          (status) => {
+            const statusText = document.getElementById('save-status-text');
+            const modeLabel = document.getElementById('storage-mode-label');
+            if (status === 'cloud-connected') {
+              isCloudActive = true;
+              if (statusText) statusText.textContent = 'Cloud Sync On ✓';
+              if (modeLabel) modeLabel.innerHTML = '<i class="fa-solid fa-cloud-check text-emerald-600"></i> Shared Cloud Visitor Log Active';
+            } else {
+              isCloudActive = false;
+              if (statusText) statusText.textContent = 'Saved locally ✓';
+              if (modeLabel) modeLabel.innerHTML = '<i class="fa-solid fa-hard-drive text-sky-600"></i> Browser Local Storage (Add Firebase config for cross-device sync)';
+            }
+          }
+        );
+      }
 
       if (!hasSavedData && !state.hasSeenWelcome) {
         openWelcomeModal();
@@ -2189,10 +2377,12 @@
       document.getElementById('btn-export-json').addEventListener('click', exportAllDataAsJSON);
       document.getElementById('btn-export-txt').addEventListener('click', exportAllDataAsTXT);
 
-      document.getElementById('history-list-container').addEventListener('click', (e) => {
+      document.getElementById('history-list-container').addEventListener('click', async (e) => {
+        const allReceipts = getAllCombinedReceipts();
         const viewBtn = e.target.closest('.btn-view-saved-rcpt');
         if (viewBtn) {
-          const rcpt = state.savedReceipts.find((r) => r.id === viewBtn.dataset.viewRcpt);
+          const key = viewBtn.dataset.viewRcpt;
+          const rcpt = allReceipts.find((r) => (r.cloudDocId || r.id) === key);
           if (rcpt) {
             closeHistoryModal();
             openReceiptModal(rcpt, false);
@@ -2202,20 +2392,29 @@
 
         const copyBtn = e.target.closest('.btn-copy-saved-rcpt');
         if (copyBtn) {
-          const rcpt = state.savedReceipts.find((r) => r.id === copyBtn.dataset.copyRcpt);
+          const key = copyBtn.dataset.copyRcpt;
+          const rcpt = allReceipts.find((r) => (r.cloudDocId || r.id) === key);
           if (rcpt) {
-            copyTextToClipboard(formatReceiptPlainText(rcpt.items, new Date(rcpt.createdAt)), '📋 Saved receipt copied!');
+            copyTextToClipboard(
+              formatReceiptPlainText(rcpt.items, new Date(rcpt.createdAt), rcpt.visitorName || 'Anonymous Student'),
+              '📋 Saved receipt copied!'
+            );
           }
           return;
         }
 
         const delBtn = e.target.closest('.btn-del-saved-rcpt');
         if (delBtn) {
-          const id = delBtn.dataset.delRcpt;
-          state.savedReceipts = state.savedReceipts.filter((r) => r.id !== id);
+          const key = delBtn.dataset.delRcpt;
+          const targetRcpt = allReceipts.find((r) => (r.cloudDocId || r.id) === key);
+          if (targetRcpt && targetRcpt.cloudDocId && window.__WWM_CLOUD__) {
+            await window.__WWM_CLOUD__.deleteVisitorReceipt(targetRcpt.cloudDocId);
+          }
+          state.savedReceipts = state.savedReceipts.filter((r) => (r.cloudDocId || r.id) !== key);
+          state.cloudReceipts = state.cloudReceipts.filter((r) => (r.cloudDocId || r.id) !== key);
           saveStateToLocalStorage();
           renderHistoryList();
-          showToast('🗑️ Saved receipt removed.', 'info');
+          showToast('🗑️ Receipt removed.', 'info');
         }
       });
 
