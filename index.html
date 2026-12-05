@@ -135,18 +135,51 @@
 
     /* Print Styling for Receipt */
     @media print {
-      body * {
-        visibility: hidden;
+      @page {
+        margin: 12mm;
       }
-      #receipt-print-area, #receipt-print-area * {
-        visibility: visible;
+      html, body {
+        height: auto !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+      }
+      body > *:not(#receipt-modal) {
+        display: none !important;
+      }
+      #receipt-modal {
+        position: static !important;
+        display: block !important;
+        background: transparent !important;
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+      #receipt-modal > div {
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        transform: none !important;
+        animation: none !important;
+      }
+      #receipt-modal-header,
+      #btn-receipt-wash-another {
+        display: none !important;
       }
       #receipt-print-area {
-        position: fixed;
-        left: 0;
-        top: 0;
-        width: 100%;
+        position: static !important;
+        width: 100% !important;
+        max-width: 580px !important;
+        margin: 0 auto !important;
+        padding: 16px !important;
+        border: 2px solid #cbd5e1 !important;
+        border-radius: 16px !important;
         box-shadow: none !important;
+      }
+      #receipt-print-area::after {
+        display: none !important;
+      }
+      #receipt-items-container > div {
+        break-inside: avoid;
+        page-break-inside: avoid;
       }
     }
 
@@ -938,7 +971,7 @@
   <div id="receipt-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 overflow-y-auto">
     <div class="max-w-lg w-full my-auto receipt-slide">
       <!-- Receipt Controls Bar -->
-      <div class="flex items-center justify-between bg-blue-950 text-white px-4 py-3 rounded-t-3xl">
+      <div id="receipt-modal-header" class="flex items-center justify-between bg-blue-950 text-white px-4 py-3 rounded-t-3xl">
         <span class="font-display font-bold text-base flex items-center gap-2">
           <i class="fa-solid fa-receipt text-pink-400"></i>
           <span id="receipt-modal-title">Your Worry Receipt</span>
