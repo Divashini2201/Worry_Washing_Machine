@@ -1,0 +1,2572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Worry Washing Machine: Spin, Sort, Spin & Dry</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka for playful rounded headings, Nunito for clean friendly body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome for crisp icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    :root {
+      --sky-light: #e0f2fe;
+      --sky-mid: #bae6fd;
+      --lavender: #f3e8ff;
+      --pink-soft: #fce7f3;
+      --mint-soft: #dcfce7;
+      --yellow-soft: #fef9c3;
+      --navy-ink: #1e3a8a;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: radial-gradient(circle at top left, #e0f2fe 0%, #f0f9ff 45%, #f5f3ff 100%);
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Floating Background Bubbles */
+    @keyframes floatBubble {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-16px) scale(1.04); }
+    }
+    .bubble-bg {
+      animation: floatBubble 7s ease-in-out infinite;
+    }
+
+    /* Washing Drum Spin & Tumble Animations */
+    @keyframes spinDrum {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(190deg); }
+      50% { transform: rotate(360deg); }
+      75% { transform: rotate(520deg); }
+      100% { transform: rotate(720deg); }
+    }
+
+    @keyframes waterSwirl {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.08); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+
+    @keyframes tumbleCard {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(18px, -22px) rotate(95deg); }
+      50% { transform: translate(-15px, -10px) rotate(195deg); }
+      75% { transform: translate(12px, 18px) rotate(290deg); }
+      100% { transform: translate(0, 0) rotate(360deg); }
+    }
+
+    .drum-spinning .drum-rotor {
+      animation: spinDrum 1.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    }
+
+    .drum-spinning .water-wave {
+      animation: waterSwirl 2.2s linear infinite;
+    }
+
+    .drum-spinning .tumble-item {
+      animation: tumbleCard 1.4s ease-in-out infinite;
+    }
+
+    /* Gentle Sway for Clothes on Drying Rack */
+    @keyframes gentleSway {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2deg); }
+    }
+    .hanging-card {
+      transform-origin: top center;
+      animation: gentleSway 4s ease-in-out infinite;
+    }
+
+    /* Guided Attention Pulse & Bounce Pointer */
+    @keyframes gentlePulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.45); }
+      50% { box-shadow: 0 0 0 10px rgba(14, 165, 233, 0); }
+    }
+    .guide-glow {
+      animation: gentlePulseGlow 2s infinite;
+    }
+
+    @keyframes pointerBounce {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .pointer-bounce {
+      animation: pointerBounce 1.2s ease-in-out infinite;
+    }
+
+    /* Receipt Slide Out from Machine Slot */
+    @keyframes slideOutReceipt {
+      0% { transform: translateY(-14px); opacity: 0.3; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+    .receipt-slide {
+      animation: slideOutReceipt 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Receipt Zigzag Bottom Edge */
+    .receipt-paper {
+      background: #ffffff;
+      position: relative;
+      box-shadow: 0 10px 25px -5px rgba(30, 58, 138, 0.12);
+    }
+    .receipt-paper::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -10px;
+      width: 100%;
+      height: 10px;
+      background: linear-gradient(-45deg, transparent 5px, #ffffff 5px),
+                  linear-gradient(45deg, transparent 5px, #ffffff 5px);
+      background-size: 12px 10px;
+    }
+
+    /* Print Styling for Receipt */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #receipt-print-area, #receipt-print-area * {
+        visibility: visible;
+      }
+      #receipt-print-area {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none !important;
+      }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #93c5fd;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #60a5fa;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-sky-200 selection:text-blue-900">
+
+  <!-- Decorative Pastel Bubbles -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="bubble-bg absolute top-10 left-8 w-20 h-20 rounded-full bg-white/60 border-2 border-sky-200/70"></div>
+    <div class="bubble-bg absolute top-32 right-12 w-14 h-14 rounded-full bg-purple-100/60 border-2 border-purple-200/70" style="animation-delay: 1.5s;"></div>
+    <div class="bubble-bg absolute bottom-20 left-16 w-24 h-24 rounded-full bg-pink-100/50 border-2 border-pink-200/60" style="animation-delay: 3s;"></div>
+    <div class="bubble-bg absolute bottom-32 right-20 w-16 h-16 rounded-full bg-emerald-100/50 border-2 border-emerald-200/60" style="animation-delay: 2.2s;"></div>
+  </div>
+
+  <!-- Toast / Notification Banner (Replaces alert()) -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- HEADER & OVERVIEW -->
+  <header class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 pt-6 pb-4">
+    <div class="bg-white/85 backdrop-blur-md rounded-3xl border-2 border-sky-200 shadow-lg p-5 sm:p-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- Brand & Title -->
+        <div class="flex items-start sm:items-center gap-4">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-2xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center text-white shadow-md border-4 border-sky-100">
+            <i class="fa-solid fa-soap text-3xl sm:text-4xl"></i>
+          </div>
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-100 text-pink-800 text-xs sm:text-sm font-bold mb-1.5 border border-pink-200">
+              <span>✨ Spin, Sort, Spin &amp; Dry</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-blue-950 tracking-tight leading-tight">
+              The Worry Washing Machine
+            </h1>
+            <p class="text-sm sm:text-base text-slate-600 font-semibold mt-0.5">
+              A CBT-Based Therapeutic Tool for Managing Future Anxiety among University Students
+            </p>
+          </div>
+        </div>
+
+        <!-- Tagline & Action Buttons -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+          <div class="hidden md:block px-3.5 py-2 rounded-2xl bg-amber-100/90 border-2 border-amber-300 text-amber-950 font-display font-semibold text-sm shadow-sm">
+            💛 Wash Your Worries, Wear Your Confidence!
+          </div>
+
+          <span id="save-status-badge"
+            class="px-3 py-1.5 rounded-2xl bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-extrabold flex items-center gap-1.5 shadow-2xs transition-all"
+            title="All your inputs are automatically saved privately in this browser">
+            <i class="fa-solid fa-cloud-check text-emerald-600"></i>
+            <span id="save-status-text">Saved locally ✓</span>
+          </span>
+
+          <button id="btn-open-history" type="button"
+            class="px-3.5 py-2.5 rounded-2xl bg-pink-100 hover:bg-pink-200 text-pink-950 font-bold text-sm border-2 border-pink-300 transition flex items-center gap-2 shadow-sm cursor-pointer">
+            <i class="fa-solid fa-receipt text-pink-600"></i>
+            <span>Saved Receipts</span>
+            <span id="history-count-badge" class="px-2 py-0.5 rounded-full bg-pink-600 text-white text-xs font-extrabold">0</span>
+          </button>
+
+          <button id="btn-open-welcome" type="button"
+            class="px-4 py-2.5 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-sm border-2 border-sky-700 transition flex items-center gap-2 shadow-sm cursor-pointer">
+            <i class="fa-solid fa-circle-question"></i>
+            <span>How It Works</span>
+          </button>
+
+          <button id="btn-toggle-guide" type="button"
+            class="px-4 py-2.5 rounded-2xl bg-purple-100 hover:bg-purple-200 text-purple-900 font-bold text-sm border-2 border-purple-300 transition flex items-center gap-2 shadow-sm cursor-pointer">
+            <i class="fa-solid fa-book-open-reader"></i>
+            <span>About CBT Tool</span>
+          </button>
+
+          <button id="btn-sound-toggle" type="button" aria-label="Toggle Sound Effects"
+            class="p-2.5 rounded-2xl bg-sky-100 hover:bg-sky-200 text-sky-900 font-bold text-sm border-2 border-sky-300 transition flex items-center gap-1.5 shadow-sm cursor-pointer"
+            title="Toggle gentle bubble & spin sounds">
+            <i id="sound-icon" class="fa-solid fa-volume-high"></i>
+            <span class="hidden sm:inline" id="sound-label">Sound On</span>
+          </button>
+
+          <button id="btn-reset-demo" type="button"
+            class="px-3.5 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm border-2 border-slate-300 transition flex items-center gap-1.5 shadow-sm cursor-pointer"
+            title="Start a new worry cycle (keeps your Drying Rack & Saved Receipts)">
+            <i class="fa-solid fa-rotate-left"></i>
+            <span class="hidden sm:inline">New Cycle</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- COLLAPSIBLE CBT INFO PANEL (Matches Infographic Sections) -->
+      <div id="cbt-guide-panel" class="hidden mt-6 pt-5 border-t-2 border-dashed border-sky-200">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Counselling Theory -->
+          <div class="rounded-2xl bg-purple-50 border-2 border-purple-200 p-4">
+            <div class="flex items-center gap-2 text-purple-900 font-display font-bold text-lg mb-1.5">
+              <span class="w-8 h-8 rounded-xl bg-purple-200 flex items-center justify-center"><i class="fa-solid fa-brain"></i></span>
+              Counselling Theory
+            </div>
+            <p class="font-bold text-purple-950 text-sm mb-1">Cognitive Behavioural Therapy (CBT)</p>
+            <p class="text-sm text-slate-700">Helps you identify, challenge, and change unhelpful automatic thoughts into balanced, realistic perspectives.</p>
+          </div>
+
+          <!-- Target Anxiety -->
+          <div class="rounded-2xl bg-pink-50 border-2 border-pink-200 p-4">
+            <div class="flex items-center gap-2 text-pink-900 font-display font-bold text-lg mb-1.5">
+              <span class="w-8 h-8 rounded-xl bg-pink-200 flex items-center justify-center"><i class="fa-solid fa-triangle-exclamation"></i></span>
+              Target Anxiety
+            </div>
+            <p class="font-bold text-pink-950 text-sm mb-1">Future Anxiety in University Students</p>
+            <ul class="text-sm text-slate-700 list-disc list-inside space-y-0.5">
+              <li>Not getting a good job after graduation</li>
+              <li>Financial problems &amp; student debt</li>
+              <li>Uncertain future career or life path</li>
+            </ul>
+          </div>
+
+          <!-- Our Aim -->
+          <div class="rounded-2xl bg-sky-50 border-2 border-sky-200 p-4">
+            <div class="flex items-center gap-2 text-sky-900 font-display font-bold text-lg mb-1.5">
+              <span class="w-8 h-8 rounded-xl bg-sky-200 flex items-center justify-center"><i class="fa-solid fa-bullseye"></i></span>
+              Our Aim
+            </div>
+            <p class="text-sm text-slate-700">To give you a hands-on, calming process to externalize future worries, separate what you can control, and build practical action plans.</p>
+          </div>
+
+          <!-- Example: From Worry to Hope -->
+          <div class="rounded-2xl bg-amber-50 border-2 border-amber-200 p-4 md:col-span-2 lg:col-span-1">
+            <div class="flex items-center gap-2 text-amber-900 font-display font-bold text-lg mb-2">
+              <span class="w-8 h-8 rounded-xl bg-amber-200 flex items-center justify-center"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+              From Worry to Hope
+            </div>
+            <div class="space-y-2 text-xs sm:text-sm">
+              <div class="p-2.5 rounded-xl bg-rose-100/80 border border-rose-200 text-rose-950">
+                <span class="font-bold">😟 Before Washing:</span> “I will never get a good job after graduation.”
+              </div>
+              <div class="p-2.5 rounded-xl bg-emerald-100/80 border border-emerald-200 text-emerald-950">
+                <span class="font-bold">😊 After Washing:</span> “I can improve my skills and try my best. I have options!”
+              </div>
+            </div>
+          </div>
+
+          <!-- How It Solves Future Anxiety -->
+          <div class="rounded-2xl bg-indigo-50 border-2 border-indigo-200 p-4">
+            <div class="flex items-center gap-2 text-indigo-900 font-display font-bold text-lg mb-1.5">
+              <span class="w-8 h-8 rounded-xl bg-indigo-200 flex items-center justify-center"><i class="fa-solid fa-list-check"></i></span>
+              How It Solves Anxiety
+            </div>
+            <ul class="text-xs sm:text-sm text-slate-700 space-y-1">
+              <li>✅ Identifies &amp; organizes scattered worries</li>
+              <li>✅ Clarifies what you can vs. can't control</li>
+              <li>✅ Reframes negative thoughts into realistic ones</li>
+              <li>✅ Builds coping strategies &amp; concrete action plans</li>
+            </ul>
+          </div>
+
+          <!-- Potential Impact -->
+          <div class="rounded-2xl bg-emerald-50 border-2 border-emerald-200 p-4">
+            <div class="flex items-center gap-2 text-emerald-900 font-display font-bold text-lg mb-1.5">
+              <span class="w-8 h-8 rounded-xl bg-emerald-200 flex items-center justify-center"><i class="fa-solid fa-star"></i></span>
+              Potential Impact
+            </div>
+            <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5">
+              <li>⭐ Reduced future anxiety and overwhelm</li>
+              <li>⭐ Improved emotional well-being &amp; clarity</li>
+              <li>⭐ Greater confidence facing graduation &amp; beyond</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- CRYSTAL-CLEAR CURRENT STEP INSTRUCTION BANNER -->
+  <section class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 mb-5">
+    <div id="instruction-banner" class="bg-gradient-to-r from-blue-900 via-indigo-900 to-purple-900 text-white rounded-3xl p-4 sm:p-5 shadow-lg border-2 border-sky-300/60">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div id="banner-step-badge" class="shrink-0 px-3.5 py-1.5 rounded-2xl bg-sky-400 text-blue-950 font-display font-bold text-xs sm:text-sm uppercase tracking-wider shadow">
+            STEP 1 OF 4
+          </div>
+          <div>
+            <h2 id="banner-title" class="font-display font-bold text-lg sm:text-xl text-white leading-snug">
+              Load Your Worry into the Washing Drum
+            </h2>
+            <p id="banner-subtitle" class="text-xs sm:text-sm text-sky-100 mt-0.5">
+              Type a worry on the right (or click a sample worry chip), then click <strong>“Spin the Drum”</strong> to begin!
+            </p>
+          </div>
+        </div>
+
+        <!-- Visual 4-Step Mini Pill Tracker -->
+        <div class="flex items-center gap-1.5 self-start md:self-center bg-white/10 p-1.5 rounded-2xl border border-white/15">
+          <button type="button" data-stage="1" class="banner-step-pill px-2.5 py-1 rounded-xl text-xs font-bold bg-sky-400 text-blue-950 transition cursor-pointer">1. Load</button>
+          <i class="fa-solid fa-chevron-right text-[10px] text-sky-300"></i>
+          <button type="button" data-stage="2" class="banner-step-pill px-2.5 py-1 rounded-xl text-xs font-bold text-sky-200 hover:bg-white/10 transition cursor-pointer">2. Sort</button>
+          <i class="fa-solid fa-chevron-right text-[10px] text-sky-300"></i>
+          <button type="button" data-stage="3" class="banner-step-pill px-2.5 py-1 rounded-xl text-xs font-bold text-sky-200 hover:bg-white/10 transition cursor-pointer">3. Reframe</button>
+          <i class="fa-solid fa-chevron-right text-[10px] text-sky-300"></i>
+          <button type="button" data-stage="4" class="banner-step-pill px-2.5 py-1 rounded-xl text-xs font-bold text-sky-200 hover:bg-white/10 transition cursor-pointer">4. Dry</button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-2.5 rounded-full bg-blue-950/80 overflow-hidden mt-3.5 p-0.5 border border-white/15">
+        <div id="stage-progress-bar" class="h-full rounded-full bg-gradient-to-r from-sky-400 via-amber-300 to-emerald-400 transition-all duration-500" style="width: 25%;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN INTERACTIVE WORKSPACE -->
+  <main class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 pb-12 flex-1">
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+      <!-- LEFT COLUMN (7 cols on XL): THE INTERACTIVE WASHING MACHINE & DRYING RACK -->
+      <section class="xl:col-span-7 flex flex-col gap-6">
+
+        <!-- WASHING MACHINE CHASSIS -->
+        <div class="bg-gradient-to-b from-sky-100 via-indigo-50 to-pink-50 rounded-[2.25rem] border-4 border-blue-900/15 shadow-xl p-4 sm:p-6 relative">
+
+          <!-- Top Control Panel: 4 Clickable Knobs + Detergent Bottle -->
+          <div class="bg-white/95 rounded-3xl border-2 border-sky-200 p-3.5 sm:p-4 mb-5 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+                <i class="fa-solid fa-sliders text-sky-500 mr-1"></i> Machine Control Knobs (Click unlocked steps anytime)
+              </span>
+              <span id="knob-helper-hint" class="text-[11px] font-bold text-sky-700">Active: Stage 1</span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-3.5">
+              <!-- 4 Stage Control Knobs -->
+              <div class="grid grid-cols-4 gap-2 sm:gap-2.5 w-full sm:w-auto flex-1">
+                <!-- Knob 1 -->
+                <button type="button" data-stage="1" class="stage-knob group relative flex flex-col items-center p-2 rounded-2xl border-2 transition cursor-pointer bg-sky-500 text-white border-sky-700 shadow-md">
+                  <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/25 border-2 border-white flex items-center justify-center font-display font-bold text-lg mb-1 group-hover:rotate-12 transition-transform">
+                    1
+                  </div>
+                  <span class="font-display font-bold text-xs sm:text-sm leading-none">SPIN</span>
+                  <span class="text-[11px] opacity-90 mt-0.5">(Load)</span>
+                </button>
+
+                <!-- Knob 2 -->
+                <button type="button" data-stage="2" class="stage-knob group relative flex flex-col items-center p-2 rounded-2xl border-2 transition cursor-pointer bg-amber-100 text-amber-950 border-amber-300 hover:bg-amber-200">
+                  <span class="knob-lock-icon hidden absolute top-1.5 right-1.5 text-[10px] text-slate-500"><i class="fa-solid fa-lock"></i></span>
+                  <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-amber-300/60 border-2 border-amber-500 flex items-center justify-center font-display font-bold text-lg mb-1 group-hover:rotate-12 transition-transform">
+                    2
+                  </div>
+                  <span class="font-display font-bold text-xs sm:text-sm leading-none">SORT</span>
+                  <span class="text-[11px] opacity-80 mt-0.5">(Separate)</span>
+                </button>
+
+                <!-- Knob 3 -->
+                <button type="button" data-stage="3" class="stage-knob group relative flex flex-col items-center p-2 rounded-2xl border-2 transition cursor-pointer bg-purple-100 text-purple-950 border-purple-300 hover:bg-purple-200">
+                  <span class="knob-lock-icon hidden absolute top-1.5 right-1.5 text-[10px] text-slate-500"><i class="fa-solid fa-lock"></i></span>
+                  <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-purple-300/60 border-2 border-purple-500 flex items-center justify-center font-display font-bold text-lg mb-1 group-hover:rotate-12 transition-transform">
+                    3
+                  </div>
+                  <span class="font-display font-bold text-xs sm:text-sm leading-none">SPIN</span>
+                  <span class="text-[11px] opacity-80 mt-0.5">(Reframe)</span>
+                </button>
+
+                <!-- Knob 4 -->
+                <button type="button" data-stage="4" class="stage-knob group relative flex flex-col items-center p-2 rounded-2xl border-2 transition cursor-pointer bg-emerald-100 text-emerald-950 border-emerald-300 hover:bg-emerald-200">
+                  <span class="knob-lock-icon hidden absolute top-1.5 right-1.5 text-[10px] text-slate-500"><i class="fa-solid fa-lock"></i></span>
+                  <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-emerald-300/60 border-2 border-emerald-500 flex items-center justify-center font-display font-bold text-lg mb-1 group-hover:rotate-12 transition-transform">
+                    4
+                  </div>
+                  <span class="font-display font-bold text-xs sm:text-sm leading-none">DRY</span>
+                  <span class="text-[11px] opacity-80 mt-0.5">(Act)</span>
+                </button>
+              </div>
+
+              <!-- Detergent Bottle (Helpful Coping Strategies) -->
+              <button id="btn-detergent" type="button"
+                class="w-full sm:w-auto shrink-0 flex sm:flex-col items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-gradient-to-b from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white border-2 border-blue-800 shadow-md transition active:scale-95 cursor-pointer"
+                title="Click to choose a calming coping strategy!">
+                <div class="relative flex items-center justify-center">
+                  <i class="fa-solid fa-bottle-droplet text-2xl sm:text-3xl text-sky-100"></i>
+                  <span class="absolute -top-1 -right-2 w-4 h-4 rounded-full bg-pink-400 text-[10px] font-bold flex items-center justify-center border border-white">♥</span>
+                </div>
+                <div class="text-left sm:text-center">
+                  <div class="font-display font-bold text-xs sm:text-sm leading-tight">Coping Detergent</div>
+                  <div class="text-[11px] text-sky-100">Pick Strategy</div>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Middle Machine Body: Washing Drum + Sorting Baskets -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+
+            <!-- WASHING DRUM & RECEIPT PRINTER SLOT (7 cols) -->
+            <div class="md:col-span-7 flex flex-col items-center">
+              <!-- Circular Washing Drum -->
+              <div id="washing-drum-wrapper" class="relative w-60 h-60 sm:w-68 sm:h-68 rounded-full bg-gradient-to-br from-sky-300 via-blue-400 to-indigo-400 p-4 shadow-xl border-4 border-white flex items-center justify-center">
+                <!-- Drum Door Handle Accent -->
+                <div class="absolute -right-2 top-1/2 -translate-y-1/2 w-4 h-16 rounded-full bg-blue-900/80 border-2 border-sky-200 shadow"></div>
+
+                <!-- Inner Glass Window -->
+                <div class="relative w-full h-full rounded-full bg-gradient-to-b from-sky-900 via-blue-900 to-indigo-950 border-8 border-slate-100 shadow-inner overflow-hidden flex items-center justify-center">
+                  <!-- Swirling Water Overlay -->
+                  <div class="water-wave absolute inset-0 opacity-45 pointer-events-none"
+                    style="background: radial-gradient(circle at 30% 30%, rgba(56, 189, 248, 0.8), transparent 60%), radial-gradient(circle at 70% 70%, rgba(167, 139, 250, 0.7), transparent 60%);">
+                  </div>
+
+                  <!-- Rotor & Tumbling Worry Cards Inside Drum -->
+                  <div id="drum-cards-container" class="drum-rotor relative w-44 h-44 flex flex-wrap items-center justify-center gap-1.5 p-2 z-10">
+                    <!-- Dynamic worry cards inside drum rendered here -->
+                  </div>
+
+                  <!-- Center Glass Label -->
+                  <div id="drum-overlay-label" class="absolute inset-0 flex flex-col items-center justify-center text-center p-4 pointer-events-none z-20">
+                    <span class="px-3 py-1 rounded-full bg-blue-950/80 backdrop-blur-xs text-white font-display font-bold text-sm sm:text-base border border-sky-300/40 shadow">
+                      Spin Your Worries Away!
+                    </span>
+                    <span id="drum-status-sub" class="text-xs text-sky-200 font-semibold mt-1 drop-shadow">
+                      0 worry cards loaded
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Drum Spin Action Button -->
+              <div class="w-full mt-4 flex flex-wrap items-center justify-center gap-2.5">
+                <button id="btn-spin-drum" type="button"
+                  class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-500 hover:from-sky-600 hover:to-indigo-600 text-white font-display font-bold text-sm sm:text-base shadow-md border-2 border-white transition active:scale-95 flex items-center gap-2 cursor-pointer">
+                  <i class="fa-solid fa-arrows-spin"></i>
+                  <span id="spin-btn-text">Test Spin Drum</span>
+                </button>
+              </div>
+
+              <!-- Built-in Receipt Printer Slot & Motto Plaque -->
+              <div class="w-full mt-4 grid grid-cols-12 gap-2.5 items-center bg-white/80 p-3 rounded-2xl border-2 border-blue-200/80 shadow-xs">
+                <div class="col-span-7">
+                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-1 flex items-center gap-1">
+                    <i class="fa-solid fa-print text-pink-500"></i> Receipt Printer Slot
+                  </div>
+                  <div class="h-2.5 w-full rounded-full bg-slate-800 border border-slate-600 mb-1.5"></div>
+                  <button id="btn-open-receipt" type="button"
+                    class="w-full py-1.5 px-3 rounded-xl bg-pink-50 hover:bg-pink-100 text-pink-950 font-display font-bold text-xs border border-pink-300 transition flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs">
+                    <span>🧾 View Worry Receipt</span>
+                  </button>
+                </div>
+                <div class="col-span-5 h-full flex items-center justify-center p-2 rounded-xl bg-pink-100/90 border border-pink-300 text-pink-950 text-[11px] font-bold text-center leading-tight">
+                  A Calmer Mind...<br>A Brighter Future 💙
+                </div>
+              </div>
+            </div>
+
+            <!-- SORTING BASKETS COLUMN (5 cols) -->
+            <div id="sorting-baskets-column" class="md:col-span-5 flex flex-col gap-3 rounded-3xl p-1 transition-all">
+              <div class="text-center md:text-left">
+                <h3 class="font-display font-bold text-blue-950 text-base sm:text-lg flex items-center justify-center md:justify-start gap-2">
+                  <i class="fa-solid fa-basket-shopping text-sky-600"></i>
+                  <span>Sorting Baskets</span>
+                </h3>
+                <p class="text-xs text-slate-600">Sorted worries stay saved here across reloads:</p>
+              </div>
+
+              <!-- RED BASKET: Cannot Control -->
+              <div data-basket="cannot" class="sort-basket rounded-2xl bg-rose-500 text-white p-3 border-4 border-rose-300 shadow-md transition-all">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <div class="font-display font-bold text-sm sm:text-base flex items-center gap-1.5">
+                      <span>🔴 Cannot Control</span>
+                    </div>
+                    <p class="text-[11px] text-rose-100">Economy, others' choices, luck</p>
+                  </div>
+                  <span id="count-cannot" class="w-8 h-8 rounded-xl bg-white text-rose-600 font-display font-bold flex items-center justify-center text-sm shadow-inner">0</span>
+                </div>
+                <div id="basket-list-cannot" class="mt-2 flex flex-wrap gap-1.5"></div>
+              </div>
+
+              <!-- YELLOW BASKET: Partly Control -->
+              <div data-basket="partly" class="sort-basket rounded-2xl bg-amber-400 text-amber-950 p-3 border-4 border-amber-200 shadow-md transition-all">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <div class="font-display font-bold text-sm sm:text-base flex items-center gap-1.5">
+                      <span>🟡 Partly Control</span>
+                    </div>
+                    <p class="text-[11px] text-amber-900">Interviews, grades, group work</p>
+                  </div>
+                  <span id="count-partly" class="w-8 h-8 rounded-xl bg-white text-amber-700 font-display font-bold flex items-center justify-center text-sm shadow-inner">0</span>
+                </div>
+                <div id="basket-list-partly" class="mt-2 flex flex-wrap gap-1.5"></div>
+              </div>
+
+              <!-- GREEN BASKET: Can Control -->
+              <div data-basket="can" class="sort-basket rounded-2xl bg-emerald-500 text-white p-3 border-4 border-emerald-300 shadow-md transition-all">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <div class="font-display font-bold text-sm sm:text-base flex items-center gap-1.5">
+                      <span>🟢 Can Control</span>
+                    </div>
+                    <p class="text-[11px] text-emerald-100">My study effort, skills, daily habits</p>
+                  </div>
+                  <span id="count-can" class="w-8 h-8 rounded-xl bg-white text-emerald-700 font-display font-bold flex items-center justify-center text-sm shadow-inner">0</span>
+                </div>
+                <div id="basket-list-can" class="mt-2 flex flex-wrap gap-1.5"></div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- DRYING RACK ("MY NEW THOUGHTS") -->
+        <div id="drying-rack-section" class="bg-amber-50/95 rounded-3xl border-3 border-amber-300/80 shadow-lg p-5 relative overflow-hidden transition-all">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="font-display font-bold text-lg sm:text-xl text-amber-950 flex items-center gap-2">
+                <i class="fa-solid fa-shirt text-amber-600"></i>
+                <span>Drying Rack — “My New Thoughts”</span>
+              </h3>
+              <p class="text-xs sm:text-sm text-amber-900/80">Your washed, positive thoughts &amp; action steps stay pinned here even when you wash a new worry!</p>
+            </div>
+            <span id="drying-rack-count" class="px-3 py-1 rounded-full bg-amber-200 text-amber-950 font-bold text-xs">
+              0 Dried &amp; Ready
+            </span>
+          </div>
+
+          <!-- Wooden Clothesline Bar -->
+          <div class="h-2.5 w-full rounded-full bg-gradient-to-r from-amber-700 via-amber-600 to-amber-700 shadow-inner mb-4"></div>
+
+          <!-- Hanging Cards Grid -->
+          <div id="drying-rack-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 min-h-[115px]"></div>
+        </div>
+
+      </section>
+
+      <!-- RIGHT COLUMN (5 cols on XL): SINGLE-FOCUS GUIDED STAGE WORKBENCH -->
+      <section class="xl:col-span-5 flex flex-col gap-5">
+
+        <!-- ACTIVE STAGE WORKBENCH CARD -->
+        <div id="stage-workbench" class="bg-white rounded-3xl border-3 border-sky-300 shadow-xl p-5 sm:p-6 relative guide-glow">
+
+          <!-- STAGE 1: SPIN 1 - LOAD YOUR WORRIES -->
+          <div id="panel-stage-1" class="stage-panel space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-3">
+                <span class="w-11 h-11 rounded-2xl bg-sky-500 text-white font-display font-bold text-xl flex items-center justify-center shadow">1</span>
+                <div>
+                  <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-sky-600">Step 1 of 4 • Load &amp; Spin</span>
+                  <h2 class="font-display font-bold text-xl sm:text-2xl text-blue-950 leading-tight">Load Your Worries</h2>
+                </div>
+              </div>
+              <span class="pointer-bounce px-2.5 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-950 font-bold text-xs">
+                Start Here 👇
+              </span>
+            </div>
+
+            <!-- 1-Click Quick-Fill Student Worry Chips -->
+            <div class="p-3.5 rounded-2xl bg-purple-50/90 border border-purple-200 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-purple-950 uppercase tracking-wide">
+                  ⚡ Fast Start: Tap a student worry to load it
+                </span>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <button type="button" class="sample-worry-btn text-left text-xs px-3 py-2 rounded-xl bg-white hover:bg-purple-100 text-purple-950 border border-purple-200 font-bold transition flex items-center justify-between gap-2 cursor-pointer shadow-2xs"
+                  data-worry="I will never get a good job after graduation."
+                  data-why="The job market feels tough and I don't want to disappoint my family.">
+                  <span>🎓 “I won't get a good job after graduation”</span>
+                  <span class="shrink-0 text-purple-600 font-extrabold">+ Add</span>
+                </button>
+                <button type="button" class="sample-worry-btn text-left text-xs px-3 py-2 rounded-xl bg-white hover:bg-pink-100 text-pink-950 border border-pink-200 font-bold transition flex items-center justify-between gap-2 cursor-pointer shadow-2xs"
+                  data-worry="I'm falling behind on my assignments and FYP."
+                  data-why="Deadlines are piling up and I feel overwhelmed about where to start.">
+                  <span>📚 “I'm falling behind on assignments &amp; FYP”</span>
+                  <span class="shrink-0 text-pink-600 font-extrabold">+ Add</span>
+                </button>
+                <button type="button" class="sample-worry-btn text-left text-xs px-3 py-2 rounded-xl bg-white hover:bg-amber-100 text-amber-950 border border-amber-200 font-bold transition flex items-center justify-between gap-2 cursor-pointer shadow-2xs"
+                  data-worry="I'm worried about money and living expenses."
+                  data-why="Costs are rising and I worry about supporting myself after uni.">
+                  <span>💸 “I'm worried about money &amp; living expenses”</span>
+                  <span class="shrink-0 text-amber-700 font-extrabold">+ Add</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Custom Worry Form -->
+            <form id="form-add-worry" class="space-y-3 bg-sky-50/90 p-4 rounded-2xl border-2 border-sky-200">
+              <div>
+                <label for="input-worry-text" class="block text-xs font-extrabold text-blue-950 uppercase tracking-wide mb-1">
+                  Or type your own future worry:
+                </label>
+                <input id="input-worry-text" type="text" maxlength="140" required
+                  placeholder="e.g., What if I don't pass my final semester?"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-sky-200 focus:border-sky-500 focus:outline-none text-sm font-semibold text-slate-800" />
+              </div>
+
+              <div>
+                <label for="input-worry-why" class="block text-xs font-bold text-slate-600 mb-1">
+                  Why does this feel stressful? <span class="font-normal">(Optional)</span>
+                </label>
+                <input id="input-worry-why" type="text" maxlength="160"
+                  placeholder="e.g., I feel pressure to succeed right away..."
+                  class="w-full px-3.5 py-2 rounded-xl bg-white border-2 border-sky-200 focus:border-sky-500 focus:outline-none text-sm text-slate-700" />
+              </div>
+
+              <button type="submit"
+                class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-sky-100 text-sky-800 border-2 border-sky-400 font-display font-bold text-sm sm:text-base transition flex items-center justify-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-plus-circle"></i>
+                <span>➕ Add Worry Card to Drum</span>
+              </button>
+            </form>
+
+            <!-- Loaded Worry Cards List -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-extrabold text-slate-700 uppercase">
+                  Inside the Drum (<span id="stage1-count">0</span> card<span id="stage1-plural">s</span>):
+                </span>
+                <span class="text-[11px] text-slate-500">Add 1–3 worries, then spin!</span>
+              </div>
+              <div id="stage1-cards-list" class="space-y-2 max-h-44 overflow-y-auto pr-1"></div>
+            </div>
+
+            <!-- Big Glowing Primary CTA to Spin & Advance -->
+            <div class="pt-1">
+              <button type="button" id="btn-stage1-spin-next"
+                class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 hover:from-sky-600 hover:to-indigo-700 text-white font-display font-bold text-base sm:text-lg shadow-lg border-2 border-sky-200 transition active:scale-98 flex items-center justify-center gap-2.5 cursor-pointer">
+                <i class="fa-solid fa-arrows-spin text-xl"></i>
+                <span>🌀 Spin the Drum (Go to Step 2)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- STAGE 2: SORT - SEPARATE YOUR WORRIES -->
+          <div id="panel-stage-2" class="stage-panel hidden space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-3">
+                <span class="w-11 h-11 rounded-2xl bg-amber-400 text-amber-950 font-display font-bold text-xl flex items-center justify-center shadow">2</span>
+                <div>
+                  <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-amber-700">Step 2 of 4 • Separate</span>
+                  <h2 class="font-display font-bold text-xl sm:text-2xl text-blue-950 leading-tight">Sort by Control Level</h2>
+                </div>
+              </div>
+              <span id="stage2-progress-badge" class="px-2.5 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-950 font-bold text-xs">
+                0 / 0 Sorted
+              </span>
+            </div>
+
+            <!-- Dynamic Encouraging CBT Feedback Box -->
+            <div id="stage2-feedback-box" class="p-3.5 rounded-2xl bg-amber-50 border-2 border-amber-200 text-xs sm:text-sm text-amber-950 flex items-start gap-2.5">
+              <span class="text-lg">💡</span>
+              <span id="stage2-feedback-text">
+                <strong>How to sort:</strong> Ask yourself — <em>“How much direct control do I have over this?”</em> Tap a colored button below (or drag the card into a basket on the left).
+              </span>
+            </div>
+
+            <!-- Focused Active Card Sorter + All Cards Overview -->
+            <div id="stage2-cards-list" class="space-y-3 max-h-[390px] overflow-y-auto pr-1"></div>
+
+            <div class="pt-2 flex items-center justify-between gap-2">
+              <button type="button" data-goto-stage="1"
+                class="px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition cursor-pointer">
+                ← Step 1
+              </button>
+              <button type="button" id="btn-stage2-next"
+                class="flex-1 py-3 px-5 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white font-display font-bold text-sm sm:text-base shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
+                <span>Next: Step 3 — Reframe Thoughts</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- STAGE 3: SPIN 2 - REFRAME YOUR THOUGHTS -->
+          <div id="panel-stage-3" class="stage-panel hidden space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-3">
+                <span class="w-11 h-11 rounded-2xl bg-purple-600 text-white font-display font-bold text-xl flex items-center justify-center shadow">3</span>
+                <div>
+                  <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-purple-600">Step 3 of 4 • Challenge &amp; Reframe</span>
+                  <h2 class="font-display font-bold text-xl sm:text-2xl text-blue-950 leading-tight">Reframe Your Thoughts</h2>
+                </div>
+              </div>
+              <span id="stage3-progress-badge" class="px-2.5 py-1 rounded-full bg-purple-100 border border-purple-300 text-purple-950 font-bold text-xs">
+                0 / 0 Washed
+              </span>
+            </div>
+
+            <!-- Clickable CBT Helper Prompts -->
+            <div class="p-3 rounded-2xl bg-purple-50 border border-purple-200 space-y-1.5">
+              <div class="text-[11px] font-extrabold text-purple-900 uppercase tracking-wide">
+                💬 Stuck? Tap a CBT question for a nudge:
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" class="cbt-nudge-btn text-[11px] px-2.5 py-1 rounded-xl bg-white hover:bg-purple-100 text-purple-900 border border-purple-200 font-bold cursor-pointer"
+                  data-nudge="If my best friend had this worry, I would remind them they don't have to figure everything out today.">
+                  🤝 What would I tell a friend?
+                </button>
+                <button type="button" class="cbt-nudge-btn text-[11px] px-2.5 py-1 rounded-xl bg-white hover:bg-purple-100 text-purple-900 border border-purple-200 font-bold cursor-pointer"
+                  data-nudge="Even if things feel uncertain, I have skills, support, and options I can build step by step.">
+                  🛠️ What options do I have?
+                </button>
+                <button type="button" class="cbt-nudge-btn text-[11px] px-2.5 py-1 rounded-xl bg-white hover:bg-purple-100 text-purple-900 border border-purple-200 font-bold cursor-pointer"
+                  data-nudge="I don't need to be perfect—taking one small realistic step today is enough.">
+                  🌱 What is one realistic step?
+                </button>
+              </div>
+            </div>
+
+            <!-- Before vs After Reframing Cards -->
+            <div id="stage3-cards-list" class="space-y-4 max-h-[380px] overflow-y-auto pr-1"></div>
+
+            <div class="pt-2 flex items-center justify-between gap-2">
+              <button type="button" data-goto-stage="2"
+                class="px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition cursor-pointer">
+                ← Step 2
+              </button>
+              <button type="button" id="btn-stage3-next"
+                class="flex-1 py-3 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-sm sm:text-base shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
+                <span>Next: Step 4 — Dry &amp; Action Plan</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- STAGE 4: DRY - MAKE YOUR MIND READY -->
+          <div id="panel-stage-4" class="stage-panel hidden space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-3">
+                <span class="w-11 h-11 rounded-2xl bg-emerald-600 text-white font-display font-bold text-xl flex items-center justify-center shadow">4</span>
+                <div>
+                  <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">Step 4 of 4 • Coping &amp; Action</span>
+                  <h2 class="font-display font-bold text-xl sm:text-2xl text-blue-950 leading-tight">Make Your Mind Ready</h2>
+                </div>
+              </div>
+              <span id="stage4-progress-badge" class="px-2.5 py-1 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-950 font-bold text-xs">
+                0 / 0 Dried
+              </span>
+            </div>
+
+            <!-- Visual Coping Detergent Strategy Picker Cards -->
+            <div class="p-3.5 rounded-2xl bg-blue-50/90 border-2 border-blue-200 space-y-2">
+              <div class="text-xs font-extrabold text-blue-950 uppercase tracking-wide flex items-center gap-1.5">
+                <i class="fa-solid fa-bottle-droplet text-blue-600"></i>
+                <span>1. Pick a Coping Detergent Strategy:</span>
+              </div>
+              <div id="stage4-strategy-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5"></div>
+            </div>
+
+            <!-- Action Step & Hang on Drying Rack Cards -->
+            <div id="stage4-cards-list" class="space-y-3.5 max-h-[320px] overflow-y-auto pr-1"></div>
+
+            <div class="pt-2 flex flex-wrap items-center justify-between gap-2">
+              <button type="button" data-goto-stage="3"
+                class="px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition cursor-pointer">
+                ← Step 3
+              </button>
+              <button type="button" id="btn-stage4-receipt"
+                class="flex-1 py-3.5 px-5 rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-600 to-sky-600 hover:from-emerald-600 hover:to-sky-700 text-white font-display font-bold text-sm sm:text-base shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-receipt text-lg"></i>
+                <span>👕 Hang All &amp; Print Worry Receipt</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- WELCOME / QUICK TOUR MODAL (Shown on First Visit or via "How It Works") -->
+  <div id="welcome-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 overflow-y-auto">
+    <div class="bg-white rounded-[2rem] border-4 border-sky-300 max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative my-auto">
+      <button type="button" id="btn-close-welcome" aria-label="Close Welcome Guide"
+        class="absolute top-4 right-4 w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center cursor-pointer transition">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+
+      <div class="text-center mb-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-pink-100 text-pink-800 text-xs font-extrabold uppercase tracking-wider mb-2 border border-pink-200">
+          <span>🫧 4-Minute Calming CBT Activity</span>
+        </div>
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-blue-950">
+          Welcome to The Worry Washing Machine!
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-1 max-w-xl mx-auto">
+          Turn overwhelming future worries into calm, realistic thoughts and tiny action steps in 4 guided stages:
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6 text-left">
+        <div class="p-3.5 rounded-2xl bg-sky-50 border-2 border-sky-200 flex items-start gap-3">
+          <span class="w-8 h-8 shrink-0 rounded-xl bg-sky-500 text-white font-display font-bold flex items-center justify-center">1</span>
+          <div>
+            <h3 class="font-display font-bold text-blue-950 text-sm">SPIN 1 — Load Worries</h3>
+            <p class="text-xs text-slate-600 mt-0.5">Write down a future worry (or pick a student sample) and spin it in the drum.</p>
+          </div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-amber-50 border-2 border-amber-200 flex items-start gap-3">
+          <span class="w-8 h-8 shrink-0 rounded-xl bg-amber-400 text-amber-950 font-display font-bold flex items-center justify-center">2</span>
+          <div>
+            <h3 class="font-display font-bold text-amber-950 text-sm">SORT — Control Baskets</h3>
+            <p class="text-xs text-slate-600 mt-0.5">Separate what you 🔴 Cannot, 🟡 Partly, or 🟢 Can control.</p>
+          </div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-purple-50 border-2 border-purple-200 flex items-start gap-3">
+          <span class="w-8 h-8 shrink-0 rounded-xl bg-purple-600 text-white font-display font-bold flex items-center justify-center">3</span>
+          <div>
+            <h3 class="font-display font-bold text-purple-950 text-sm">SPIN 2 — Reframe Thoughts</h3>
+            <p class="text-xs text-slate-600 mt-0.5">Wash negative thoughts into balanced, realistic ones with CBT prompts.</p>
+          </div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-emerald-50 border-2 border-emerald-200 flex items-start gap-3">
+          <span class="w-8 h-8 shrink-0 rounded-xl bg-emerald-600 text-white font-display font-bold flex items-center justify-center">4</span>
+          <div>
+            <h3 class="font-display font-bold text-emerald-950 text-sm">DRY — Act &amp; Print Receipt</h3>
+            <p class="text-xs text-slate-600 mt-0.5">Pick a coping strategy, set 1 small action, and hang it on your Drying Rack.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+        <button type="button" id="btn-welcome-try-demo"
+          class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-600 hover:to-indigo-700 text-white font-display font-bold text-sm sm:text-base shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <span>Try Sample Worry (1-Click Demo)</span>
+        </button>
+        <button type="button" id="btn-welcome-start-own"
+          class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-emerald-100 hover:bg-emerald-200 text-emerald-950 border-2 border-emerald-300 font-display font-bold text-sm sm:text-base transition flex items-center justify-center gap-2 cursor-pointer">
+          <i class="fa-solid fa-pen"></i>
+          <span>Start With My Own Worry</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: COPING DETERGENT STRATEGY PICKER -->
+  <div id="detergent-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-[2rem] border-4 border-blue-300 max-w-md w-full p-6 shadow-2xl relative">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-2xl bg-blue-600 text-white flex items-center justify-center text-lg shadow">
+            <i class="fa-solid fa-bottle-droplet"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-lg text-blue-950">Coping Detergent</h3>
+            <p class="text-xs text-slate-500">Choose a helpful coping boost for your wash</p>
+          </div>
+        </div>
+        <button type="button" id="btn-close-detergent" aria-label="Close Coping Detergent"
+          class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="detergent-options-list" class="space-y-2"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: SAVED RECEIPTS HISTORY ARCHIVE -->
+  <div id="history-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 overflow-y-auto">
+    <div class="bg-white rounded-[2rem] border-4 border-pink-300 max-w-3xl w-full p-5 sm:p-7 shadow-2xl relative my-auto max-h-[90vh] flex flex-col">
+      <!-- Header -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b-2 border-dashed border-pink-200">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-pink-500 text-white flex items-center justify-center text-xl shadow">
+            <i class="fa-solid fa-box-archive"></i>
+          </div>
+          <div>
+            <h2 class="font-display font-bold text-xl sm:text-2xl text-blue-950">Saved Worry Receipts</h2>
+            <p class="text-xs text-slate-600">Stored privately on your device in localStorage</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="btn-export-txt"
+            class="px-3 py-2 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 border border-sky-300 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer"
+            title="Download all saved receipts and drying rack thoughts as a readable TXT file">
+            <i class="fa-solid fa-file-lines"></i>
+            <span>Export TXT</span>
+          </button>
+          <button type="button" id="btn-export-json"
+            class="px-3 py-2 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-900 border border-purple-300 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer"
+            title="Download full data backup as JSON">
+            <i class="fa-solid fa-download"></i>
+            <span>Backup JSON</span>
+          </button>
+          <button type="button" id="btn-close-history" aria-label="Close Saved Receipts"
+            class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center cursor-pointer">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Saved Receipts List -->
+      <div id="history-list-container" class="flex-1 overflow-y-auto py-4 space-y-3 pr-1 min-h-[180px]">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Footer with Safe Clear All Confirmation -->
+      <div class="pt-3 border-t-2 border-slate-100 flex flex-wrap items-center justify-between gap-3">
+        <div id="clear-all-default-bar" class="w-full flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs text-slate-500">
+            <i class="fa-solid fa-shield-halved text-emerald-600 mr-1"></i> Zero server uploads — stays in your browser.
+          </span>
+          <button type="button" id="btn-request-clear-all"
+            class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer">
+            <i class="fa-solid fa-trash-can"></i>
+            <span>Clear All Saved Data</span>
+          </button>
+        </div>
+
+        <!-- Inline Confirmation Bar (Never uses confirm()/alert()) -->
+        <div id="clear-all-confirm-bar" class="hidden w-full p-3 rounded-2xl bg-rose-50 border-2 border-rose-300 flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold text-rose-900">
+            ⚠️ Permanently delete all active worries, Drying Rack cards, and Saved Receipts?
+          </span>
+          <div class="flex items-center gap-2">
+            <button type="button" id="btn-cancel-clear-all"
+              class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-bold cursor-pointer">
+              Cancel
+            </button>
+            <button type="button" id="btn-confirm-clear-all"
+              class="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-xs cursor-pointer">
+              Yes, Delete Everything
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: WORRY RECEIPT PRINTER -->
+  <div id="receipt-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 overflow-y-auto">
+    <div class="max-w-lg w-full my-auto receipt-slide">
+      <!-- Receipt Controls Bar -->
+      <div class="flex items-center justify-between bg-blue-950 text-white px-4 py-3 rounded-t-3xl">
+        <span class="font-display font-bold text-base flex items-center gap-2">
+          <i class="fa-solid fa-receipt text-pink-400"></i>
+          <span id="receipt-modal-title">Your Worry Receipt</span>
+        </span>
+        <div class="flex items-center gap-2">
+          <button type="button" id="btn-copy-receipt" class="px-3 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-bold transition flex items-center gap-1.5 cursor-pointer">
+            <i class="fa-regular fa-copy"></i>
+            <span>Copy Summary</span>
+          </button>
+          <button type="button" onclick="window.print()" class="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold transition flex items-center gap-1.5 cursor-pointer">
+            <i class="fa-solid fa-print"></i>
+            <span>Print / Save</span>
+          </button>
+          <button type="button" id="btn-close-receipt" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Printable Receipt Paper -->
+      <div id="receipt-print-area" class="receipt-paper p-6 sm:p-8 text-slate-800 border-x-2 border-slate-200">
+        <div class="text-center border-b-2 border-dashed border-slate-300 pb-4 mb-4">
+          <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-sky-100 text-blue-900 text-2xl mb-2">
+            😊
+          </div>
+          <h2 class="font-display font-bold text-2xl text-blue-950">THE WORRY WASHING MACHINE</h2>
+          <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">CBT Therapeutic Wash Cycle Receipt</p>
+          <p id="receipt-date" class="text-xs text-slate-400 mt-1"></p>
+        </div>
+
+        <div id="receipt-items-container" class="space-y-4 text-sm">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="border-t-2 border-dashed border-slate-300 pt-4 mt-6 text-center space-y-3">
+          <div>
+            <p class="font-display font-bold text-base text-blue-950">“Wash Your Worries, Wear Your Confidence!”</p>
+            <p class="text-xs text-slate-500">A Calmer Mind • A Brighter Future</p>
+          </div>
+          <button type="button" id="btn-receipt-wash-another"
+            class="px-5 py-2.5 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-display font-bold text-sm shadow transition inline-flex items-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-rotate-left"></i>
+            <span>Wash Another Worry</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT APPLICATION LOGIC -->
+  <script>
+    /**
+     * The Worry Washing Machine — Interactive CBT Web App
+     * Manages 4 therapeutic stages:
+     * 1. SPIN 1 (Load Worries)
+     * 2. SORT (Separate by Control: Cannot / Partly / Can)
+     * 3. SPIN 2 (Reframe Thoughts)
+     * 4. DRY (Coping Strategy + Action Step -> Drying Rack & Worry Receipt)
+     */
+
+    // --- 1. AUDIO ENGINE (Web Audio API gentle bubbles & spin sounds) ---
+    class SoundEffects {
+      constructor() {
+        this.enabled = true;
+        this.ctx = null;
+      }
+
+      initContext() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      playBubble(freq = 520) {
+        if (!this.enabled) return;
+        try {
+          this.initContext();
+          if (!this.ctx) return;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          const now = this.ctx.currentTime;
+          osc.frequency.setValueAtTime(freq, now);
+          osc.frequency.exponentialRampToValueAtTime(freq * 1.65, now + 0.14);
+
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.16);
+        } catch (e) {
+          // Ignore audio errors if blocked
+        }
+      }
+
+      playSpinSound() {
+        if (!this.enabled) return;
+        const notes = [340, 420, 510, 620, 540, 680];
+        notes.forEach((n, idx) => {
+          setTimeout(() => this.playBubble(n), idx * 140);
+        });
+      }
+
+      playChime() {
+        if (!this.enabled) return;
+        const chord = [523.25, 659.25, 783.99];
+        chord.forEach((n, idx) => {
+          setTimeout(() => this.playBubble(n), idx * 90);
+        });
+      }
+    }
+
+    const sfx = new SoundEffects();
+
+    // --- 2. STATE & DATA ---
+    const COPING_STRATEGIES = [
+      { id: 'breath', icon: '🌬️', name: 'Deep Breathing (4-4-4 Calm Breath)' },
+      { id: 'plan', icon: '📝', name: '5-Minute Micro-Plan' },
+      { id: 'friend', icon: '🤝', name: 'Talk to a Friend or Counsellor' },
+      { id: 'step', icon: '🪜', name: 'Break Task into 1 Tiny Step' },
+      { id: 'ground', icon: '🌿', name: '5-4-3-2-1 Sensory Grounding' },
+      { id: 'compassion', icon: '💛', name: 'Self-Compassion Reminder' }
+    ];
+
+    const STAGE_GUIDANCE = {
+      1: {
+        badge: 'STEP 1 OF 4',
+        title: 'Load Your Worry into the Washing Drum',
+        subtitle: 'Type a worry on the right (or tap a fast-start student worry chip), then click “Spin the Drum”!'
+      },
+      2: {
+        badge: 'STEP 2 OF 4',
+        title: 'Sort Your Worries by How Much Control You Have',
+        subtitle: 'Click 🔴 Cannot Control, 🟡 Partly Control, or 🟢 Can Control on each card to organize your energy.'
+      },
+      3: {
+        badge: 'STEP 3 OF 4',
+        title: 'Reframe Negative Thoughts into Realistic, Hopeful Ones',
+        subtitle: 'Challenge each worry using our CBT prompts or click “Suggest Balanced Thought”, then wash it!'
+      },
+      4: {
+        badge: 'STEP 4 OF 4',
+        title: 'Pick a Coping Strategy, Set 1 Tiny Action & Print Your Receipt',
+        subtitle: 'Choose a Coping Detergent boost, write one small action step, and hang your clean thought on the Drying Rack!'
+      }
+    };
+
+    const CONTROL_FEEDBACK = {
+      cannot: '🔴 Good catch! Since you cannot control this directly, let’s release the pressure to fix it and focus on how you care for yourself.',
+      partly: '🟡 Great insight! You don’t control the whole outcome, so we can focus strictly on your preparation and effort.',
+      can: '🟢 Empowering! Because this is within your control, small daily actions will make a real difference.'
+    };
+
+    const CONTROL_META = {
+      cannot: {
+        label: 'Cannot Control',
+        badge: '🔴 Cannot Control',
+        pillClass: 'bg-rose-100 text-rose-900 border-rose-300',
+        cardBorder: 'border-rose-300'
+      },
+      partly: {
+        label: 'Partly Control',
+        badge: '🟡 Partly Control',
+        pillClass: 'bg-amber-100 text-amber-950 border-amber-300',
+        cardBorder: 'border-amber-300'
+      },
+      can: {
+        label: 'Can Control',
+        badge: '🟢 Can Control',
+        pillClass: 'bg-emerald-100 text-emerald-950 border-emerald-300',
+        cardBorder: 'border-emerald-300'
+      }
+    };
+
+    let state = {
+      currentStage: 1,
+      maxUnlockedStage: 1,
+      isSpinning: false,
+      selectedStrategyIndex: 0,
+      activeReframeId: null,
+      worries: [],
+      dryingRackItems: [],
+      savedReceipts: [],
+      hasSeenWelcome: false
+    };
+
+    const STORAGE_KEY = 'worry_washing_machine_v1';
+    let savePulseTimer = null;
+    let activeReceiptSnapshot = null;
+
+    function saveStateToLocalStorage() {
+      try {
+        const payload = {
+          currentStage: state.currentStage,
+          maxUnlockedStage: state.maxUnlockedStage,
+          selectedStrategyIndex: state.selectedStrategyIndex,
+          activeReframeId: state.activeReframeId,
+          worries: state.worries,
+          dryingRackItems: state.dryingRackItems,
+          savedReceipts: state.savedReceipts,
+          hasSeenWelcome: state.hasSeenWelcome,
+          updatedAt: new Date().toISOString()
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        flashSavedIndicator();
+      } catch (err) {
+        console.warn('Could not save to localStorage:', err);
+      }
+    }
+
+    function loadStateFromLocalStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object') return false;
+
+        state.currentStage = Number(parsed.currentStage) || 1;
+        state.maxUnlockedStage = Number(parsed.maxUnlockedStage) || 1;
+        state.selectedStrategyIndex = Number(parsed.selectedStrategyIndex) || 0;
+        state.activeReframeId = parsed.activeReframeId || null;
+        state.worries = Array.isArray(parsed.worries) ? parsed.worries : [];
+        state.dryingRackItems = Array.isArray(parsed.dryingRackItems) ? parsed.dryingRackItems : [];
+        state.savedReceipts = Array.isArray(parsed.savedReceipts) ? parsed.savedReceipts : [];
+        state.hasSeenWelcome = Boolean(parsed.hasSeenWelcome);
+        return true;
+      } catch (err) {
+        console.warn('Could not load saved state from localStorage:', err);
+        return false;
+      }
+    }
+
+    function flashSavedIndicator() {
+      const badge = document.getElementById('save-status-badge');
+      const textEl = document.getElementById('save-status-text');
+      if (!badge || !textEl) return;
+
+      textEl.textContent = 'Saved locally ✓';
+      badge.classList.add('ring-2', 'ring-emerald-400', 'bg-emerald-100');
+      clearTimeout(savePulseTimer);
+      savePulseTimer = setTimeout(() => {
+        badge.classList.remove('ring-2', 'ring-emerald-400', 'bg-emerald-100');
+      }, 650);
+    }
+
+    function syncDryingRackItem(worryItem) {
+      const idx = state.dryingRackItems.findIndex((d) => d.id === worryItem.id);
+      const snapshot = {
+        id: worryItem.id,
+        text: worryItem.text,
+        reframed: worryItem.reframed || generateSuggestedReframe(worryItem),
+        strategy: worryItem.strategy || `${COPING_STRATEGIES[state.selectedStrategyIndex].icon} ${COPING_STRATEGIES[state.selectedStrategyIndex].name}`,
+        action: worryItem.action || 'Take one mindful step today.',
+        control: worryItem.control || null,
+        driedAt: new Date().toISOString()
+      };
+      if (idx >= 0) {
+        state.dryingRackItems[idx] = snapshot;
+      } else {
+        state.dryingRackItems.unshift(snapshot);
+      }
+    }
+
+    function archiveCurrentReceipt() {
+      if (state.worries.length === 0) return null;
+
+      // Build deterministic signature for active cycle items to avoid duplicate saves if reopened
+      const signature = state.worries
+        .map((w) => `${w.id}:${w.control || ''}:${w.reframed || ''}:${w.strategy || ''}:${w.action || ''}`)
+        .join('|');
+
+      const existing = state.savedReceipts.find((r) => r.signature === signature);
+      if (existing) {
+        return existing;
+      }
+
+      const receiptRecord = {
+        id: 'rcpt-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        signature,
+        createdAt: new Date().toISOString(),
+        items: state.worries.map((w) => ({
+          id: w.id,
+          text: w.text,
+          why: w.why || '',
+          control: w.control || null,
+          reframed: w.reframed || generateSuggestedReframe(w),
+          strategy: w.strategy || `${COPING_STRATEGIES[state.selectedStrategyIndex].icon} ${COPING_STRATEGIES[state.selectedStrategyIndex].name}`,
+          action: w.action || 'Take one calm breath and start with a 5-minute step today.'
+        }))
+      };
+
+      state.savedReceipts.unshift(receiptRecord);
+      saveStateToLocalStorage();
+      return receiptRecord;
+    }
+
+    function generateSuggestedReframe(worry) {
+      const lower = (worry.text || '').toLowerCase();
+      if (lower.includes('job') || lower.includes('career') || lower.includes('graduat')) {
+        return 'I can improve my skills, apply step by step, and try my best. I have options!';
+      }
+      if (lower.includes('assign') || lower.includes('fyp') || lower.includes('exam') || lower.includes('fail') || lower.includes('study')) {
+        return 'I don’t have to finish everything tonight—breaking it into one small task today moves me forward.';
+      }
+      if (lower.includes('money') || lower.includes('financ') || lower.includes('expense') || lower.includes('loan')) {
+        return 'I can create a simple budget, explore student resources, and take finances one month at a time.';
+      }
+      if (worry.control === 'cannot') {
+        return 'I cannot control everything about the future, so I will focus my energy on what I can do today.';
+      }
+      return 'Even though the future feels uncertain, I have strengths, support, and the ability to take one realistic step.';
+    }
+
+    // --- 3. UTILITY FUNCTIONS ---
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        info: 'bg-blue-900 text-white border-sky-400',
+        success: 'bg-emerald-700 text-white border-emerald-300',
+        warn: 'bg-amber-500 text-amber-950 border-amber-200'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl border-2 shadow-lg text-sm font-bold flex items-center gap-2 transition-all duration-300 ${colors[type] || colors.info}`;
+      el.innerHTML = `<span>${message}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-8px)';
+        setTimeout(() => el.remove(), 300);
+      }, 3000);
+    }
+
+    function escapeHTML(str) {
+      if (!str) return '';
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function triggerDrumSpin(durationMs = 2000, callback = null) {
+      if (state.isSpinning) return;
+      state.isSpinning = true;
+      const drum = document.getElementById('washing-drum-wrapper');
+      const spinText = document.getElementById('spin-btn-text');
+      drum.classList.add('drum-spinning');
+      spinText.textContent = 'Spinning...';
+      sfx.playSpinSound();
+
+      setTimeout(() => {
+        drum.classList.remove('drum-spinning');
+        spinText.textContent = 'Spin Drum';
+        state.isSpinning = false;
+        if (callback) callback();
+      }, durationMs);
+    }
+
+    // --- 4. RENDERING FUNCTIONS ---
+    function renderAll() {
+      renderStageNavigation();
+      renderDrum();
+      renderBaskets();
+      renderDryingRack();
+      renderStage1List();
+      renderStage2List();
+      renderStage3List();
+      renderStage4List();
+      renderStage4StrategyGrid();
+      renderHistoryBadge();
+    }
+
+    function renderHistoryBadge() {
+      const badge = document.getElementById('history-count-badge');
+      if (badge) {
+        badge.textContent = state.savedReceipts.length;
+      }
+    }
+
+    function renderStageNavigation() {
+      const stage = state.currentStage;
+      const guide = STAGE_GUIDANCE[stage];
+
+      // Update Top Instruction Banner
+      document.getElementById('banner-step-badge').textContent = guide.badge;
+      document.getElementById('banner-title').textContent = guide.title;
+      document.getElementById('banner-subtitle').innerHTML = guide.subtitle;
+      document.getElementById('stage-progress-bar').style.width = `${stage * 25}%`;
+      document.getElementById('knob-helper-hint').textContent = `Active: Step ${stage} of 4`;
+
+      // Update Banner Mini Pills
+      document.querySelectorAll('.banner-step-pill').forEach((pill) => {
+        const s = Number(pill.dataset.stage);
+        const unlocked = s <= state.maxUnlockedStage;
+        pill.className = 'banner-step-pill px-2.5 py-1 rounded-xl text-xs font-bold transition cursor-pointer ';
+        if (s === stage) {
+          pill.className += 'bg-sky-400 text-blue-950 shadow-xs';
+        } else if (unlocked) {
+          pill.className += 'bg-white/20 text-white hover:bg-white/30';
+        } else {
+          pill.className += 'text-sky-300/60 opacity-70';
+        }
+      });
+
+      // Update Control Knobs & Lock Icons
+      document.querySelectorAll('.stage-knob').forEach((knob) => {
+        const knobStage = Number(knob.dataset.stage);
+        const unlocked = knobStage <= state.maxUnlockedStage;
+        const lockIcon = knob.querySelector('.knob-lock-icon');
+
+        knob.classList.remove('ring-4', 'ring-blue-500', 'scale-105', 'shadow-md', 'opacity-55');
+        if (knobStage === stage) {
+          knob.classList.add('ring-4', 'ring-blue-500', 'scale-105', 'shadow-md');
+        }
+        if (!unlocked) {
+          knob.classList.add('opacity-55');
+          knob.title = `Complete Step ${state.maxUnlockedStage} first to unlock Step ${knobStage}`;
+          if (lockIcon) lockIcon.classList.remove('hidden');
+        } else {
+          knob.title = `Go to Step ${knobStage}`;
+          if (lockIcon) lockIcon.classList.add('hidden');
+        }
+      });
+
+      // Highlight relevant machine zone per stage
+      const basketsCol = document.getElementById('sorting-baskets-column');
+      const dryingSec = document.getElementById('drying-rack-section');
+      basketsCol.classList.remove('ring-4', 'ring-amber-400', 'bg-amber-100/40');
+      dryingSec.classList.remove('ring-4', 'ring-emerald-400');
+
+      if (stage === 2) {
+        basketsCol.classList.add('ring-4', 'ring-amber-400', 'bg-amber-100/40');
+      } else if (stage === 4) {
+        dryingSec.classList.add('ring-4', 'ring-emerald-400');
+      }
+
+      // Show active panel
+      document.querySelectorAll('.stage-panel').forEach((panel) => panel.classList.add('hidden'));
+      const activePanel = document.getElementById(`panel-stage-${stage}`);
+      if (activePanel) activePanel.classList.remove('hidden');
+    }
+
+    function renderDrum() {
+      const container = document.getElementById('drum-cards-container');
+      const subLabel = document.getElementById('drum-status-sub');
+      const count = state.worries.length;
+      subLabel.textContent = `${count} worry card${count === 1 ? '' : 's'} inside`;
+
+      container.innerHTML = '';
+      const cardColors = [
+        'bg-pink-200 border-pink-400 text-pink-950',
+        'bg-amber-200 border-amber-400 text-amber-950',
+        'bg-sky-200 border-sky-400 text-sky-950',
+        'bg-purple-200 border-purple-400 text-purple-950',
+        'bg-emerald-200 border-emerald-400 text-emerald-950'
+      ];
+
+      state.worries.forEach((w, idx) => {
+        const chip = document.createElement('div');
+        const colorClass = w.reframed
+          ? 'bg-emerald-200 border-emerald-400 text-emerald-950'
+          : cardColors[idx % cardColors.length];
+        chip.className = `tumble-item px-2 py-1 rounded-lg border-2 text-[10px] font-bold shadow-sm max-w-[90px] truncate ${colorClass}`;
+        chip.style.animationDelay = `${idx * 0.18}s`;
+        chip.textContent = w.reframed ? `✨ ${w.reframed}` : `💭 ${w.text}`;
+        container.appendChild(chip);
+      });
+    }
+
+    function renderBaskets() {
+      const groups = { cannot: [], partly: [], can: [] };
+      state.worries.forEach((w) => {
+        if (w.control && groups[w.control]) {
+          groups[w.control].push(w);
+        }
+      });
+
+      ['cannot', 'partly', 'can'].forEach((key) => {
+        document.getElementById(`count-${key}`).textContent = groups[key].length;
+        const listEl = document.getElementById(`basket-list-${key}`);
+        listEl.innerHTML = '';
+        groups[key].forEach((item) => {
+          const tag = document.createElement('span');
+          tag.className = 'inline-block px-2 py-0.5 rounded-lg bg-white/90 text-slate-900 text-[11px] font-bold max-w-[170px] truncate shadow-xs';
+          tag.textContent = item.text;
+          tag.title = item.text;
+          listEl.appendChild(tag);
+        });
+      });
+    }
+
+    function renderDryingRack() {
+      const driedItems = state.dryingRackItems;
+      document.getElementById('drying-rack-count').textContent = `${driedItems.length} Dried & Ready`;
+      const grid = document.getElementById('drying-rack-grid');
+
+      if (driedItems.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full flex flex-col items-center justify-center text-center py-6 text-amber-800/70 border-2 border-dashed border-amber-300 rounded-2xl bg-white/50">
+            <i class="fa-regular fa-sun text-3xl mb-1.5 text-amber-500"></i>
+            <p class="font-bold text-sm">No clean thought-shirts hanging yet!</p>
+            <p class="text-xs">Complete Stage 3 (Reframe) and Stage 4 (Dry) to hang your new thoughts here.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = '';
+      const shirtThemes = [
+        'bg-yellow-100 border-yellow-400 text-amber-950',
+        'bg-sky-100 border-sky-400 text-blue-950',
+        'bg-emerald-100 border-emerald-400 text-emerald-950',
+        'bg-pink-100 border-pink-400 text-pink-950'
+      ];
+
+      driedItems.forEach((item, index) => {
+        const theme = shirtThemes[index % shirtThemes.length];
+        const card = document.createElement('div');
+        card.className = `hanging-card relative pt-3`;
+        card.style.animationDelay = `${index * 0.4}s`;
+        card.innerHTML = `
+          <!-- Clothespin -->
+          <div class="absolute top-0 left-1/2 -translate-x-1/2 w-3.5 h-5 rounded-sm bg-amber-800 border border-amber-950 shadow z-10"></div>
+          <div class="rounded-2xl border-2 ${theme} p-3.5 shadow-md relative">
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <span class="text-[11px] font-extrabold uppercase tracking-wide opacity-75">👕 My New Thought</span>
+              <div class="flex items-center gap-1.5">
+                <span class="text-base">😊</span>
+                <button type="button" data-unpin-id="${item.id}" class="btn-unpin-rack w-6 h-6 rounded-lg bg-white/70 hover:bg-white text-slate-700 text-[10px] flex items-center justify-center cursor-pointer" title="Remove from Drying Rack">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              </div>
+            </div>
+            <p class="font-display font-bold text-sm sm:text-base leading-snug mb-2">“${escapeHTML(item.reframed || item.text)}”</p>
+            <div class="text-xs bg-white/80 rounded-xl p-2 space-y-1 border border-black/5">
+              <div><span class="font-bold">🧴 Coping:</span> ${escapeHTML(item.strategy)}</div>
+              <div><span class="font-bold">🎯 Action:</span> ${escapeHTML(item.action || 'Take one mindful step today.')}</div>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function renderStage1List() {
+      const list = document.getElementById('stage1-cards-list');
+      const count = state.worries.length;
+      document.getElementById('stage1-count').textContent = count;
+      document.getElementById('stage1-plural').textContent = count === 1 ? '' : 's';
+
+      if (count === 0) {
+        list.innerHTML = `
+          <div class="p-3.5 rounded-2xl border-2 border-dashed border-sky-200 bg-sky-50/40 text-center">
+            <p class="text-xs font-bold text-slate-600">Your washing drum is empty right now.</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">Tap one of the purple/pink worry chips above or type your own worry!</p>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = '';
+      state.worries.forEach((w) => {
+        const el = document.createElement('div');
+        el.className = 'p-3 rounded-2xl bg-white border-2 border-sky-200 shadow-xs flex items-start justify-between gap-2';
+        el.innerHTML = `
+          <div class="min-w-0">
+            <p class="text-sm font-bold text-slate-800 break-words">💭 “${escapeHTML(w.text)}”</p>
+            ${w.why ? `<p class="text-xs text-slate-500 mt-0.5 break-words">Why: ${escapeHTML(w.why)}</p>` : ''}
+          </div>
+          <button type="button" data-delete-id="${w.id}" class="btn-delete-worry shrink-0 w-7 h-7 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 flex items-center justify-center text-xs cursor-pointer" title="Remove worry">
+            <i class="fa-solid fa-trash-can"></i>
+          </button>
+        `;
+        list.appendChild(el);
+      });
+    }
+
+    function renderStage2List() {
+      const list = document.getElementById('stage2-cards-list');
+      const sortedCount = state.worries.filter((w) => Boolean(w.control)).length;
+      document.getElementById('stage2-progress-badge').textContent = `${sortedCount} / ${state.worries.length} Sorted`;
+
+      if (state.worries.length === 0) {
+        list.innerHTML = `<p class="text-xs text-slate-500 italic py-4 text-center">Go back to Step 1 to load a worry card first!</p>`;
+        return;
+      }
+
+      // Identify first unsorted worry to spotlight it clearly
+      const firstUnsorted = state.worries.find((w) => !w.control);
+
+      list.innerHTML = '';
+      state.worries.forEach((w) => {
+        const meta = w.control ? CONTROL_META[w.control] : null;
+        const isNextToSort = firstUnsorted && firstUnsorted.id === w.id;
+        const el = document.createElement('div');
+        el.draggable = true;
+        el.dataset.dragId = w.id;
+        el.className = `p-4 rounded-2xl bg-white border-2 transition-all space-y-3 cursor-grab active:cursor-grabbing ${
+          isNextToSort
+            ? 'border-amber-400 ring-2 ring-amber-300 shadow-md'
+            : meta
+              ? meta.cardBorder
+              : 'border-slate-200 opacity-90'
+        }`;
+
+        el.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              ${isNextToSort ? `<span class="inline-block text-[10px] font-extrabold uppercase tracking-wider text-amber-700 mb-0.5">👇 Sort This Worry Next:</span>` : ''}
+              <p class="text-sm sm:text-base font-bold text-slate-900">“${escapeHTML(w.text)}”</p>
+            </div>
+            ${meta ? `<span class="shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-full border ${meta.pillClass}">${meta.badge}</span>` : `<span class="shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Needs Sorting</span>`}
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-sort-id="${w.id}" data-sort-val="cannot"
+              class="btn-sort-card py-2.5 px-2 rounded-xl text-xs font-extrabold border-2 transition cursor-pointer flex flex-col items-center gap-0.5 ${w.control === 'cannot' ? 'bg-rose-500 text-white border-rose-700 shadow-sm' : 'bg-rose-50 hover:bg-rose-100 text-rose-900 border-rose-200'}">
+              <span>🔴 Cannot</span>
+              <span class="text-[10px] font-semibold opacity-85">Control</span>
+            </button>
+            <button type="button" data-sort-id="${w.id}" data-sort-val="partly"
+              class="btn-sort-card py-2.5 px-2 rounded-xl text-xs font-extrabold border-2 transition cursor-pointer flex flex-col items-center gap-0.5 ${w.control === 'partly' ? 'bg-amber-400 text-amber-950 border-amber-600 shadow-sm' : 'bg-amber-50 hover:bg-amber-100 text-amber-950 border-amber-200'}">
+              <span>🟡 Partly</span>
+              <span class="text-[10px] font-semibold opacity-85">Control</span>
+            </button>
+            <button type="button" data-sort-id="${w.id}" data-sort-val="can"
+              class="btn-sort-card py-2.5 px-2 rounded-xl text-xs font-extrabold border-2 transition cursor-pointer flex flex-col items-center gap-0.5 ${w.control === 'can' ? 'bg-emerald-500 text-white border-emerald-700 shadow-sm' : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border-emerald-200'}">
+              <span>🟢 Can</span>
+              <span class="text-[10px] font-semibold opacity-85">Control</span>
+            </button>
+          </div>
+        `;
+
+        el.addEventListener('dragstart', (e) => {
+          e.dataTransfer.setData('text/plain', w.id);
+        });
+
+        list.appendChild(el);
+      });
+    }
+
+    function renderStage3List() {
+      const list = document.getElementById('stage3-cards-list');
+      const washedCount = state.worries.filter((w) => w.reframed && w.reframed.trim().length > 0).length;
+      document.getElementById('stage3-progress-badge').textContent = `${washedCount} / ${state.worries.length} Washed`;
+
+      if (state.worries.length === 0) {
+        list.innerHTML = `<p class="text-xs text-slate-500 italic py-4 text-center">Add worry cards in Step 1 first!</p>`;
+        return;
+      }
+
+      if (!state.activeReframeId || !state.worries.some((w) => w.id === state.activeReframeId)) {
+        state.activeReframeId = state.worries[0].id;
+      }
+
+      list.innerHTML = '';
+      state.worries.forEach((w) => {
+        const meta = w.control ? CONTROL_META[w.control] : null;
+        const isWashed = Boolean(w.reframed && w.reframed.trim());
+        const el = document.createElement('div');
+        el.className = `p-4 rounded-2xl border-2 transition-all space-y-3 ${
+          isWashed
+            ? 'bg-gradient-to-br from-amber-50/80 to-emerald-50/80 border-emerald-300 shadow-xs'
+            : 'bg-purple-50/70 border-purple-300 shadow-sm'
+        }`;
+
+        el.innerHTML = `
+          <!-- Before Washing Box -->
+          <div class="p-2.5 rounded-xl bg-slate-100/90 border border-slate-200 flex items-start justify-between gap-2">
+            <div>
+              <span class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500">😟 Before Washing:</span>
+              <p class="text-xs sm:text-sm font-bold text-slate-700">“${escapeHTML(w.text)}”</p>
+            </div>
+            ${meta ? `<span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full border ${meta.pillClass}">${meta.badge}</span>` : ''}
+          </div>
+
+          <!-- After Washing Input -->
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <label class="text-xs font-extrabold text-purple-950">
+                😊 After Washing (Balanced Thought):
+              </label>
+              <button type="button" data-suggest-id="${w.id}"
+                class="btn-suggest-reframe text-[11px] font-extrabold text-purple-700 hover:text-purple-900 bg-purple-100 hover:bg-purple-200 px-2.5 py-0.5 rounded-lg transition cursor-pointer">
+                ✨ Suggest Balanced Thought
+              </button>
+            </div>
+            <textarea rows="2" data-reframe-id="${w.id}"
+              placeholder="Write a kinder, more realistic thought..."
+              class="input-reframe w-full px-3 py-2 rounded-xl bg-white border-2 border-purple-200 focus:border-purple-500 focus:outline-none text-sm font-bold text-slate-800">${escapeHTML(w.reframed)}</textarea>
+          </div>
+
+          <div class="flex justify-end">
+            <button type="button" data-spin-reframe-id="${w.id}"
+              class="btn-spin-reframe w-full sm:w-auto px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-display font-bold shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer">
+              <i class="fa-solid fa-arrows-spin"></i>
+              <span>${isWashed ? '✨ Re-Wash Thought' : '🌀 Wash & Reframe Thought'}</span>
+            </button>
+          </div>
+        `;
+        list.appendChild(el);
+      });
+    }
+
+    function renderStage4StrategyGrid() {
+      const grid = document.getElementById('stage4-strategy-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      COPING_STRATEGIES.forEach((strat, idx) => {
+        const isSelected = idx === state.selectedStrategyIndex;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `text-left px-3 py-2 rounded-xl border-2 text-xs font-bold flex items-center gap-2 transition cursor-pointer ${
+          isSelected
+            ? 'bg-blue-600 text-white border-blue-800 shadow-xs'
+            : 'bg-white hover:bg-blue-100 text-blue-950 border-blue-200'
+        }`;
+        btn.innerHTML = `
+          <span class="text-base shrink-0">${strat.icon}</span>
+          <span class="leading-tight">${escapeHTML(strat.name)}</span>
+        `;
+        btn.addEventListener('click', () => {
+          state.selectedStrategyIndex = idx;
+          const fullText = `${strat.icon} ${strat.name}`;
+          state.worries.forEach((w) => {
+            if (!w.dried) w.strategy = fullText;
+          });
+          sfx.playBubble(650);
+          saveStateToLocalStorage();
+          renderAll();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderStage4List() {
+      const list = document.getElementById('stage4-cards-list');
+      const badge = document.getElementById('stage4-progress-badge');
+      if (!list || !badge) return;
+
+      const driedCount = state.worries.filter((w) => Boolean(w.dried)).length;
+      badge.textContent = `${driedCount} / ${state.worries.length} Dried`;
+
+      if (state.worries.length === 0) {
+        list.innerHTML = `<p class="text-xs text-slate-500 italic py-4 text-center">Add and reframe a worry in Steps 1–3 first!</p>`;
+        return;
+      }
+
+      list.innerHTML = '';
+      state.worries.forEach((w) => {
+        const isDried = Boolean(w.dried);
+        const card = document.createElement('div');
+        card.className = `p-4 rounded-2xl border-2 transition-all space-y-3 ${
+          isDried
+            ? 'bg-emerald-50/90 border-emerald-300 shadow-xs'
+            : 'bg-white border-emerald-200 shadow-sm'
+        }`;
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="block text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">✨ Washed &amp; Balanced Thought:</span>
+              <p class="text-sm font-bold text-slate-900">“${escapeHTML(w.reframed || generateSuggestedReframe(w))}”</p>
+            </div>
+            ${isDried ? `<span class="shrink-0 px-2.5 py-0.5 rounded-full bg-emerald-200 text-emerald-950 text-[11px] font-extrabold">👕 Hung</span>` : ''}
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1">
+              🎯 2. Write one small action step you can take today:
+            </label>
+            <input type="text" data-action-id="${w.id}" value="${escapeHTML(w.action || '')}"
+              placeholder="e.g., Spend 15 minutes updating my CV or emailing my advisor"
+              class="input-action-step w-full px-3 py-2 rounded-xl bg-slate-50 focus:bg-white border-2 border-emerald-200 focus:border-emerald-500 focus:outline-none text-xs sm:text-sm font-semibold text-slate-800" />
+          </div>
+
+          <div class="flex justify-end">
+            <button type="button" data-dry-id="${w.id}"
+              class="btn-hang-dry w-full sm:w-auto px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-display font-bold shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer">
+              <i class="fa-solid fa-shirt"></i>
+              <span>${isDried ? 'Update on Drying Rack' : '👕 Hang on Drying Rack'}</span>
+            </button>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    // --- 5. RECEIPT GENERATOR & HISTORY ARCHIVE ---
+    function openReceiptModal(savedReceiptRecord = null, shouldArchive = true) {
+      const container = document.getElementById('receipt-items-container');
+      const dateEl = document.getElementById('receipt-date');
+      const titleEl = document.getElementById('receipt-modal-title');
+
+      let itemsToDisplay = [];
+      let receiptTimestamp = new Date();
+
+      if (savedReceiptRecord) {
+        activeReceiptSnapshot = savedReceiptRecord;
+        itemsToDisplay = savedReceiptRecord.items || [];
+        receiptTimestamp = new Date(savedReceiptRecord.createdAt);
+        titleEl.textContent = 'Saved Worry Receipt';
+      } else {
+        if (shouldArchive && state.worries.length > 0) {
+          const archived = archiveCurrentReceipt();
+          activeReceiptSnapshot = archived;
+          renderHistoryBadge();
+        } else {
+          activeReceiptSnapshot = null;
+        }
+        itemsToDisplay = state.worries;
+        titleEl.textContent = 'Your Worry Receipt';
+      }
+
+      dateEl.textContent = receiptTimestamp.toLocaleDateString(undefined, {
+        weekday: 'short', year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
+      });
+
+      if (itemsToDisplay.length === 0) {
+        container.innerHTML = `<p class="text-center text-slate-500 py-4">No worries washed yet. Load a worry in Stage 1 to generate your receipt!</p>`;
+      } else {
+        container.innerHTML = '';
+        itemsToDisplay.forEach((w, i) => {
+          const controlLabel = w.control ? CONTROL_META[w.control].badge : '⚪ Unsorted';
+          const block = document.createElement('div');
+          block.className = 'p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5';
+          block.innerHTML = `
+            <div class="flex items-center justify-between text-xs font-bold text-slate-500">
+              <span>ITEM #${i + 1}</span>
+              <span>${controlLabel}</span>
+            </div>
+            <p class="text-xs text-rose-800"><span class="font-bold">Before:</span> “${escapeHTML(w.text)}”</p>
+            <p class="text-sm font-bold text-emerald-900"><span class="font-bold">After:</span> “${escapeHTML(w.reframed || 'Still in the wash — ready to reframe!')}”</p>
+            <div class="text-xs text-slate-700 pt-1 border-t border-slate-200/80 space-y-0.5">
+              <div><span class="font-bold">Coping Strategy:</span> ${escapeHTML(w.strategy || COPING_STRATEGIES[state.selectedStrategyIndex].name)}</div>
+              <div><span class="font-bold">Small Action Step:</span> ${escapeHTML(w.action || 'Take one calm breath and start small.')}</div>
+            </div>
+          `;
+          container.appendChild(block);
+        });
+      }
+
+      const modal = document.getElementById('receipt-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      sfx.playChime();
+    }
+
+    function formatReceiptPlainText(items, dateObj = new Date()) {
+      const lines = [
+        '=== THE WORRY WASHING MACHINE: WORRY RECEIPT ===',
+        `Date: ${dateObj.toLocaleString()}`,
+        ''
+      ];
+      items.forEach((w, i) => {
+        const ctrl = w.control ? CONTROL_META[w.control].label : 'Unsorted';
+        lines.push(`#${i + 1} [${ctrl}]`);
+        lines.push(`- Before Washing: "${w.text}"`);
+        lines.push(`- After Washing: "${w.reframed || '(Not reframed yet)'}"`);
+        lines.push(`- Coping Strategy: ${w.strategy || COPING_STRATEGIES[state.selectedStrategyIndex].name}`);
+        lines.push(`- Action Step: ${w.action || '(None set)'}`);
+        lines.push('');
+      });
+      lines.push('"Wash Your Worries, Wear Your Confidence!"');
+      return lines.join('\n');
+    }
+
+    function copyTextToClipboard(text, successMsg = '📋 Copied to clipboard!') {
+      const textArea = document.createElement('textarea');
+      textArea.value = text;
+      document.body.appendChild(textArea);
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg, 'success');
+      } catch (err) {
+        showToast('Could not copy automatically. Use Print / Save!', 'warn');
+      }
+      document.body.removeChild(textArea);
+    }
+
+    function copyReceiptToClipboard() {
+      const sourceItems = activeReceiptSnapshot ? activeReceiptSnapshot.items : state.worries;
+      const sourceDate = activeReceiptSnapshot ? new Date(activeReceiptSnapshot.createdAt) : new Date();
+      copyTextToClipboard(formatReceiptPlainText(sourceItems, sourceDate), '📋 Worry Receipt copied to clipboard!');
+    }
+
+    function openHistoryModal() {
+      renderHistoryList();
+      // Reset confirmation bar state
+      document.getElementById('clear-all-default-bar').classList.remove('hidden');
+      document.getElementById('clear-all-confirm-bar').classList.add('hidden');
+      document.getElementById('clear-all-confirm-bar').classList.remove('flex');
+
+      const modal = document.getElementById('history-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      sfx.playBubble(580);
+    }
+
+    function closeHistoryModal() {
+      const modal = document.getElementById('history-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderHistoryList() {
+      const container = document.getElementById('history-list-container');
+      renderHistoryBadge();
+
+      if (state.savedReceipts.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-10 px-4 rounded-2xl border-2 border-dashed border-pink-200 bg-pink-50/40">
+            <div class="text-3xl mb-2">🧾</div>
+            <p class="font-display font-bold text-base text-blue-950">No Saved Worry Receipts Yet</p>
+            <p class="text-xs text-slate-600 mt-1 max-w-sm mx-auto">
+              Complete a 4-step wash cycle and click <strong>“Hang All &amp; Print Worry Receipt”</strong> to save your progress here!
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = '';
+      state.savedReceipts.forEach((rcpt, idx) => {
+        const dt = new Date(rcpt.createdAt);
+        const dateStr = dt.toLocaleDateString(undefined, {
+          weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit'
+        });
+        const firstItem = rcpt.items[0] || {};
+        const extraCount = rcpt.items.length - 1;
+
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-2xl bg-slate-50 border-2 border-slate-200 hover:border-pink-300 transition space-y-2.5';
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-pink-100 text-pink-900 font-extrabold text-xs">
+                Receipt #${state.savedReceipts.length - idx}
+              </span>
+              <span class="text-xs font-semibold text-slate-500">${escapeHTML(dateStr)}</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-view-rcpt="${rcpt.id}"
+                class="btn-view-saved-rcpt px-2.5 py-1 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-bold transition cursor-pointer">
+                <i class="fa-solid fa-eye mr-1"></i>View / Print
+              </button>
+              <button type="button" data-copy-rcpt="${rcpt.id}"
+                class="btn-copy-saved-rcpt px-2.5 py-1 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-bold transition cursor-pointer"
+                title="Copy receipt text">
+                <i class="fa-regular fa-copy"></i>
+              </button>
+              <button type="button" data-del-rcpt="${rcpt.id}"
+                class="btn-del-saved-rcpt px-2.5 py-1 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-bold transition cursor-pointer"
+                title="Delete this receipt">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <div class="p-2.5 rounded-xl bg-rose-50/80 border border-rose-200 text-rose-950">
+              <span class="font-bold block text-[10px] uppercase text-rose-700">😟 Before:</span>
+              <span class="line-clamp-2">“${escapeHTML(firstItem.text || '')}”</span>
+            </div>
+            <div class="p-2.5 rounded-xl bg-emerald-50/80 border border-emerald-200 text-emerald-950">
+              <span class="font-bold block text-[10px] uppercase text-emerald-700">😊 After:</span>
+              <span class="font-bold line-clamp-2">“${escapeHTML(firstItem.reframed || '')}”</span>
+            </div>
+          </div>
+
+          ${extraCount > 0 ? `<div class="text-[11px] font-bold text-slate-500">+ ${extraCount} more washed thought${extraCount > 1 ? 's' : ''} in this receipt</div>` : ''}
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function triggerDownloadFile(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportAllDataAsJSON() {
+      const exportPayload = {
+        app: 'The Worry Washing Machine: Spin, Sort, Spin & Dry',
+        exportedAt: new Date().toISOString(),
+        activeWorries: state.worries,
+        dryingRackThoughts: state.dryingRackItems,
+        savedReceipts: state.savedReceipts
+      };
+      const dateSlug = new Date().toISOString().slice(0, 10);
+      triggerDownloadFile(`worry-washing-machine-backup-${dateSlug}.json`, JSON.stringify(exportPayload, null, 2), 'application/json');
+      showToast('📦 Downloaded JSON backup!', 'success');
+    }
+
+    function exportAllDataAsTXT() {
+      const lines = [
+        '====================================================',
+        '   THE WORRY WASHING MACHINE — SAVED PROGRESS & RECEIPTS',
+        `   Exported: ${new Date().toLocaleString()}`,
+        '====================================================',
+        '',
+        '--- DRYING RACK ("MY NEW THOUGHTS") ---'
+      ];
+
+      if (state.dryingRackItems.length === 0) {
+        lines.push('(No thoughts pinned on the drying rack yet)');
+      } else {
+        state.dryingRackItems.forEach((d, i) => {
+          lines.push(`${i + 1}. "${d.reframed}"`);
+          lines.push(`   Coping: ${d.strategy} | Action: ${d.action}`);
+        });
+      }
+
+      lines.push('', '--- SAVED WORRY RECEIPTS ---');
+      if (state.savedReceipts.length === 0) {
+        lines.push('(No saved receipts yet)');
+      } else {
+        state.savedReceipts.forEach((rcpt, idx) => {
+          lines.push('', `Receipt #${idx + 1} (${new Date(rcpt.createdAt).toLocaleString()}):`);
+          rcpt.items.forEach((item, j) => {
+            lines.push(`  [${j + 1}] Before: "${item.text}"`);
+            lines.push(`      After:  "${item.reframed}"`);
+            lines.push(`      Coping: ${item.strategy} | Action: ${item.action}`);
+          });
+        });
+      }
+
+      const dateSlug = new Date().toISOString().slice(0, 10);
+      triggerDownloadFile(`worry-washing-machine-summary-${dateSlug}.txt`, lines.join('\n'), 'text/plain');
+      showToast('📄 Downloaded readable TXT summary!', 'success');
+    }
+
+    // --- 6. EVENT LISTENERS & INTERACTIONS ---
+    function setStage(stageNum, forceUnlock = false) {
+      const target = Number(stageNum);
+      if (forceUnlock && target > state.maxUnlockedStage) {
+        state.maxUnlockedStage = target;
+      }
+      if (target > state.maxUnlockedStage) {
+        showToast(`🔒 Complete Step ${state.maxUnlockedStage} first to unlock Step ${target}!`, 'warn');
+        return;
+      }
+      state.currentStage = target;
+      sfx.playBubble(440 + state.currentStage * 70);
+      saveStateToLocalStorage();
+      renderAll();
+    }
+
+    function openWelcomeModal() {
+      const modal = document.getElementById('welcome-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeWelcomeModal() {
+      const modal = document.getElementById('welcome-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      state.hasSeenWelcome = true;
+      saveStateToLocalStorage();
+    }
+
+    function loadSampleDemoWorry() {
+      const defaultStrategy = `${COPING_STRATEGIES[state.selectedStrategyIndex].icon} ${COPING_STRATEGIES[state.selectedStrategyIndex].name}`;
+      state.worries = [
+        {
+          id: 'w-demo-' + Date.now(),
+          text: 'I will never get a good job after graduation.',
+          why: 'The job market feels tough and I worry about disappointing my family.',
+          control: null,
+          reframed: '',
+          strategy: defaultStrategy,
+          action: '',
+          dried: false
+        }
+      ];
+      state.currentStage = 1;
+      state.maxUnlockedStage = 1;
+      closeWelcomeModal();
+      saveStateToLocalStorage();
+      renderAll();
+      showToast('✨ Sample worry loaded! Click “Spin the Drum” to wash it.', 'success');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Restore saved progress from localStorage if available
+      const hasSavedData = loadStateFromLocalStorage();
+      renderAll();
+
+      if (!hasSavedData && !state.hasSeenWelcome) {
+        openWelcomeModal();
+      } else if (hasSavedData && (state.worries.length > 0 || state.dryingRackItems.length > 0 || state.savedReceipts.length > 0)) {
+        showToast('💾 Welcome back! Your saved progress has been restored.', 'info');
+      }
+
+      // Saved Receipts History Modal Controls
+      document.getElementById('btn-open-history').addEventListener('click', openHistoryModal);
+      document.getElementById('btn-close-history').addEventListener('click', closeHistoryModal);
+      document.getElementById('btn-export-json').addEventListener('click', exportAllDataAsJSON);
+      document.getElementById('btn-export-txt').addEventListener('click', exportAllDataAsTXT);
+
+      document.getElementById('history-list-container').addEventListener('click', (e) => {
+        const viewBtn = e.target.closest('.btn-view-saved-rcpt');
+        if (viewBtn) {
+          const rcpt = state.savedReceipts.find((r) => r.id === viewBtn.dataset.viewRcpt);
+          if (rcpt) {
+            closeHistoryModal();
+            openReceiptModal(rcpt, false);
+          }
+          return;
+        }
+
+        const copyBtn = e.target.closest('.btn-copy-saved-rcpt');
+        if (copyBtn) {
+          const rcpt = state.savedReceipts.find((r) => r.id === copyBtn.dataset.copyRcpt);
+          if (rcpt) {
+            copyTextToClipboard(formatReceiptPlainText(rcpt.items, new Date(rcpt.createdAt)), '📋 Saved receipt copied!');
+          }
+          return;
+        }
+
+        const delBtn = e.target.closest('.btn-del-saved-rcpt');
+        if (delBtn) {
+          const id = delBtn.dataset.delRcpt;
+          state.savedReceipts = state.savedReceipts.filter((r) => r.id !== id);
+          saveStateToLocalStorage();
+          renderHistoryList();
+          showToast('🗑️ Saved receipt removed.', 'info');
+        }
+      });
+
+      // Clear All Saved Data with inline confirmation
+      document.getElementById('btn-request-clear-all').addEventListener('click', () => {
+        document.getElementById('clear-all-default-bar').classList.add('hidden');
+        const confirmBar = document.getElementById('clear-all-confirm-bar');
+        confirmBar.classList.remove('hidden');
+        confirmBar.classList.add('flex');
+      });
+
+      document.getElementById('btn-cancel-clear-all').addEventListener('click', () => {
+        document.getElementById('clear-all-default-bar').classList.remove('hidden');
+        const confirmBar = document.getElementById('clear-all-confirm-bar');
+        confirmBar.classList.add('hidden');
+        confirmBar.classList.remove('flex');
+      });
+
+      document.getElementById('btn-confirm-clear-all').addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        state.worries = [];
+        state.dryingRackItems = [];
+        state.savedReceipts = [];
+        state.currentStage = 1;
+        state.maxUnlockedStage = 1;
+        state.selectedStrategyIndex = 0;
+        closeHistoryModal();
+        renderAll();
+        showToast('🧹 All saved data cleared from this browser.', 'info');
+      });
+
+      // Unpin item from Drying Rack
+      document.getElementById('drying-rack-grid').addEventListener('click', (e) => {
+        const unpinBtn = e.target.closest('.btn-unpin-rack');
+        if (!unpinBtn) return;
+        const id = unpinBtn.dataset.unpinId;
+        state.dryingRackItems = state.dryingRackItems.filter((d) => d.id !== id);
+        const activeItem = state.worries.find((w) => w.id === id);
+        if (activeItem) activeItem.dried = false;
+        saveStateToLocalStorage();
+        renderAll();
+        showToast('Removed shirt from Drying Rack.', 'info');
+      });
+
+      // Welcome Modal Controls
+      document.getElementById('btn-open-welcome').addEventListener('click', () => {
+        sfx.playBubble(560);
+        openWelcomeModal();
+      });
+      document.getElementById('btn-close-welcome').addEventListener('click', closeWelcomeModal);
+      document.getElementById('btn-welcome-start-own').addEventListener('click', () => {
+        closeWelcomeModal();
+        sfx.playBubble(600);
+        document.getElementById('input-worry-text').focus();
+      });
+      document.getElementById('btn-welcome-try-demo').addEventListener('click', loadSampleDemoWorry);
+
+      // Toggle About CBT Tool Panel
+      document.getElementById('btn-toggle-guide').addEventListener('click', () => {
+        const panel = document.getElementById('cbt-guide-panel');
+        panel.classList.toggle('hidden');
+        sfx.playBubble(520);
+      });
+
+      // Reset Active Cycle (Preserves Drying Rack & Saved Receipts)
+      document.getElementById('btn-reset-demo').addEventListener('click', () => {
+        state.worries = [];
+        state.currentStage = 1;
+        state.maxUnlockedStage = 1;
+        sfx.playBubble(380);
+        saveStateToLocalStorage();
+        renderAll();
+        showToast('🧼 Drum cleared for a new cycle! Drying Rack & Receipts kept safe.', 'info');
+      });
+
+      // Toggle Sound
+      document.getElementById('btn-sound-toggle').addEventListener('click', () => {
+        sfx.enabled = !sfx.enabled;
+        document.getElementById('sound-icon').className = sfx.enabled ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark';
+        document.getElementById('sound-label').textContent = sfx.enabled ? 'Sound On' : 'Muted';
+        if (sfx.enabled) sfx.playBubble(660);
+      });
+
+      // Control Knobs, Banner Pills & Next/Back Stage Buttons
+      document.querySelectorAll('.stage-knob').forEach((btn) => {
+        btn.addEventListener('click', () => setStage(btn.dataset.stage));
+      });
+
+      document.querySelectorAll('.banner-step-pill').forEach((pill) => {
+        pill.addEventListener('click', () => setStage(pill.dataset.stage));
+      });
+
+      document.querySelectorAll('[data-goto-stage]').forEach((btn) => {
+        btn.addEventListener('click', () => setStage(btn.dataset.gotoStage));
+      });
+
+      // Drum Test Spin Button
+      document.getElementById('btn-spin-drum').addEventListener('click', () => {
+        if (state.worries.length === 0) {
+          showToast('Load at least one worry card into the drum first!', 'warn');
+          return;
+        }
+        triggerDrumSpin(2000, () => {
+          showToast('🫧 Whoosh! Your worries got a good spin.', 'success');
+        });
+      });
+
+      // Stage 1: Add Worry Form
+      document.getElementById('form-add-worry').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const textInput = document.getElementById('input-worry-text');
+        const whyInput = document.getElementById('input-worry-why');
+        const text = textInput.value.trim();
+        const why = whyInput.value.trim();
+        if (!text) return;
+
+        const defaultStrategy = `${COPING_STRATEGIES[state.selectedStrategyIndex].icon} ${COPING_STRATEGIES[state.selectedStrategyIndex].name}`;
+        state.worries.push({
+          id: 'w-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          text,
+          why,
+          control: null,
+          reframed: '',
+          strategy: defaultStrategy,
+          action: '',
+          dried: false
+        });
+
+        textInput.value = '';
+        whyInput.value = '';
+        sfx.playBubble(600);
+        saveStateToLocalStorage();
+        renderAll();
+        showToast('🫧 Worry card added! Click “Spin the Drum” when ready.', 'info');
+      });
+
+      // Stage 1: Sample Worry Buttons
+      document.querySelectorAll('.sample-worry-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const text = btn.dataset.worry;
+          const why = btn.dataset.why || '';
+          const defaultStrategy = `${COPING_STRATEGIES[state.selectedStrategyIndex].icon} ${COPING_STRATEGIES[state.selectedStrategyIndex].name}`;
+          state.worries.push({
+            id: 'w-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+            text,
+            why,
+            control: null,
+            reframed: '',
+            strategy: defaultStrategy,
+            action: '',
+            dried: false
+          });
+          sfx.playBubble(620);
+          saveStateToLocalStorage();
+          renderAll();
+          showToast('🫧 Added to drum! Click “Spin the Drum” below to go to Step 2.', 'success');
+        });
+      });
+
+      // Stage 1: Spin & Go to Stage 2
+      document.getElementById('btn-stage1-spin-next').addEventListener('click', () => {
+        if (state.worries.length === 0) {
+          showToast('Add or tap at least 1 worry card before spinning!', 'warn');
+          document.getElementById('input-worry-text').focus();
+          return;
+        }
+        triggerDrumSpin(2200, () => {
+          setStage(2, true);
+          showToast('🫧 Wash cycle 1 done! Now sort your worries in Step 2.', 'success');
+        });
+      });
+
+      // Delete Worry Delegation
+      document.getElementById('stage1-cards-list').addEventListener('click', (e) => {
+        const delBtn = e.target.closest('.btn-delete-worry');
+        if (!delBtn) return;
+        const id = delBtn.dataset.deleteId;
+        state.worries = state.worries.filter((w) => w.id !== id);
+        sfx.playBubble(340);
+        saveStateToLocalStorage();
+        renderAll();
+      });
+
+      // Stage 2: Sort Buttons Delegation + Instant Feedback
+      document.getElementById('stage2-cards-list').addEventListener('click', (e) => {
+        const sortBtn = e.target.closest('.btn-sort-card');
+        if (!sortBtn) return;
+        const id = sortBtn.dataset.sortId;
+        const val = sortBtn.dataset.sortVal;
+        const item = state.worries.find((w) => w.id === id);
+        if (item) {
+          item.control = val;
+          sfx.playBubble(val === 'can' ? 720 : val === 'partly' ? 580 : 460);
+          document.getElementById('stage2-feedback-text').innerHTML = CONTROL_FEEDBACK[val];
+
+          // Check if all cards are sorted
+          const allSorted = state.worries.every((w) => Boolean(w.control));
+          if (allSorted) {
+            state.maxUnlockedStage = Math.max(state.maxUnlockedStage, 3);
+            showToast('🎉 All worries sorted! Ready for Step 3: Reframing.', 'success');
+          }
+          saveStateToLocalStorage();
+          renderAll();
+        }
+      });
+
+      // Stage 2 Next Button
+      document.getElementById('btn-stage2-next').addEventListener('click', () => {
+        const unsorted = state.worries.filter((w) => !w.control);
+        if (unsorted.length > 0) {
+          showToast(`Please sort the remaining ${unsorted.length} worry card${unsorted.length > 1 ? 's' : ''} first!`, 'warn');
+          return;
+        }
+        setStage(3, true);
+      });
+
+      // Drag & Drop onto Sorting Baskets
+      document.querySelectorAll('.sort-basket').forEach((basket) => {
+        basket.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          basket.classList.add('scale-[1.03]', 'ring-4', 'ring-blue-400');
+        });
+        basket.addEventListener('dragleave', () => {
+          basket.classList.remove('scale-[1.03]', 'ring-4', 'ring-blue-400');
+        });
+        basket.addEventListener('drop', (e) => {
+          e.preventDefault();
+          basket.classList.remove('scale-[1.03]', 'ring-4', 'ring-blue-400');
+          const id = e.dataTransfer.getData('text/plain');
+          const val = basket.dataset.basket;
+          const item = state.worries.find((w) => w.id === id);
+          if (item && val) {
+            item.control = val;
+            sfx.playBubble(680);
+            document.getElementById('stage2-feedback-text').innerHTML = CONTROL_FEEDBACK[val];
+            if (state.worries.every((w) => Boolean(w.control))) {
+              state.maxUnlockedStage = Math.max(state.maxUnlockedStage, 3);
+            }
+            saveStateToLocalStorage();
+            renderAll();
+            showToast(`Sorted into ${CONTROL_META[val].badge}!`, 'success');
+          }
+        });
+      });
+
+      // Stage 3: CBT Nudge Prompts
+      document.querySelectorAll('.cbt-nudge-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const nudge = btn.dataset.nudge;
+          const target = state.worries.find((w) => !w.reframed.trim()) || state.worries[0];
+          if (target) {
+            target.reframed = nudge;
+            sfx.playBubble(640);
+            saveStateToLocalStorage();
+            renderAll();
+            showToast('💡 Reframe starter added! Feel free to customize it.', 'info');
+          }
+        });
+      });
+
+      // Stage 3: Reframe Textarea Input, Suggest Button & Spin Wash Button
+      document.getElementById('stage3-cards-list').addEventListener('input', (e) => {
+        if (e.target.classList.contains('input-reframe')) {
+          const id = e.target.dataset.reframeId;
+          const item = state.worries.find((w) => w.id === id);
+          if (item) {
+            item.reframed = e.target.value;
+            saveStateToLocalStorage();
+            renderDrum();
+          }
+        }
+      });
+
+      document.getElementById('stage3-cards-list').addEventListener('click', (e) => {
+        const suggestBtn = e.target.closest('.btn-suggest-reframe');
+        if (suggestBtn) {
+          const id = suggestBtn.dataset.suggestId;
+          const item = state.worries.find((w) => w.id === id);
+          if (item) {
+            item.reframed = generateSuggestedReframe(item);
+            sfx.playBubble(660);
+            saveStateToLocalStorage();
+            renderAll();
+            showToast('✨ Suggested a balanced thought! Edit it anytime.', 'info');
+          }
+          return;
+        }
+
+        const spinBtn = e.target.closest('.btn-spin-reframe');
+        if (!spinBtn) return;
+        const id = spinBtn.dataset.spinReframeId;
+        const item = state.worries.find((w) => w.id === id);
+        if (!item) return;
+
+        if (!item.reframed.trim()) {
+          item.reframed = generateSuggestedReframe(item);
+        }
+        saveStateToLocalStorage();
+        triggerDrumSpin(1800, () => {
+          state.maxUnlockedStage = Math.max(state.maxUnlockedStage, 4);
+          saveStateToLocalStorage();
+          renderAll();
+          showToast('✨ Thought washed and transformed into hope!', 'success');
+        });
+      });
+
+      // Stage 3 Next Button
+      document.getElementById('btn-stage3-next').addEventListener('click', () => {
+        state.worries.forEach((w) => {
+          if (!w.reframed.trim()) {
+            w.reframed = generateSuggestedReframe(w);
+          }
+        });
+        setStage(4, true);
+      });
+
+      // Stage 4: Action Input & Hang on Drying Rack
+      document.getElementById('stage4-cards-list').addEventListener('input', (e) => {
+        if (e.target.classList.contains('input-action-step')) {
+          const id = e.target.dataset.actionId;
+          const item = state.worries.find((w) => w.id === id);
+          if (item) {
+            item.action = e.target.value;
+            saveStateToLocalStorage();
+          }
+        }
+      });
+
+      document.getElementById('stage4-cards-list').addEventListener('click', (e) => {
+        const dryBtn = e.target.closest('.btn-hang-dry');
+        if (!dryBtn) return;
+        const id = dryBtn.dataset.dryId;
+        const item = state.worries.find((w) => w.id === id);
+        if (!item) return;
+
+        const currentStrategy = COPING_STRATEGIES[state.selectedStrategyIndex];
+        item.strategy = `${currentStrategy.icon} ${currentStrategy.name}`;
+        if (!item.reframed.trim()) {
+          item.reframed = generateSuggestedReframe(item);
+        }
+        if (!item.action.trim()) {
+          item.action = 'Take 3 deep breaths and write down my next small step.';
+        }
+        item.dried = true;
+        syncDryingRackItem(item);
+        sfx.playChime();
+        saveStateToLocalStorage();
+        renderAll();
+        showToast('👕 Clean thought hung & saved on the Drying Rack!', 'success');
+      });
+
+      // Stage 4: Hang All & Print Receipt
+      document.getElementById('btn-stage4-receipt').addEventListener('click', () => {
+        const currentStrategy = COPING_STRATEGIES[state.selectedStrategyIndex];
+        state.worries.forEach((item) => {
+          if (!item.strategy) item.strategy = `${currentStrategy.icon} ${currentStrategy.name}`;
+          if (!item.reframed.trim()) item.reframed = generateSuggestedReframe(item);
+          if (!item.action.trim()) item.action = 'Take one calm breath and start with a 5-minute step today.';
+          item.dried = true;
+          syncDryingRackItem(item);
+        });
+        saveStateToLocalStorage();
+        renderAll();
+        openReceiptModal(null, true);
+      });
+
+      // Detergent Bottle Modal & Strategy Picker
+      const detergentModal = document.getElementById('detergent-modal');
+      const detergentList = document.getElementById('detergent-options-list');
+
+      function openDetergentModal() {
+        detergentList.innerHTML = '';
+        COPING_STRATEGIES.forEach((strat, idx) => {
+          const btn = document.createElement('button');
+          const active = idx === state.selectedStrategyIndex;
+          btn.type = 'button';
+          btn.className = `w-full text-left px-4 py-3 rounded-2xl border-2 font-bold text-sm flex items-center justify-between transition cursor-pointer ${
+            active ? 'bg-blue-600 text-white border-blue-800 shadow' : 'bg-sky-50 hover:bg-sky-100 text-blue-950 border-sky-200'
+          }`;
+          btn.innerHTML = `
+            <span class="flex items-center gap-2.5">
+              <span class="text-lg">${strat.icon}</span>
+              <span>${escapeHTML(strat.name)}</span>
+            </span>
+            ${active ? '<i class="fa-solid fa-check"></i>' : ''}
+          `;
+          btn.addEventListener('click', () => {
+            state.selectedStrategyIndex = idx;
+            const fullText = `${strat.icon} ${strat.name}`;
+            state.worries.forEach((w) => {
+              if (!w.dried) w.strategy = fullText;
+            });
+            sfx.playBubble(660);
+            saveStateToLocalStorage();
+            renderAll();
+            detergentModal.classList.add('hidden');
+            detergentModal.classList.remove('flex');
+            showToast(`🧴 Selected: ${strat.name}`, 'info');
+          });
+          detergentList.appendChild(btn);
+        });
+
+        detergentModal.classList.remove('hidden');
+        detergentModal.classList.add('flex');
+        sfx.playBubble(540);
+      }
+
+      document.getElementById('btn-detergent').addEventListener('click', openDetergentModal);
+      document.getElementById('btn-close-detergent').addEventListener('click', () => {
+        detergentModal.classList.add('hidden');
+        detergentModal.classList.remove('flex');
+      });
+
+      // Receipt Printer Modal
+      document.getElementById('btn-open-receipt').addEventListener('click', () => openReceiptModal(null, true));
+      document.getElementById('btn-close-receipt').addEventListener('click', () => {
+        const modal = document.getElementById('receipt-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+      document.getElementById('btn-copy-receipt').addEventListener('click', copyReceiptToClipboard);
+      document.getElementById('btn-receipt-wash-another').addEventListener('click', () => {
+        const modal = document.getElementById('receipt-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        state.worries = [];
+        state.currentStage = 1;
+        state.maxUnlockedStage = 1;
+        saveStateToLocalStorage();
+        renderAll();
+        showToast('🧼 Ready for a new worry! Your Drying Rack & Saved Receipts are safe.', 'info');
+      });
+    });
+  </script>
+</body>
+</html>
