@@ -575,53 +575,6 @@
           </div>
           <div id="stage1-worry-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
         </div>
-        </div>
-
-        <!-- Custom Worry Input Form -->
-        <form id="worry-form" class="bg-sky-50/70 border border-sky-200 rounded-2xl p-4 space-y-3">
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div>
-              <label for="visitor-name-input" class="block text-xs font-extrabold text-slate-700 mb-1">
-                Your Name / Nickname <span class="text-slate-400 font-semibold">(Optional)</span>
-              </label>
-              <input id="visitor-name-input" type="text" maxlength="50"
-                placeholder="e.g., Aina / Anonymous"
-                class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-sky-200 focus:border-sky-500 focus:outline-none text-sm font-semibold text-slate-800" />
-            </div>
-            <div class="sm:col-span-2">
-              <label for="worry-input" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1">
-                Or Type Your Own Future Worry:
-              </label>
-              <input id="worry-input" type="text" maxlength="140"
-                placeholder="e.g., What if I don&rsquo;t pass my final semester?"
-                class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-sky-200 focus:border-sky-500 focus:outline-none text-sm font-semibold text-slate-800" />
-            </div>
-          </div>
-
-          <div>
-            <label for="why-input" class="block text-xs font-extrabold text-slate-700 mb-1">
-              Why does this feel stressful? <span class="text-slate-400 font-semibold">(Optional)</span>
-            </label>
-            <input id="why-input" type="text" maxlength="140"
-              placeholder="e.g., I feel pressure to succeed right away..."
-              class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-sky-200 focus:border-sky-500 focus:outline-none text-sm font-semibold text-slate-800" />
-          </div>
-
-          <button type="submit"
-            class="btn-bubbly w-full py-2.5 px-4 rounded-xl bg-white hover:bg-sky-100 text-sky-900 border-2 border-sky-300 font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer">
-            <i class="fa-solid fa-circle-plus text-sky-600"></i>
-            <span>Add Worry Card to Drum</span>
-          </button>
-        </form>
-
-        <!-- Loaded Cards List -->
-        <div class="mt-4">
-          <div class="flex items-center justify-between text-xs font-extrabold text-slate-600 mb-2">
-            <span>INSIDE THE DRUM (<span id="stage1-count">0</span> CARDS):</span>
-            <span class="text-slate-400">Add 1&ndash;5 worries, then spin!</span>
-          </div>
-          <div id="stage1-worry-list" class="space-y-2"></div>
-        </div>
 
         <!-- Spin / Submit Action -->
         <div class="mt-5 pt-4 border-t border-slate-100">
@@ -1946,70 +1899,75 @@ Suggest ONE concrete, realistic, low-pressure micro-action step the student can 
         } else if (s <= state.maxUnlockedStage && (s === 1 || state.isAdmin)) {
           pill.className = 'step-pill px-2.5 py-1 rounded-xl text-xs font-extrabold transition cursor-pointer bg-white/25 text-white hover:bg-white/35';
         } else {
-          pill.className = 'step-pill px-2.5 py-1 rounded-xl text-xs font-extrabold transition cursor-pointer text-white/60';
+          pill.className = 'step-pill px-2.5 py-1 rounded-xl text-xs font-extrabold transition cursor-pointer text-white/70 hover:bg-white/10';
         }
       });
     }
 
     function renderKnobsAndPanels() {
-      [1, 2, 3, 4].forEach((num) => {
-        const knob = document.getElementById(`knob-${num}`);
-        const panel = document.getElementById(`stage-panel-${num}`);
-        const isCurrent = state.currentStage === num;
-        const isUnlocked = num <= state.maxUnlockedStage && (num === 1 || state.isAdmin);
+      for (let i = 1; i <= 4; i++) {
+        const knob = document.getElementById(`knob-${i}`);
+        const panel = document.getElementById(`stage-panel-${i}`);
+        const isLocked = (i >= 2 && !state.isAdmin) || i > state.maxUnlockedStage;
 
-        knob.classList.toggle('active-knob', isCurrent);
-        knob.classList.toggle('locked-knob', !isUnlocked);
-        panel.classList.toggle('hidden', !isCurrent);
-
-        if (num >= 2) {
-          const subTag = knob.querySelector('span:last-child');
-          if (subTag) {
-            const unlockedNames = { 2: '(Separate)', 3: '(Reframe)', 4: '(Act)' };
-            subTag.textContent = state.isAdmin ? unlockedNames[num] : '🔒 Admin';
+        if (knob) {
+          knob.classList.toggle('active-knob', i === state.currentStage);
+          knob.classList.toggle('locked-knob', isLocked);
+          const subLabel = knob.querySelector('span:last-child');
+          if (subLabel && i >= 2) {
+            const unlockedTexts = { 2: '(Separate)', 3: '(Reframe)', 4: '(Act)' };
+            subLabel.textContent = isLocked ? '🔒 Admin' : unlockedTexts[i];
           }
         }
-      });
 
+        if (panel) {
+          panel.classList.toggle('hidden', i !== state.currentStage);
+        }
+      }
+
+      const detergentText = document.getElementById('detergent-badge-text');
       const strategy = COPING_STRATEGIES[state.selectedStrategyIndex] || COPING_STRATEGIES[0];
-      const badgeText = document.getElementById('detergent-badge-text');
-      if (badgeText) badgeText.textContent = strategy.name.split('(')[0].trim();
+      if (detergentText) {
+        detergentText.textContent = strategy.name.split('(')[0].trim();
+      }
     }
 
     function renderDrum() {
-      const drum = document.getElementById('drum-interior');
+      const interior = document.getElementById('drum-interior');
+      if (!interior) return;
+
       if (state.worries.length === 0) {
-        drum.innerHTML = `
+        interior.innerHTML = `
           <div class="text-center px-3">
             <p class="font-display font-bold text-blue-900/80 text-base sm:text-lg leading-tight">
               Spin Your<br />Worries Away!
             </p>
             <p class="text-[11px] text-blue-800/70 font-semibold mt-1">
-              Add worry cards in Step 1 above
+              Add laundry pieces in Step 1 above
             </p>
           </div>
         `;
         return;
       }
 
-      const colorMap = {
-        cannot: 'bg-rose-100 border-rose-400 text-rose-950',
-        partly: 'bg-amber-100 border-amber-400 text-amber-950',
-        can: 'bg-emerald-100 border-emerald-400 text-emerald-950'
+      const borderColors = {
+        cannot: 'border-rose-400 bg-rose-50',
+        partly: 'border-amber-400 bg-amber-50',
+        can: 'border-emerald-400 bg-emerald-50'
       };
 
-      drum.innerHTML = state.worries
+      interior.innerHTML = state.worries
         .map((w) => {
-          const garmentEmoji = (w.garment || '👕').split(' ')[0];
-          const badgeClass = w.isWashed
-            ? 'bg-emerald-500 text-white border-white'
-            : colorMap[w.control] || 'bg-white/95 border-dashed border-sky-400 text-slate-800';
-          const display = w.isWashed && w.reframed ? `✨ ${w.reframed}` : w.text;
+          const badgeStyle = w.isWashed
+            ? 'border-emerald-500 bg-emerald-50 text-emerald-950'
+            : borderColors[w.control] || 'border-sky-300 bg-white/95 text-slate-800';
+          const displayText = w.isWashed && w.reframed ? w.reframed : w.text;
+          const garmentIcon = (w.garment || '👕').split(' ')[0];
           return `
-            <div draggable="true" data-worry-id="${w.id}"
-              class="worry-drum-chip max-w-[145px] px-2.5 py-1.5 rounded-2xl border-2 shadow-sm text-[10px] font-extrabold leading-tight line-clamp-2 cursor-grab flex items-center gap-1.5 ${badgeClass}">
-              <span class="text-sm shrink-0">${escapeHTML(garmentEmoji)}</span>
-              <span class="truncate">${escapeHTML(display)}</span>
+            <div draggable="${state.isAdmin ? 'true' : 'false'}" data-worry-id="${w.id}"
+              class="worry-drum-chip max-w-[115px] px-2.5 py-1.5 rounded-xl border-2 border-dashed shadow-sm text-[10px] font-extrabold leading-tight cursor-grab ${badgeStyle}"
+              title="${escapeHTML(displayText)}">
+              <div class="truncate">${escapeHTML(garmentIcon)} ${escapeHTML(displayText)}</div>
             </div>
           `;
         })
@@ -2017,74 +1975,127 @@ Suggest ONE concrete, realistic, low-pressure micro-action step the student can 
     }
 
     function renderBaskets() {
-      const groups = { cannot: [], partly: [], can: [] };
+      const buckets = { cannot: [], partly: [], can: [] };
       state.worries.forEach((w) => {
-        if (w.control && groups[w.control]) groups[w.control].push(w);
+        if (buckets[w.control]) buckets[w.control].push(w);
       });
 
-      ['cannot', 'partly', 'can'].forEach((type) => {
-        document.getElementById(`basket-count-${type}`).textContent = groups[type].length;
-        const listEl = document.getElementById(`basket-list-${type}`);
-        if (groups[type].length === 0) {
-          listEl.innerHTML = `<p class="opacity-75 italic">No cards sorted here yet</p>`;
+      ['cannot', 'partly', 'can'].forEach((key) => {
+        const countEl = document.getElementById(`basket-count-${key}`);
+        const listEl = document.getElementById(`basket-list-${key}`);
+        if (!countEl || !listEl) return;
+
+        countEl.textContent = buckets[key].length;
+        if (buckets[key].length === 0) {
+          listEl.innerHTML = `<div class="opacity-65 italic">Drop or assign cards here</div>`;
         } else {
-          listEl.innerHTML = groups[type]
-            .map((w) => `<div class="bg-white/90 text-slate-900 rounded-lg px-2 py-1 font-bold truncate shadow-xs">${escapeHTML(w.text)}</div>`)
+          listEl.innerHTML = buckets[key]
+            .map(
+              (item) => `
+              <div class="bg-white/90 text-slate-900 rounded-lg px-2 py-1 font-bold truncate shadow-2xs">
+                ${escapeHTML(item.garment || '👕')} ${escapeHTML(item.text)}
+              </div>
+            `
+            )
             .join('');
         }
       });
     }
 
     function renderStage1List() {
+      const listEl = document.getElementById('stage1-worry-list');
+      const countEl = document.getElementById('stage1-count');
+      const nextBtn = document.getElementById('btn-stage1-next');
       const nameInput = document.getElementById('visitor-name-input');
+
       if (nameInput && document.activeElement !== nameInput) {
-        nameInput.value = state.visitorName;
+        nameInput.value = state.visitorName || '';
       }
 
-      document.getElementById('stage1-count').textContent = state.worries.length;
-      const listEl = document.getElementById('stage1-worry-list');
-      const nextBtn = document.getElementById('btn-stage1-next');
+      countEl.textContent = state.worries.length;
       nextBtn.disabled = state.worries.length === 0;
 
       if (state.worries.length === 0) {
         listEl.innerHTML = `
-          <div class="sm:col-span-2 text-center py-5 px-3 rounded-2xl border-2 border-dashed border-slate-300 bg-white/70 text-xs text-slate-500 font-semibold">
-            🧺 Your washing drum is empty right now. Tap a garment from the Quick Laundry Pile above or write your worry onto a shirt!
+          <div class="sm:col-span-2 text-center py-5 px-4 rounded-2xl border-2 border-dashed border-sky-200 bg-white/80 text-xs text-slate-500">
+            🧺 Your laundry drum is empty right now. Tap a garment above or write a worry onto a laundry piece!
           </div>
         `;
         return;
       }
 
-      const garmentColors = [
-        'bg-sky-50 border-sky-300 text-sky-950',
-        'bg-pink-50 border-pink-300 text-pink-950',
-        'bg-amber-50 border-amber-300 text-amber-950',
-        'bg-purple-50 border-purple-300 text-purple-950',
-        'bg-teal-50 border-teal-300 text-teal-950'
-      ];
+      listEl.innerHTML = state.worries
+        .map(
+          (w) => `
+          <div class="laundry-garment flex items-start justify-between gap-2.5 bg-white border-2 border-dashed border-sky-300 rounded-2xl p-3 shadow-xs">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 mb-1">
+                <span class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-900 text-[10px] font-extrabold">
+                  ${escapeHTML(w.garment || '👕 Worry T-Shirt')}
+                </span>
+              </div>
+              <p class="text-xs sm:text-sm font-extrabold text-slate-800 break-words">&ldquo;${escapeHTML(w.text)}&rdquo;</p>
+              ${w.why ? `<p class="text-[11px] text-slate-500 mt-0.5">Stain note: ${escapeHTML(w.why)}</p>` : ''}
+            </div>
+            <button type="button" data-remove-worry="${w.id}"
+              class="btn-remove-worry text-slate-400 hover:text-rose-600 p-1.5 rounded-xl hover:bg-rose-50 transition cursor-pointer shrink-0"
+              title="Remove garment from drum">
+              <i class="fa-solid fa-trash-can text-xs"></i>
+            </button>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function renderStage2List() {
+      const listEl = document.getElementById('stage2-worry-list');
+      const nextBtn = document.getElementById('btn-stage2-next');
+      if (state.worries.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-slate-500">No worries loaded yet.</p>`;
+        nextBtn.disabled = true;
+        return;
+      }
+
+      const allSorted = state.worries.every((w) => ['cannot', 'partly', 'can'].includes(w.control));
+      nextBtn.disabled = !allSorted;
 
       listEl.innerHTML = state.worries
-        .map((w, idx) => {
-          const cardTheme = garmentColors[idx % garmentColors.length];
-          const garmentLabel = w.garment || '👕 Worry T-Shirt';
-          return `
-          <div class="laundry-garment flex flex-col justify-between gap-2 border-2 border-dashed rounded-2xl p-3 shadow-xs ${cardTheme}">
-            <div class="flex items-center justify-between gap-2 border-b border-dashed border-current/20 pb-1.5">
-              <span class="garment-care-tag text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-white/90 shadow-2xs">
-                ${escapeHTML(garmentLabel)} &bull; #${idx + 1}
-              </span>
-              <button type="button" data-remove-worry="${w.id}"
-                class="btn-remove-worry text-slate-400 hover:text-rose-600 px-1.5 py-0.5 rounded-lg bg-white/80 cursor-pointer" title="Take out of drum">
-                <i class="fa-solid fa-trash-can text-xs"></i>
+        .map(
+          (w) => `
+          <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-3.5 space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <p class="text-xs sm:text-sm font-extrabold text-slate-800">${escapeHTML(w.garment || '👕')} &ldquo;${escapeHTML(w.text)}&rdquo;</p>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-sort-id="${w.id}" data-sort-val="cannot"
+                class="btn-sort-worry py-2 px-2 rounded-xl text-xs font-extrabold border-2 transition cursor-pointer ${
+                  w.control === 'cannot'
+                    ? 'bg-rose-500 text-white border-rose-600 shadow'
+                    : 'bg-white hover:bg-rose-50 text-rose-800 border-rose-200'
+                }">
+                🔴 Cannot Control
+              </button>
+              <button type="button" data-sort-id="${w.id}" data-sort-val="partly"
+                class="btn-sort-worry py-2 px-2 rounded-xl text-xs font-extrabold border-2 transition cursor-pointer ${
+                  w.control === 'partly'
+                    ? 'bg-amber-400 text-slate-950 border-amber-500 shadow'
+                    : 'bg-white hover:bg-amber-50 text-amber-900 border-amber-200'
+                }">
+                🟡 Partly Control
+              </button>
+              <button type="button" data-sort-id="${w.id}" data-sort-val="can"
+                class="btn-sort-worry py-2 px-2 rounded-xl text-xs font-extrabold border-2 transition cursor-pointer ${
+                  w.control === 'can'
+                    ? 'bg-emerald-500 text-white border-emerald-600 shadow'
+                    : 'bg-white hover:bg-emerald-50 text-emerald-800 border-emerald-200'
+                }">
+                🟢 Can Control
               </button>
             </div>
-            <div>
-              <p class="text-xs sm:text-sm font-extrabold leading-snug">&ldquo;${escapeHTML(w.text)}&rdquo;</p>
-              ${w.why ? `<p class="text-[11px] opacity-80 mt-1 font-semibold">🏷️ Stain note: ${escapeHTML(w.why)}</p>` : ''}
-            </div>
           </div>
-        `;
-        })
+        `
+        )
         .join('');
     }
 
@@ -2407,6 +2418,22 @@ Suggest ONE concrete, realistic, low-pressure micro-action step the student can 
       renderDrum();
       renderBaskets();
       renderStage1List();
+      renderStage2List();
+      renderStage3List();
+      renderStage4List();
+      renderDryingRack();
+      updateReceiptCounter();
+    }
+
+    // ==========================================
+    // 6. EVENT LISTENERS & INITIALIZATION
+    // ==========================================
+    document.addEventListener('DOMContentLoaded', () => {
+      loadStateFromLocalStorage();
+      updateAiBadgeLabel();
+      renderAll();
+      initCloudStorage();
+
       // Garment Type Picker in Step 1
       document.getElementById('garment-type-selector').addEventListener('click', (e) => {
         const btn = e.target.closest('.garment-choice-btn');
@@ -2448,6 +2475,31 @@ Suggest ONE concrete, realistic, low-pressure micro-action step the student can 
 
       document.querySelectorAll('.sample-worry-chip').forEach((chip) => {
         chip.addEventListener('click', () => addWorryCard(chip.dataset.sampleWorry, '', chip.dataset.garment));
+      });
+
+      // Admin Login / Logout Modal
+      const adminModal = document.getElementById('admin-login-modal');
+      const adminForm = document.getElementById('admin-login-form');
+      const adminErr = document.getElementById('admin-login-error');
+
+      function openAdminLoginModal() {
+        adminErr.classList.add('hidden');
+        adminModal.classList.remove('hidden');
+        document.getElementById('admin-id-input').focus();
+      }
+
+      document.getElementById('btn-admin-auth').addEventListener('click', () => {
+        if (state.isAdmin) {
+          state.isAdmin = false;
+          state.currentStage = 1;
+          state.maxUnlockedStage = 1;
+          sessionStorage.removeItem(ADMIN_AUTH_KEY);
+          saveStateToLocalStorage();
+          renderAll();
+          showToast('Logged out of Admin Mode.');
+        } else {
+          openAdminLoginModal();
+        }
       });
 
       document.getElementById('btn-prompt-admin-from-client').addEventListener('click', openAdminLoginModal);
@@ -2563,34 +2615,6 @@ Suggest ONE concrete, realistic, low-pressure micro-action step the student can 
       document.getElementById('visitor-name-input').addEventListener('input', (e) => {
         state.visitorName = e.target.value;
         saveStateToLocalStorage();
-      });
-
-      // Stage 1: Sample Worry Chips & Custom Form
-      function addWorryCard(text, why = '') {
-        const clean = text.trim();
-        if (!clean) return;
-        if (state.worries.length >= 5) {
-          showToast('Maximum 5 worry cards per wash cycle for focused reflection!', 'warn');
-          return;
-        }
-        state.worries.push({
-          id: 'w_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-          text: clean,
-          why: why.trim(),
-          control: null,
-          reframed: '',
-          isWashed: false,
-          action: '',
-          onRack: false
-        });
-        document.getElementById('client-submitted-panel').classList.add('hidden');
-        sfx.playBubble(480);
-        saveStateToLocalStorage();
-        renderAll();
-      }
-
-      document.querySelectorAll('.sample-worry-chip').forEach((chip) => {
-        chip.addEventListener('click', () => addWorryCard(chip.dataset.sampleWorry));
       });
 
       document.getElementById('worry-form').addEventListener('submit', (e) => {
