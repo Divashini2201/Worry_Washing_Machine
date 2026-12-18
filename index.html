@@ -201,6 +201,52 @@
       letter-spacing: 0.04em;
     }
 
+    /* Illustrated Hanging T-Shirt & Clothesline Styling */
+    .clothesline-rope {
+      position: relative;
+    }
+
+    .clothesline-rope::before {
+      content: '';
+      position: absolute;
+      top: 14px;
+      left: 12px;
+      right: 12px;
+      height: 4px;
+      background: repeating-linear-gradient(90deg, #b45309 0px, #d97706 8px, #92400e 12px);
+      border-radius: 9999px;
+      box-shadow: 0 2px 3px rgba(120, 53, 15, 0.2);
+      z-index: 0;
+    }
+
+    .hanging-shirt-btn {
+      position: relative;
+      z-index: 1;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
+      transform-origin: top center;
+    }
+
+    .hanging-shirt-btn:hover {
+      transform: translateY(-3px) rotate(-2deg) scale(1.03);
+      filter: drop-shadow(0 8px 12px rgba(30, 58, 138, 0.14));
+    }
+
+    .clothespin {
+      width: 12px;
+      height: 24px;
+      background: linear-gradient(180deg, #f59e0b 0%, #d97706 60%, #b45309 100%);
+      border: 1.5px solid #92400e;
+      border-radius: 4px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18);
+    }
+
+    .laundry-basket-weave {
+      background-color: #fffbeb;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(217, 119, 6, 0.07) 0, rgba(217, 119, 6, 0.07) 6px, transparent 6px, transparent 14px),
+        repeating-linear-gradient(-45deg, rgba(217, 119, 6, 0.07) 0, rgba(217, 119, 6, 0.07) 6px, transparent 6px, transparent 14px);
+    }
+
     /* Drag-and-Drop Basket Highlight */
     .basket-drop-active {
       transform: scale(1.03);
@@ -453,127 +499,201 @@
         </div>
 
         <!-- Fast-Start Student Worry Chips -->
-        <div class="bg-purple-50/80 border-2 border-dashed border-purple-300 rounded-2xl p-3.5 mb-4">
-          <p class="text-[11px] font-extrabold uppercase tracking-wider text-purple-800 mb-2 flex items-center gap-1.5">
+        <div class="bg-sky-50/70 border-2 border-sky-200 rounded-3xl p-4 mb-5">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-sky-900 mb-3 flex items-center gap-1.5">
             <span>🧺</span>
-            <span>Quick Laundry Pile: Tap a Garment to Toss It Into the Drum</span>
+            <span>Quick Laundry Line: Tap a Hanging Shirt to Toss It Into the Machine</span>
           </p>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
-            <button type="button" data-sample-worry="I will never get a good job after graduation." data-garment="🎓 Graduation Gown"
-              class="sample-worry-chip laundry-garment text-left p-3 rounded-2xl bg-white hover:bg-purple-100 border-2 border-dashed border-purple-300 text-xs font-bold text-purple-950 flex flex-col justify-between gap-2 shadow-xs cursor-pointer">
-              <div class="flex items-center justify-between w-full">
-                <span class="px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 text-[10px] font-extrabold">👕 Heavy Sweater</span>
-                <span class="text-purple-600 font-extrabold text-[11px]">+ Toss In</span>
+          <div class="clothesline-rope grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+            <!-- Hanging Shirt 1 -->
+            <button type="button"
+              data-sample-worry="I will never get a good job after graduation."
+              data-garment="👕 Purple Tee"
+              data-shirt-color="purple"
+              class="sample-worry-chip hanging-shirt-btn flex flex-col items-center cursor-pointer group focus:outline-none">
+              <div class="flex items-center gap-8 -mb-2 z-10">
+                <span class="clothespin"></span>
+                <span class="clothespin"></span>
               </div>
-              <span>&ldquo;I won&rsquo;t get a good job after graduation&rdquo;</span>
+              <div class="relative w-full max-w-[230px] aspect-[1.15/1] flex items-center justify-center">
+                <svg viewBox="0 0 240 205" class="w-full h-full drop-shadow-md" aria-hidden="true">
+                  <path d="M68 18 L92 10 Q120 32 148 10 L172 18 L228 62 L202 102 L176 86 L176 192 Q120 200 64 192 L64 86 L38 102 L12 62 Z"
+                    fill="#ede9fe" stroke="#8b5cf6" stroke-width="4" stroke-linejoin="round" />
+                  <path d="M92 10 Q120 38 148 10" fill="none" stroke="#7c3aed" stroke-width="3.5" stroke-linecap="round" />
+                  <path d="M72 184 Q120 190 168 184" fill="none" stroke="#a78bfa" stroke-width="2" stroke-dasharray="5 4" />
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center px-10 pt-5 pb-4 text-center">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wide text-purple-700 bg-white/80 px-2 py-0.5 rounded-full border border-purple-200 mb-1">
+                    + Toss In
+                  </span>
+                  <span class="text-[11px] sm:text-xs font-extrabold text-purple-950 leading-snug">
+                    &ldquo;I won&rsquo;t get a good job after graduation&rdquo;
+                  </span>
+                </div>
+              </div>
             </button>
-            <button type="button" data-sample-worry="I am falling behind on my assignments and final year project." data-garment="🧥 Study Hoodie"
-              class="sample-worry-chip laundry-garment text-left p-3 rounded-2xl bg-white hover:bg-pink-100 border-2 border-dashed border-pink-300 text-xs font-bold text-pink-950 flex flex-col justify-between gap-2 shadow-xs cursor-pointer">
-              <div class="flex items-center justify-between w-full">
-                <span class="px-2 py-0.5 rounded-full bg-pink-100 text-pink-800 text-[10px] font-extrabold">🧥 Study Hoodie</span>
-                <span class="text-pink-600 font-extrabold text-[11px]">+ Toss In</span>
+
+            <!-- Hanging Shirt 2 -->
+            <button type="button"
+              data-sample-worry="I am falling behind on my assignments and final year project."
+              data-garment="👕 Pink Tee"
+              data-shirt-color="pink"
+              class="sample-worry-chip hanging-shirt-btn flex flex-col items-center cursor-pointer group focus:outline-none">
+              <div class="flex items-center gap-8 -mb-2 z-10">
+                <span class="clothespin"></span>
+                <span class="clothespin"></span>
               </div>
-              <span>&ldquo;I&rsquo;m falling behind on assignments &amp; FYP&rdquo;</span>
+              <div class="relative w-full max-w-[230px] aspect-[1.15/1] flex items-center justify-center">
+                <svg viewBox="0 0 240 205" class="w-full h-full drop-shadow-md" aria-hidden="true">
+                  <path d="M68 18 L92 10 Q120 32 148 10 L172 18 L228 62 L202 102 L176 86 L176 192 Q120 200 64 192 L64 86 L38 102 L12 62 Z"
+                    fill="#fce7f3" stroke="#ec4899" stroke-width="4" stroke-linejoin="round" />
+                  <path d="M92 10 Q120 38 148 10" fill="none" stroke="#db2777" stroke-width="3.5" stroke-linecap="round" />
+                  <path d="M72 184 Q120 190 168 184" fill="none" stroke="#f472b6" stroke-width="2" stroke-dasharray="5 4" />
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center px-10 pt-5 pb-4 text-center">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wide text-pink-700 bg-white/80 px-2 py-0.5 rounded-full border border-pink-200 mb-1">
+                    + Toss In
+                  </span>
+                  <span class="text-[11px] sm:text-xs font-extrabold text-pink-950 leading-snug">
+                    &ldquo;I&rsquo;m falling behind on assignments &amp; FYP&rdquo;
+                  </span>
+                </div>
+              </div>
             </button>
-            <button type="button" data-sample-worry="I am worried about money and living expenses after university." data-garment="🧦 Budget Socks"
-              class="sample-worry-chip laundry-garment text-left p-3 rounded-2xl bg-white hover:bg-amber-100 border-2 border-dashed border-amber-300 text-xs font-bold text-amber-950 flex flex-col justify-between gap-2 shadow-xs cursor-pointer">
-              <div class="flex items-center justify-between w-full">
-                <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-extrabold">🧦 Tangled Socks</span>
-                <span class="text-amber-600 font-extrabold text-[11px]">+ Toss In</span>
+
+            <!-- Hanging Shirt 3 -->
+            <button type="button"
+              data-sample-worry="I am worried about money and living expenses after university."
+              data-garment="👕 Yellow Tee"
+              data-shirt-color="amber"
+              class="sample-worry-chip hanging-shirt-btn flex flex-col items-center cursor-pointer group focus:outline-none">
+              <div class="flex items-center gap-8 -mb-2 z-10">
+                <span class="clothespin"></span>
+                <span class="clothespin"></span>
               </div>
-              <span>&ldquo;I&rsquo;m worried about money &amp; living expenses&rdquo;</span>
+              <div class="relative w-full max-w-[230px] aspect-[1.15/1] flex items-center justify-center">
+                <svg viewBox="0 0 240 205" class="w-full h-full drop-shadow-md" aria-hidden="true">
+                  <path d="M68 18 L92 10 Q120 32 148 10 L172 18 L228 62 L202 102 L176 86 L176 192 Q120 200 64 192 L64 86 L38 102 L12 62 Z"
+                    fill="#fef3c7" stroke="#f59e0b" stroke-width="4" stroke-linejoin="round" />
+                  <path d="M92 10 Q120 38 148 10" fill="none" stroke="#d97706" stroke-width="3.5" stroke-linecap="round" />
+                  <path d="M72 184 Q120 190 168 184" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5 4" />
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center px-10 pt-5 pb-4 text-center">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wide text-amber-800 bg-white/80 px-2 py-0.5 rounded-full border border-amber-300 mb-1">
+                    + Toss In
+                  </span>
+                  <span class="text-[11px] sm:text-xs font-extrabold text-amber-950 leading-snug">
+                    &ldquo;I&rsquo;m worried about money &amp; living expenses&rdquo;
+                  </span>
+                </div>
+              </div>
             </button>
           </div>
         </div>
 
-        <!-- Custom Worry Input Form (Styled as a Printable Clothing Care Tag) -->
-        <form id="worry-form" class="laundry-garment bg-sky-50/90 border-2 border-dashed border-sky-300 rounded-3xl p-4 sm:p-5 space-y-3.5 relative shadow-xs">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-sky-200 pb-2.5">
-            <span class="garment-care-tag text-[11px] font-extrabold uppercase text-sky-800 flex items-center gap-1.5">
-              <span>🏷️</span>
-              <span>Write a Worry onto a Laundry Garment</span>
+        <!-- Interactive Custom T-Shirt Worry Writer -->
+        <form id="worry-form" class="bg-gradient-to-b from-sky-50/90 to-indigo-50/50 border-2 border-sky-200 rounded-3xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-blue-950 flex items-center gap-1.5">
+              <span>👕</span>
+              <span>Or Write Your Own Worry Directly Onto a Shirt</span>
             </span>
-            <div class="flex items-center gap-1 text-[10px] font-bold text-sky-700 bg-white/80 px-2.5 py-0.5 rounded-full border border-sky-200">
-              <span>🧺 Delicate Wash</span>
-              <span>&bull;</span>
-              <span>💧 Warm CBT Cycle</span>
+
+            <!-- Shirt Color Picker -->
+            <div id="garment-type-selector" class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px] font-bold text-slate-500 mr-1">Shirt Color:</span>
+              <button type="button" data-garment-choice="👕 Sky Tee" data-shirt-color="sky"
+                class="garment-choice-btn w-7 h-7 rounded-full bg-sky-300 border-2 border-sky-700 ring-2 ring-sky-400 cursor-pointer transition" title="Sky Blue T-Shirt"></button>
+              <button type="button" data-garment-choice="👕 Pink Tee" data-shirt-color="pink"
+                class="garment-choice-btn w-7 h-7 rounded-full bg-pink-300 border-2 border-pink-500 cursor-pointer transition" title="Pastel Pink T-Shirt"></button>
+              <button type="button" data-garment-choice="👕 Yellow Tee" data-shirt-color="amber"
+                class="garment-choice-btn w-7 h-7 rounded-full bg-amber-300 border-2 border-amber-500 cursor-pointer transition" title="Sunny Yellow T-Shirt"></button>
+              <button type="button" data-garment-choice="👕 Purple Tee" data-shirt-color="purple"
+                class="garment-choice-btn w-7 h-7 rounded-full bg-purple-300 border-2 border-purple-500 cursor-pointer transition" title="Lavender T-Shirt"></button>
+              <button type="button" data-garment-choice="👕 Mint Tee" data-shirt-color="emerald"
+                class="garment-choice-btn w-7 h-7 rounded-full bg-emerald-300 border-2 border-emerald-500 cursor-pointer transition" title="Mint Green T-Shirt"></button>
             </div>
           </div>
 
-          <!-- Garment Type Selector -->
-          <div>
-            <span class="block text-xs font-extrabold text-slate-700 mb-1.5">
-              1. Pick a Laundry Piece to Write On:
-            </span>
-            <div id="garment-type-selector" class="flex flex-wrap gap-2">
-              <button type="button" data-garment-choice="👕 Worry T-Shirt"
-                class="garment-choice-btn px-3 py-1.5 rounded-xl bg-sky-600 text-white border-2 border-sky-700 text-xs font-extrabold shadow-xs cursor-pointer">
-                👕 T-Shirt
-              </button>
-              <button type="button" data-garment-choice="🧥 Heavy Hoodie"
-                class="garment-choice-btn px-3 py-1.5 rounded-xl bg-white hover:bg-sky-100 text-slate-700 border-2 border-sky-200 text-xs font-extrabold cursor-pointer">
-                🧥 Hoodie
-              </button>
-              <button type="button" data-garment-choice="👖 Stress Jeans"
-                class="garment-choice-btn px-3 py-1.5 rounded-xl bg-white hover:bg-sky-100 text-slate-700 border-2 border-sky-200 text-xs font-extrabold cursor-pointer">
-                👖 Jeans
-              </button>
-              <button type="button" data-garment-choice="🧦 Tangled Socks"
-                class="garment-choice-btn px-3 py-1.5 rounded-xl bg-white hover:bg-sky-100 text-slate-700 border-2 border-sky-200 text-xs font-extrabold cursor-pointer">
-                🧦 Socks
-              </button>
-              <button type="button" data-garment-choice="🧣 Anxious Scarf"
-                class="garment-choice-btn px-3 py-1.5 rounded-xl bg-white hover:bg-sky-100 text-slate-700 border-2 border-sky-200 text-xs font-extrabold cursor-pointer">
-                🧣 Scarf
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+            <!-- Large Visual T-Shirt Canvas where the user types their worry -->
+            <div class="lg:col-span-7 flex flex-col items-center">
+              <div class="relative w-full max-w-[380px] aspect-[1.12/1] flex items-center justify-center">
+                <svg id="editor-shirt-svg" viewBox="0 0 320 280" class="w-full h-full drop-shadow-lg transition-all" aria-hidden="true">
+                  <!-- Hanger hook -->
+                  <path d="M160 12 C160 3 172 3 172 11 C172 17 160 18 160 25" fill="none" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" />
+                  <path d="M116 32 L160 22 L204 32" fill="none" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+                  <!-- T-Shirt Body -->
+                  <path id="editor-shirt-body"
+                    d="M92 34 L124 24 Q160 54 196 24 L228 34 L306 94 L270 148 L236 124 L236 264 Q160 274 84 264 L84 124 L50 148 L14 94 Z"
+                    fill="#e0f2fe" stroke="#0284c7" stroke-width="4.5" stroke-linejoin="round" />
+                  <!-- Collar Ribbing -->
+                  <path id="editor-shirt-collar" d="M124 24 Q160 62 196 24" fill="none" stroke="#0369a1" stroke-width="4" stroke-linecap="round" />
+                  <!-- Bottom Hem Stitching -->
+                  <path id="editor-shirt-stitch" d="M94 252 Q160 260 226 252" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="6 5" />
+                </svg>
+
+                <!-- Input Embedded Directly on the Front of the T-Shirt -->
+                <div class="absolute inset-0 flex flex-col items-center justify-center px-[23%] pt-12 pb-6">
+                  <span class="text-[10px] font-extrabold uppercase tracking-widest text-slate-600/80 mb-1">
+                    My Worry Shirt
+                  </span>
+                  <textarea id="worry-input" rows="3" maxlength="140"
+                    placeholder="Type your future worry right onto this shirt..."
+                    class="w-full resize-none rounded-2xl bg-white/85 backdrop-blur-xs border-2 border-dashed border-sky-400 focus:border-sky-600 focus:bg-white focus:outline-none p-2.5 text-center text-xs sm:text-sm font-extrabold text-slate-800 placeholder:text-slate-400 shadow-inner"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sewn-In Clothing Care Tag (Name, Stain Note & Toss Button) -->
+            <div class="lg:col-span-5 bg-white rounded-3xl p-4 border-2 border-dashed border-slate-300 shadow-sm space-y-3 relative">
+              <div class="flex items-center justify-between border-b border-dashed border-slate-200 pb-2">
+                <span class="garment-care-tag text-[11px] font-extrabold uppercase text-slate-700 flex items-center gap-1.5">
+                  <span>🏷️</span>
+                  <span>Laundry Care Tag</span>
+                </span>
+                <span class="text-[10px] font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-full border border-sky-200">
+                  🧺 Cold CBT Wash
+                </span>
+              </div>
+
+              <div>
+                <label for="visitor-name-input" class="block text-xs font-extrabold text-slate-700 mb-1">
+                  Owner&rsquo;s Name <span class="text-slate-400 font-semibold">(Optional)</span>
+                </label>
+                <input id="visitor-name-input" type="text" maxlength="50"
+                  placeholder="e.g., Aina / Anonymous"
+                  class="w-full px-3 py-2 rounded-xl bg-slate-50 border-2 border-slate-200 focus:border-sky-500 focus:bg-white focus:outline-none text-xs sm:text-sm font-semibold text-slate-800" />
+              </div>
+
+              <div>
+                <label for="why-input" class="block text-xs font-extrabold text-slate-700 mb-1">
+                  Stain Note &mdash; Why does it feel stressful? <span class="text-slate-400 font-semibold">(Optional)</span>
+                </label>
+                <input id="why-input" type="text" maxlength="140"
+                  placeholder="e.g., I feel pressure to succeed right away..."
+                  class="w-full px-3 py-2 rounded-xl bg-slate-50 border-2 border-slate-200 focus:border-sky-500 focus:bg-white focus:outline-none text-xs sm:text-sm font-semibold text-slate-800" />
+              </div>
+
+              <button type="submit"
+                class="btn-bubbly w-full py-3 px-4 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white border-2 border-sky-600 font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer">
+                <span>🧺</span>
+                <span>Toss Shirt into Drum</span>
               </button>
             </div>
           </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div>
-              <label for="visitor-name-input" class="block text-xs font-extrabold text-slate-700 mb-1">
-                Name on Laundry Tag <span class="text-slate-400 font-semibold">(Optional)</span>
-              </label>
-              <input id="visitor-name-input" type="text" maxlength="50"
-                placeholder="e.g., Aina / Anonymous"
-                class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-sky-200 focus:border-sky-500 focus:outline-none text-sm font-semibold text-slate-800" />
-            </div>
-            <div class="sm:col-span-2">
-              <label for="worry-input" class="block text-xs font-extrabold text-slate-700 mb-1">
-                2. Write Your Future Worry on This Piece:
-              </label>
-              <input id="worry-input" type="text" maxlength="140"
-                placeholder="e.g., What if I don&rsquo;t pass my final semester?"
-                class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-sky-200 focus:border-sky-500 focus:outline-none text-sm font-semibold text-slate-800" />
-            </div>
-          </div>
-
-          <div>
-            <label for="why-input" class="block text-xs font-extrabold text-slate-700 mb-1">
-              Stain Note &mdash; Why does this feel stressful? <span class="text-slate-400 font-semibold">(Optional)</span>
-            </label>
-            <input id="why-input" type="text" maxlength="140"
-              placeholder="e.g., I feel pressure to succeed right away..."
-              class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-sky-200 focus:border-sky-500 focus:outline-none text-sm font-semibold text-slate-800" />
-          </div>
-
-          <button type="submit"
-            class="btn-bubbly w-full py-3 px-4 rounded-2xl bg-white hover:bg-sky-100 text-sky-900 border-2 border-sky-300 font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer">
-            <span>🧺</span>
-            <span>Toss Laundry Garment into Drum</span>
-          </button>
         </form>
 
-        <!-- Loaded Cards List (Laundry Basket / Drum Pile) -->
-        <div class="mt-4 bg-blue-50/50 rounded-3xl p-3.5 border-2 border-dashed border-blue-200">
-          <div class="flex items-center justify-between text-xs font-extrabold text-slate-700 mb-2.5">
+        <!-- Loaded Laundry Basket -->
+        <div class="mt-4 laundry-basket-weave rounded-3xl p-4 border-4 border-amber-300 shadow-inner">
+          <div class="flex items-center justify-between text-xs font-extrabold text-amber-950 mb-3">
             <span class="flex items-center gap-1.5">
               <span>🧺</span>
-              <span>LAUNDRY LOAD INSIDE THE DRUM (<span id="stage1-count">0</span> / 5 PIECES):</span>
+              <span>LAUNDRY BASKET READY TO WASH (<span id="stage1-count">0</span> / 5 SHIRTS):</span>
             </span>
-            <span class="text-slate-400">Add 1&ndash;5 garments, then spin!</span>
+            <span class="text-amber-800/75">Add 1&ndash;5 shirts, then spin!</span>
           </div>
-          <div id="stage1-worry-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          <div id="stage1-worry-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
         </div>
 
         <!-- Spin / Submit Action -->
@@ -1435,7 +1555,8 @@
       currentStage: 1,
       maxUnlockedStage: 1,
       visitorName: '',
-      selectedGarment: '👕 Worry T-Shirt',
+      selectedGarment: '👕 Sky Tee',
+      selectedShirtColor: 'sky',
       worries: [],
       selectedStrategyIndex: 0,
       isSpinning: false,
@@ -1444,6 +1565,27 @@
       savedReceipts: [],
       activeReceiptSnapshot: null
     };
+
+    const SHIRT_PALETTES = {
+      sky: { fill: '#e0f2fe', stroke: '#0284c7', collar: '#0369a1', stitch: '#38bdf8', text: 'text-sky-950' },
+      pink: { fill: '#fce7f3', stroke: '#ec4899', collar: '#db2777', stitch: '#f472b6', text: 'text-pink-950' },
+      amber: { fill: '#fef3c7', stroke: '#f59e0b', collar: '#d97706', stitch: '#fbbf24', text: 'text-amber-950' },
+      purple: { fill: '#ede9fe', stroke: '#8b5cf6', collar: '#7c3aed', stitch: '#a78bfa', text: 'text-purple-950' },
+      emerald: { fill: '#d1fae5', stroke: '#10b981', collar: '#059669', stitch: '#34d399', text: 'text-emerald-950' }
+    };
+
+    function updateEditorShirtColors(colorKey) {
+      const palette = SHIRT_PALETTES[colorKey] || SHIRT_PALETTES.sky;
+      const body = document.getElementById('editor-shirt-body');
+      const collar = document.getElementById('editor-shirt-collar');
+      const stitch = document.getElementById('editor-shirt-stitch');
+      if (body) {
+        body.setAttribute('fill', palette.fill);
+        body.setAttribute('stroke', palette.stroke);
+      }
+      if (collar) collar.setAttribute('stroke', palette.collar);
+      if (stitch) stitch.setAttribute('stroke', palette.stitch);
+    }
 
     function getActiveGeminiKey() {
       const userSaved = localStorage.getItem(GEMINI_KEY_STORAGE);
@@ -2017,62 +2159,75 @@ Suggest ONE concrete, realistic, low-pressure micro-action step the student can 
 
       if (state.worries.length === 0) {
         listEl.innerHTML = `
-          <div class="sm:col-span-2 text-center py-5 px-4 rounded-2xl border-2 border-dashed border-sky-200 bg-white/80 text-xs text-slate-500">
-            🧺 Your laundry drum is empty right now. Tap a garment above or write a worry onto a laundry piece!
+          <div class="sm:col-span-2 lg:col-span-3 text-center py-5 px-4 rounded-2xl border-2 border-dashed border-amber-300 bg-white/80 text-xs font-bold text-amber-900/75">
+            🧺 Your laundry basket is empty! Tap a hanging shirt above or write a worry onto the shirt to toss it in.
           </div>
         `;
         return;
       }
 
       listEl.innerHTML = state.worries
-        .map(
-          (w) => `
-          <div class="laundry-garment flex items-start justify-between gap-2.5 bg-white border-2 border-dashed border-sky-300 rounded-2xl p-3 shadow-xs">
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5 mb-1">
-                <span class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-900 text-[10px] font-extrabold">
-                  ${escapeHTML(w.garment || '👕 Worry T-Shirt')}
-                </span>
+        .map((w) => {
+          const pal = SHIRT_PALETTES[w.shirtColor] || SHIRT_PALETTES.sky;
+          return `
+            <div class="relative flex flex-col items-center bg-white/85 rounded-2xl p-2.5 border-2 border-amber-200 shadow-xs">
+              <button type="button" data-remove-worry="${w.id}"
+                class="btn-remove-worry absolute top-2 right-2 z-10 text-slate-400 hover:text-rose-600 p-1 rounded-lg hover:bg-rose-50 transition cursor-pointer"
+                title="Remove shirt from basket">
+                <i class="fa-solid fa-trash-can text-xs"></i>
+              </button>
+              <div class="relative w-full max-w-[190px] aspect-[1.15/1] flex items-center justify-center">
+                <svg viewBox="0 0 240 205" class="w-full h-full drop-shadow-xs" aria-hidden="true">
+                  <path d="M68 18 L92 10 Q120 32 148 10 L172 18 L228 62 L202 102 L176 86 L176 192 Q120 200 64 192 L64 86 L38 102 L12 62 Z"
+                    fill="${pal.fill}" stroke="${pal.stroke}" stroke-width="4" stroke-linejoin="round" />
+                  <path d="M92 10 Q120 38 148 10" fill="none" stroke="${pal.collar}" stroke-width="3.5" stroke-linecap="round" />
+                </svg>
+                <div class="absolute inset-0 flex items-center justify-center px-9 pt-5 pb-3 text-center">
+                  <p class="text-[11px] font-extrabold ${pal.text} leading-tight line-clamp-3 break-words">
+                    &ldquo;${escapeHTML(w.text)}&rdquo;
+                  </p>
+                </div>
               </div>
-              <p class="text-xs sm:text-sm font-extrabold text-slate-800 break-words">&ldquo;${escapeHTML(w.text)}&rdquo;</p>
-              ${w.why ? `<p class="text-[11px] text-slate-500 mt-0.5">Stain note: ${escapeHTML(w.why)}</p>` : ''}
+              ${w.why ? `<p class="text-[10px] text-slate-500 font-semibold mt-1 text-center truncate w-full px-1">🏷️ ${escapeHTML(w.why)}</p>` : ''}
             </div>
-            <button type="button" data-remove-worry="${w.id}"
-              class="btn-remove-worry text-slate-400 hover:text-rose-600 p-1.5 rounded-xl hover:bg-rose-50 transition cursor-pointer shrink-0"
-              title="Remove garment from drum">
-              <i class="fa-solid fa-trash-can text-xs"></i>
-            </button>
-          </div>
-        `
-        )
+          `;
+        })
         .join('');
     }
 
     function renderStage2List() {
       const listEl = document.getElementById('stage2-worry-list');
       const nextBtn = document.getElementById('btn-stage2-next');
+      if (!listEl || !nextBtn) return;
+
+      const allSorted = state.worries.length > 0 && state.worries.every((w) => Boolean(w.control));
+      nextBtn.disabled = !allSorted;
+
       if (state.worries.length === 0) {
-        listEl.innerHTML = `<p class="text-xs text-slate-500">No worries loaded yet.</p>`;
-        nextBtn.disabled = true;
+        listEl.innerHTML = `<div class="text-center py-6 text-xs font-bold text-slate-400">No worries loaded yet. Load a client submission or add worries in Step 1.</div>`;
         return;
       }
 
-      const allSorted = state.worries.every((w) => ['cannot', 'partly', 'can'].includes(w.control));
-      nextBtn.disabled = !allSorted;
+      const feedbackMap = {
+        cannot: '❤️ Outside your control — let’s practice accepting & letting go.',
+        partly: '💛 Partly in your control — focus your energy on the part you can influence.',
+        can: '💚 Within your control — great! You can take practical steps here.'
+      };
 
       listEl.innerHTML = state.worries
         .map(
           (w) => `
-          <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-3.5 space-y-2.5">
-            <div class="flex items-start justify-between gap-2">
-              <p class="text-xs sm:text-sm font-extrabold text-slate-800">${escapeHTML(w.garment || '👕')} &ldquo;${escapeHTML(w.text)}&rdquo;</p>
+          <div class="p-4 rounded-2xl bg-slate-50 border-2 border-slate-200 space-y-2.5">
+            <div>
+              <p class="text-sm font-extrabold text-slate-800">&ldquo;${escapeHTML(w.text)}&rdquo;</p>
+              ${w.why ? `<p class="text-xs text-slate-500 mt-0.5">Stain note: ${escapeHTML(w.why)}</p>` : ''}
             </div>
             <div class="grid grid-cols-3 gap-2">
               <button type="button" data-sort-id="${w.id}" data-sort-val="cannot"
                 class="btn-sort-worry py-2 px-2 rounded-xl text-xs font-extrabold border-2 transition cursor-pointer ${
                   w.control === 'cannot'
                     ? 'bg-rose-500 text-white border-rose-600 shadow'
-                    : 'bg-white hover:bg-rose-50 text-rose-800 border-rose-200'
+                    : 'bg-white text-rose-700 border-rose-200 hover:bg-rose-50'
                 }">
                 🔴 Cannot Control
               </button>
@@ -2080,7 +2235,7 @@ Suggest ONE concrete, realistic, low-pressure micro-action step the student can 
                 class="btn-sort-worry py-2 px-2 rounded-xl text-xs font-extrabold border-2 transition cursor-pointer ${
                   w.control === 'partly'
                     ? 'bg-amber-400 text-slate-950 border-amber-500 shadow'
-                    : 'bg-white hover:bg-amber-50 text-amber-900 border-amber-200'
+                    : 'bg-white text-amber-800 border-amber-200 hover:bg-amber-50'
                 }">
                 🟡 Partly Control
               </button>
@@ -2088,11 +2243,16 @@ Suggest ONE concrete, realistic, low-pressure micro-action step the student can 
                 class="btn-sort-worry py-2 px-2 rounded-xl text-xs font-extrabold border-2 transition cursor-pointer ${
                   w.control === 'can'
                     ? 'bg-emerald-500 text-white border-emerald-600 shadow'
-                    : 'bg-white hover:bg-emerald-50 text-emerald-800 border-emerald-200'
+                    : 'bg-white text-emerald-800 border-emerald-200 hover:bg-emerald-50'
                 }">
                 🟢 Can Control
               </button>
             </div>
+            ${
+              w.control
+                ? `<p class="text-xs font-bold text-slate-600 bg-white px-3 py-1.5 rounded-xl border border-slate-200">${feedbackMap[w.control]}</p>`
+                : ''
+            }
           </div>
         `
         )
@@ -2102,55 +2262,48 @@ Suggest ONE concrete, realistic, low-pressure micro-action step the student can 
     function renderStage3List() {
       const listEl = document.getElementById('stage3-worry-list');
       const nextBtn = document.getElementById('btn-stage3-next');
+      if (!listEl || !nextBtn) return;
 
-      if (state.worries.length === 0) {
-        nextBtn.disabled = true;
-        return;
-      }
-
-      const allReframed = state.worries.every((w) => (w.reframed || '').trim().length > 0);
+      const allReframed =
+        state.worries.length > 0 && state.worries.every((w) => (w.reframed || '').trim().length > 0);
       nextBtn.disabled = !allReframed;
 
-      const controlBadges = {
-        cannot: '<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[10px] font-extrabold">🔴 Cannot Control</span>',
-        partly: '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold">🟡 Partly Control</span>',
-        can: '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">🟢 Can Control</span>'
-      };
-
-      const quickPrompts = [
-        'I can improve my skills and take things one realistic step at a time.',
-        'Even if the future feels uncertain, I have support, options, and strengths.',
-        'I don’t need to control everything—I only need to focus on my effort today.'
+      const prompts = [
+        'I can improve my skills and try my best. I have options!',
+        'I don’t need to be perfect—taking one small realistic step today is enough.',
+        'Even if things feel uncertain, I have support and strengths I can rely on.'
       ];
 
       listEl.innerHTML = state.worries
         .map(
           (w) => `
-          <div class="bg-purple-50/70 border-2 border-purple-200 rounded-2xl p-4 space-y-2.5">
+          <div class="p-4 rounded-2xl bg-purple-50/70 border-2 border-purple-200 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <p class="text-xs font-extrabold text-rose-800">Before: &ldquo;${escapeHTML(w.text)}&rdquo;</p>
-              ${controlBadges[w.control] || ''}
+              <p class="text-xs font-extrabold text-rose-700">Before: &ldquo;${escapeHTML(w.text)}&rdquo;</p>
+              ${
+                w.isWashed
+                  ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold">✨ Washed</span>`
+                  : ''
+              }
             </div>
-
             <div class="flex flex-wrap gap-1.5">
-              ${quickPrompts
+              ${prompts
                 .map(
                   (p) => `
                 <button type="button" data-prompt-id="${w.id}" data-prompt-text="${escapeHTML(p)}"
-                  class="btn-reframe-prompt text-left px-2.5 py-1 rounded-lg bg-white hover:bg-purple-100 border border-purple-200 text-[11px] font-bold text-purple-900 cursor-pointer">
+                  class="btn-reframe-prompt px-2.5 py-1 rounded-xl bg-white hover:bg-purple-100 text-purple-900 border border-purple-200 text-[11px] font-bold cursor-pointer">
                   ✨ ${escapeHTML(p)}
                 </button>
               `
                 )
                 .join('')}
             </div>
-
             <div class="flex flex-col sm:flex-row gap-2">
               <input type="text" data-reframe-input="${w.id}" value="${escapeHTML(w.reframed || '')}"
-                placeholder="Write a balanced, realistic thought..."
-                class="reframe-input flex-1 px-3 py-2 rounded-xl bg-white border-2 border-purple-200 focus:border-purple-500 focus:outline-none text-xs sm:text-sm font-semibold text-slate-800" />
+                placeholder="Write a calmer, more realistic thought..."
+                class="reframe-input flex-1 px-3.5 py-2.5 rounded-xl bg-white border-2 border-purple-200 focus:border-purple-500 focus:outline-none text-xs sm:text-sm font-semibold text-slate-800" />
               <button type="button" data-wash-id="${w.id}"
-                class="btn-wash-card btn-bubbly px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-extrabold text-xs shrink-0 cursor-pointer">
+                class="btn-wash-card btn-bubbly px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-extrabold text-xs cursor-pointer shrink-0">
                 🌀 Wash Thought
               </button>
             </div>
@@ -2162,53 +2315,47 @@ Suggest ONE concrete, realistic, low-pressure micro-action step the student can 
 
     function renderStage4List() {
       const pillsEl = document.getElementById('stage4-strategy-pills');
-      pillsEl.innerHTML = COPING_STRATEGIES.map((s, i) => {
-        const active = i === state.selectedStrategyIndex;
-        return `
-          <button type="button" data-pick-strategy="${i}"
-            class="btn-pick-strategy text-left p-2.5 rounded-xl border-2 text-xs font-extrabold transition cursor-pointer ${
-              active
-                ? 'bg-blue-600 text-white border-blue-700 shadow-sm'
-                : 'bg-white hover:bg-blue-100 text-slate-800 border-blue-200'
-            }">
-            ${s.icon} ${escapeHTML(s.name.split('(')[0].trim())}
-          </button>
-        `;
-      }).join('');
-
       const listEl = document.getElementById('stage4-worry-list');
-      const strategy = COPING_STRATEGIES[state.selectedStrategyIndex] || COPING_STRATEGIES[0];
+      if (!pillsEl || !listEl) return;
+
+      pillsEl.innerHTML = COPING_STRATEGIES.map(
+        (s, idx) => `
+        <button type="button" data-pick-strategy="${idx}"
+          class="btn-pick-strategy text-left px-3 py-2 rounded-xl border-2 text-xs font-extrabold transition cursor-pointer ${
+            idx === state.selectedStrategyIndex
+              ? 'bg-blue-600 text-white border-blue-700 shadow'
+              : 'bg-white text-blue-950 border-blue-200 hover:bg-blue-100'
+          }">
+          ${s.icon} ${escapeHTML(s.name.split('(')[0].trim())}
+        </button>
+      `
+      ).join('');
+
+      const activeStrategy = COPING_STRATEGIES[state.selectedStrategyIndex] || COPING_STRATEGIES[0];
 
       listEl.innerHTML = state.worries
         .map(
           (w) => `
-          <div class="bg-emerald-50/80 border-2 border-emerald-200 rounded-2xl p-4 space-y-2.5">
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">New Reframed Thought:</span>
-                <p class="text-xs sm:text-sm font-extrabold text-emerald-950">&ldquo;${escapeHTML(w.reframed || w.text)}&rdquo;</p>
-              </div>
+          <div class="p-4 rounded-2xl bg-emerald-50/70 border-2 border-emerald-200 space-y-2.5">
+            <p class="text-xs font-extrabold text-emerald-900">
+              ✨ New Thought: &ldquo;${escapeHTML(w.reframed || w.text)}&rdquo;
+            </p>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="text" data-action-input="${w.id}" value="${escapeHTML(w.action || '')}"
+                placeholder="${escapeHTML(activeStrategy.sampleAction)}"
+                class="action-input flex-1 px-3.5 py-2.5 rounded-xl bg-white border-2 border-emerald-200 focus:border-emerald-500 focus:outline-none text-xs sm:text-sm font-semibold text-slate-800" />
+              <button type="button" data-ai-action="${w.id}"
+                class="btn-ai-action btn-bubbly px-3.5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-extrabold text-xs flex items-center justify-center gap-1.5 cursor-pointer shrink-0">
+                <span>✨ AI Suggest Action</span>
+              </button>
               <button type="button" data-rack-id="${w.id}"
-                class="btn-hang-rack btn-bubbly px-3 py-1.5 rounded-xl text-xs font-extrabold shrink-0 cursor-pointer ${
+                class="btn-hang-rack btn-bubbly px-3.5 py-2.5 rounded-xl font-extrabold text-xs cursor-pointer shrink-0 ${
                   w.onRack
                     ? 'bg-amber-400 text-slate-950 border border-amber-500'
                     : 'bg-white hover:bg-amber-100 text-amber-900 border border-amber-300'
                 }">
-                ${w.onRack ? '👕 On Drying Rack ✓' : '👕 Hang on Rack'}
+                ${w.onRack ? '👕 On Rack ✓' : '👕 Hang on Rack'}
               </button>
-            </div>
-
-            <div>
-              <div class="flex items-center justify-between mb-1">
-                <label class="text-xs font-extrabold text-slate-700">One Small Action Step Today:</label>
-                <button type="button" data-ai-action="${w.id}"
-                  class="btn-ai-action px-2.5 py-1 rounded-lg bg-purple-100 hover:bg-purple-200 text-purple-900 font-extrabold text-[11px] flex items-center gap-1 cursor-pointer">
-                  <span>✨ AI Suggest Action</span>
-                </button>
-              </div>
-              <input type="text" data-action-input="${w.id}" value="${escapeHTML(w.action || '')}"
-                placeholder="e.g., ${escapeHTML(strategy.sampleAction)}"
-                class="action-input w-full px-3 py-2 rounded-xl bg-white border-2 border-emerald-200 focus:border-emerald-500 focus:outline-none text-xs sm:text-sm font-semibold text-slate-800" />
             </div>
           </div>
         `
@@ -2237,14 +2384,15 @@ Suggest ONE concrete, realistic, low-pressure micro-action step the student can 
     }
 
     function renderDryingRack() {
+      const countEl = document.getElementById('rack-count-badge');
       const listEl = document.getElementById('drying-rack-list');
-      const badgeEl = document.getElementById('rack-count-badge');
-      badgeEl.textContent = `${state.rackItems.length} Hung`;
+      if (!countEl || !listEl) return;
 
+      countEl.textContent = `${state.rackItems.length} Hung`;
       if (state.rackItems.length === 0) {
         listEl.innerHTML = `
-          <div class="text-center py-6 px-3 rounded-2xl border-2 border-dashed border-amber-300 bg-white/60 text-xs text-amber-900/75 font-semibold">
-            No reframed thoughts pinned yet. Hang completed thoughts here in Step 4!
+          <div class="text-center py-6 px-3 rounded-2xl border-2 border-dashed border-amber-300 bg-white/70 text-xs font-bold text-amber-900/70">
+            👕 Hang reframed thoughts here in Step 4 to keep them as confidence reminders!
           </div>
         `;
         return;
@@ -2254,25 +2402,22 @@ Suggest ONE concrete, realistic, low-pressure micro-action step the student can 
         .map(
           (item, idx) => `
           <div class="bg-white rounded-2xl p-3 border-2 border-amber-200 shadow-xs relative">
-            <div class="flex items-start justify-between gap-2">
-              <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold">
-                👕 My New Thought
-              </span>
-              <button type="button" data-remove-rack="${idx}" class="btn-remove-rack text-slate-400 hover:text-rose-600 text-xs cursor-pointer" title="Unpin from rack">
-                <i class="fa-solid fa-xmark"></i>
-              </button>
-            </div>
-            <p class="text-xs font-extrabold text-emerald-900 mt-1.5">&ldquo;${escapeHTML(item.reframed)}&rdquo;</p>
-            <p class="text-[11px] text-slate-600 mt-1"><strong>Action:</strong> ${escapeHTML(item.action)}</p>
+            <button type="button" data-remove-rack="${idx}"
+              class="btn-remove-rack absolute top-2 right-2 text-slate-400 hover:text-rose-600 p-1 cursor-pointer" title="Remove from rack">
+              <i class="fa-solid fa-xmark text-xs"></i>
+            </button>
+            <p class="text-xs font-extrabold text-emerald-900 pr-5">👕 &ldquo;${escapeHTML(item.reframed)}&rdquo;</p>
+            <p class="text-[11px] font-semibold text-slate-600 mt-1">✅ ${escapeHTML(item.action)}</p>
+            <p class="text-[10px] font-bold text-blue-700 mt-1">${escapeHTML(item.strategy)}</p>
           </div>
         `
         )
         .join('');
     }
 
-    function renderReceiptModal(snapshot = null) {
+    function renderReceiptModal(customRecord = null) {
       const strategy = COPING_STRATEGIES[state.selectedStrategyIndex] || COPING_STRATEGIES[0];
-      const data = snapshot || {
+      const rec = customRecord || {
         visitorName: (state.visitorName || '').trim() || 'Anonymous Student',
         timestamp: new Date().toLocaleString([], {
           weekday: 'short',
@@ -2286,32 +2431,31 @@ Suggest ONE concrete, realistic, low-pressure micro-action step the student can 
         items: state.worries.map((w) => ({
           text: w.text,
           control: w.control || 'partly',
-          reframed: w.reframed || 'I can handle this one step at a time.',
+          reframed: w.reframed || 'I will take things one step at a time.',
           action: w.action || strategy.sampleAction
         }))
       };
 
-      document.getElementById('receipt-visitor-line').textContent = `Client: ${data.visitorName}`;
-      document.getElementById('receipt-date').textContent = data.timestamp;
-
-      const controlLabels = {
+      const controlBadge = {
         cannot: '🔴 Cannot Control',
         partly: '🟡 Partly Control',
         can: '🟢 Can Control'
       };
 
-      document.getElementById('receipt-items-container').innerHTML = data.items
+      document.getElementById('receipt-visitor-line').textContent = `Client: ${rec.visitorName || 'Anonymous Student'}`;
+      document.getElementById('receipt-date').textContent = rec.timestamp || '';
+      document.getElementById('receipt-items-container').innerHTML = (rec.items || [])
         .map(
           (item, i) => `
-          <div class="receipt-item-block bg-white rounded-2xl p-3.5 border border-slate-200 shadow-2xs space-y-1.5 text-xs">
-            <div class="flex items-center justify-between font-extrabold text-slate-500">
+          <div class="receipt-item-block bg-white rounded-2xl p-3.5 border border-slate-200 shadow-2xs space-y-1.5">
+            <div class="flex items-center justify-between text-[11px] font-extrabold text-slate-500">
               <span>ITEM #${i + 1}</span>
-              <span>${controlLabels[item.control] || '🟡 Partly Control'}</span>
+              <span>${controlBadge[item.control] || '🟡 Partly Control'}</span>
             </div>
-            <p class="text-rose-700 font-bold">Before: &ldquo;${escapeHTML(item.text)}&rdquo;</p>
-            <p class="text-emerald-800 font-extrabold text-sm">After: &ldquo;${escapeHTML(item.reframed)}&rdquo;</p>
-            <div class="pt-1.5 border-t border-slate-100 text-[11px] text-slate-700 space-y-0.5">
-              <p><strong>Coping Strategy:</strong> ${escapeHTML(data.strategyName)}</p>
+            <p class="text-xs font-bold text-rose-700">Before: &ldquo;${escapeHTML(item.text)}&rdquo;</p>
+            <p class="text-sm font-extrabold text-emerald-900">After: &ldquo;${escapeHTML(item.reframed)}&rdquo;</p>
+            <div class="pt-1.5 border-t border-slate-100 text-[11px] text-slate-600 space-y-0.5">
+              <p><strong>Coping Strategy:</strong> ${escapeHTML(rec.strategyName)}</p>
               <p><strong>Small Action Step:</strong> ${escapeHTML(item.action)}</p>
             </div>
           </div>
@@ -2321,98 +2465,86 @@ Suggest ONE concrete, realistic, low-pressure micro-action step the student can 
     }
 
     function renderSavedReceiptsModal() {
-      const container = document.getElementById('saved-receipts-list');
-      const pendingContainer = document.getElementById('pending-submissions-list');
-      const clearBox = document.getElementById('clear-confirm-box');
-      clearBox.classList.add('hidden');
+      const subCountEl = document.getElementById('pending-submissions-count');
+      const subListEl = document.getElementById('pending-submissions-list');
+      const recListEl = document.getElementById('saved-receipts-list');
+      document.getElementById('clear-confirm-box').classList.add('hidden');
 
       const allSubmissions = getAllMergedSubmissions();
-      document.getElementById('pending-submissions-count').textContent = allSubmissions.length;
+      if (subCountEl) subCountEl.textContent = allSubmissions.length;
 
-      if (allSubmissions.length === 0) {
-        pendingContainer.innerHTML = `
-          <div class="text-center py-4 px-3 rounded-2xl border-2 border-dashed border-amber-200 bg-amber-50/40 text-xs text-slate-600">
-            No client Step 1 submissions waiting right now.
-          </div>
-        `;
-      } else {
-        pendingContainer.innerHTML = allSubmissions
-          .map((sub, idx) => {
-            const wList = Array.isArray(sub.worries) ? sub.worries : [];
-            const firstWorry = wList[0]?.text || 'Submitted worry';
-            const extra = wList.length > 1 ? ` (+${wList.length - 1} more)` : '';
-            return `
-              <div class="bg-amber-50/80 hover:bg-amber-100/80 border-2 border-amber-200 rounded-2xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+      if (subListEl) {
+        if (allSubmissions.length === 0) {
+          subListEl.innerHTML = `<div class="text-center py-4 rounded-2xl border-2 border-dashed border-amber-200 text-xs font-bold text-slate-400">No client Step 1 submissions yet.</div>`;
+        } else {
+          subListEl.innerHTML = allSubmissions
+            .map(
+              (sub, idx) => `
+              <div class="p-3 rounded-2xl bg-amber-50/80 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div class="min-w-0">
-                  <div class="flex flex-wrap items-center gap-2 text-[11px] font-extrabold text-amber-900 mb-0.5">
-                    <span class="px-2 py-0.5 rounded-full bg-amber-200 text-amber-950">👤 ${escapeHTML(sub.visitorName || 'Anonymous Student')}</span>
-                    <span class="text-slate-500">&bull; ${escapeHTML(sub.timestamp || '')}</span>
-                  </div>
-                  <p class="text-xs font-bold text-slate-800 truncate">&ldquo;${escapeHTML(firstWorry)}&rdquo;${extra}</p>
+                  <p class="text-xs font-extrabold text-slate-800">
+                    👤 ${escapeHTML(sub.visitorName || 'Anonymous Student')}
+                    <span class="text-[10px] font-bold text-slate-500 ml-1">(${(sub.worries || []).length} shirts &bull; ${escapeHTML(sub.timestamp || '')})</span>
+                  </p>
+                  <p class="text-[11px] text-slate-600 truncate mt-0.5">
+                    &ldquo;${escapeHTML((sub.worries && sub.worries[0] && sub.worries[0].text) || '')}&rdquo;
+                  </p>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
                   <button type="button" data-load-sub="${idx}"
-                    class="btn-load-submission btn-bubbly px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold cursor-pointer">
-                    Process Steps 2&ndash;4 &rarr;
+                    class="btn-load-submission px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-xs cursor-pointer">
+                    Process Steps 2&ndash;4
                   </button>
                   <button type="button" data-del-sub="${idx}"
-                    class="btn-delete-submission p-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold cursor-pointer" title="Remove submission">
+                    class="btn-delete-submission px-2.5 py-1.5 rounded-xl bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 text-xs cursor-pointer" title="Delete submission">
                     <i class="fa-solid fa-trash-can"></i>
                   </button>
                 </div>
               </div>
-            `;
-          })
-          .join('');
+            `
+            )
+            .join('');
+        }
       }
 
       const allReceipts = getAllMergedReceipts();
-      document.getElementById('history-subtitle').textContent = isCloudConnected
-        ? `Showing ${allSubmissions.length} client submission(s) & ${allReceipts.length} completed receipt(s)`
-        : `Showing ${allSubmissions.length} local submission(s) & ${allReceipts.length} completed receipt(s)`;
-
-      if (allReceipts.length === 0) {
-        container.innerHTML = `
-          <div class="text-center py-6 px-4 rounded-2xl border-2 border-dashed border-slate-200 text-xs text-slate-500">
-            No completed Worry Receipts yet. Finish Step 4 and click &ldquo;Complete Cycle &amp; Print Worry Receipt&rdquo;.
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = allReceipts
-        .map((rec, idx) => {
-          const firstItem = rec.items && rec.items[0] ? rec.items[0].reframed : 'Completed wash cycle';
-          const count = rec.items ? rec.items.length : 0;
-          return `
-            <div class="bg-slate-50 hover:bg-indigo-50/50 border border-slate-200 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div class="min-w-0">
-                <div class="flex flex-wrap items-center gap-2 text-[11px] font-extrabold text-indigo-700 mb-1">
-                  <span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-900">👤 ${escapeHTML(rec.visitorName || 'Anonymous Student')}</span>
-                  <span class="text-slate-500">&bull; ${escapeHTML(rec.timestamp)}</span>
-                  <span class="text-slate-500">&bull; ${count} item(s)</span>
+      if (recListEl) {
+        if (allReceipts.length === 0) {
+          recListEl.innerHTML = `<div class="text-center py-5 rounded-2xl border-2 border-dashed border-slate-200 text-xs font-bold text-slate-400">No completed receipts yet.</div>`;
+        } else {
+          recListEl.innerHTML = allReceipts
+            .map(
+              (rec, idx) => `
+              <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <p class="text-xs font-extrabold text-indigo-950">
+                    🧾 ${escapeHTML(rec.visitorName || 'Anonymous Student')}
+                    <span class="text-[10px] font-bold text-slate-500 ml-1">&bull; ${escapeHTML(rec.timestamp || '')}</span>
+                  </p>
+                  <p class="text-[11px] text-slate-600 truncate mt-0.5">
+                    ${(rec.items || []).length} worry item(s) &bull; ${escapeHTML(rec.strategyName || '')}
+                  </p>
                 </div>
-                <p class="text-xs sm:text-sm font-bold text-slate-800 truncate">&ldquo;${escapeHTML(firstItem)}&rdquo;</p>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" data-view-rec="${idx}"
+                    class="btn-view-saved-receipt px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs cursor-pointer">
+                    View / Print
+                  </button>
+                  <button type="button" data-del-rec="${idx}"
+                    class="btn-delete-saved-receipt px-2.5 py-1.5 rounded-xl bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 text-xs cursor-pointer" title="Delete receipt">
+                    <i class="fa-solid fa-trash-can"></i>
+                  </button>
+                </div>
               </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" data-view-rec="${idx}"
-                  class="btn-view-saved-receipt px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold cursor-pointer">
-                  View / Print
-                </button>
-                <button type="button" data-del-rec="${idx}"
-                  class="btn-delete-saved-receipt p-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold cursor-pointer" title="Delete receipt">
-                  <i class="fa-solid fa-trash-can"></i>
-                </button>
-              </div>
-            </div>
-          `;
-        })
-        .join('');
+            `
+            )
+            .join('');
+        }
+      }
     }
 
     function renderAll() {
       applyRoleUI();
-      renderSoundButton();
       renderGuideBanner();
       renderKnobsAndPanels();
       renderDrum();
@@ -2426,41 +2558,44 @@ Suggest ONE concrete, realistic, low-pressure micro-action step the student can 
     }
 
     // ==========================================
-    // 6. EVENT LISTENERS & INITIALIZATION
+    // 6. EVENT LISTENERS & STARTUP
     // ==========================================
     document.addEventListener('DOMContentLoaded', () => {
       loadStateFromLocalStorage();
-      updateAiBadgeLabel();
-      renderAll();
       initCloudStorage();
+      updateAiBadgeLabel();
+      renderSoundButton();
+      renderAll();
 
-      // Garment Type Picker in Step 1
+      // Garment Color Picker in Step 1
       document.getElementById('garment-type-selector').addEventListener('click', (e) => {
         const btn = e.target.closest('.garment-choice-btn');
         if (!btn) return;
         state.selectedGarment = btn.dataset.garmentChoice;
+        state.selectedShirtColor = btn.dataset.shirtColor || 'sky';
+        updateEditorShirtColors(state.selectedShirtColor);
+
         document.querySelectorAll('.garment-choice-btn').forEach((b) => {
-          const isSelected = b === btn;
-          b.className = isSelected
-            ? 'garment-choice-btn px-3 py-1.5 rounded-xl bg-sky-600 text-white border-2 border-sky-700 text-xs font-extrabold shadow-xs cursor-pointer'
-            : 'garment-choice-btn px-3 py-1.5 rounded-xl bg-white hover:bg-sky-100 text-slate-700 border-2 border-sky-200 text-xs font-extrabold cursor-pointer';
+          b.classList.remove('ring-2', 'ring-sky-400', 'scale-110');
         });
+        btn.classList.add('ring-2', 'ring-sky-400', 'scale-110');
         sfx.playBubble(510);
       });
 
       // Stage 1: Sample Worry Chips & Custom Form
-      function addWorryCard(text, why = '', garmentOverride = null) {
+      function addWorryCard(text, why = '', garmentOverride = null, colorOverride = null) {
         const clean = text.trim();
         if (!clean) return;
         if (state.worries.length >= 5) {
-          showToast('Maximum 5 laundry pieces per wash cycle for focused reflection!', 'warn');
+          showToast('Maximum 5 laundry shirts per wash cycle for focused reflection!', 'warn');
           return;
         }
         state.worries.push({
           id: 'w_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
           text: clean,
           why: why.trim(),
-          garment: garmentOverride || state.selectedGarment || '👕 Worry T-Shirt',
+          garment: garmentOverride || state.selectedGarment || '👕 Sky Tee',
+          shirtColor: colorOverride || state.selectedShirtColor || 'sky',
           control: null,
           reframed: '',
           isWashed: false,
@@ -2474,7 +2609,9 @@ Suggest ONE concrete, realistic, low-pressure micro-action step the student can 
       }
 
       document.querySelectorAll('.sample-worry-chip').forEach((chip) => {
-        chip.addEventListener('click', () => addWorryCard(chip.dataset.sampleWorry, '', chip.dataset.garment));
+        chip.addEventListener('click', () =>
+          addWorryCard(chip.dataset.sampleWorry, '', chip.dataset.garment, chip.dataset.shirtColor)
+        );
       });
 
       // Admin Login / Logout Modal
